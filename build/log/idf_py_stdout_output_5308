@@ -1,0 +1,424 @@
+Command: C:\Espressif\tools\python\v5.5.6\venv\Scripts\python.exe C:\esp\v5.5.6\esp-idf\tools/idf_monitor.py -p COM15 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Users\RAJAMURUGAN\Desktop\e nose\build\E_NOSE.elf C:\Users\RAJAMURUGAN\Desktop\e nose\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\tools\python\v5.5.6\venv\Scripts\python.exe' 'C:\esp\v5.5.6\esp-idf\tools\idf.py' '-p' 'COM15'
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40378076
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x13ec
+load:0x403c8700,len:0xccc
+load:0x403cb700,len:0x2edc
+entry 0x403c8918
+[0;32mI (24) boot: ESP-IDF v5.5.6 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Dec 24 2026 11:02:06[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (32) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (36) boot: Partition Table:[0m
+[0;32mI (39) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (45) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (51) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (58) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (65) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=0cda0h ( 52640) map[0m
+[0;32mI (81) esp_image: segment 1: paddr=0001cdc8 vaddr=3fc94300 size=03250h ( 12880) load[0m
+[0;32mI (85) esp_image: segment 2: paddr=00020020 vaddr=42000020 size=1ae20h (110112) map[0m
+[0;32mI (107) esp_image: segment 3: paddr=0003ae48 vaddr=3fc97550 size=001cch (   460) load[0m
+[0;32mI (107) esp_image: segment 4: paddr=0003b01c vaddr=40374000 size=1029ch ( 66204) load[0m
+[0;32mI (125) esp_image: segment 5: paddr=0004b2c0 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (132) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (138) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (139) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (139) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (141) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (145) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (149) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (153) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (158) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (163) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (168) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (173) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (177) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (182) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (185) esp_psram: Speed: 80MHz[0m
+[0;32mI (188) cpu_start: Multicore app[0m
+[0;32mI (624) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (632) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (633) cpu_start: Pro cpu start user code[0m
+[0;32mI (633) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (634) app_init: Application information:[0m
+[0;32mI (638) app_init: Project name:     E_NOSE[0m
+[0;32mI (642) app_init: App version:      1[0m
+[0;32mI (645) app_init: Compile time:     Dec 24 2026 11:49:18[0m
+[0;32mI (650) app_init: ELF file SHA256:  b82b62cc0...[0m
+[0;32mI (654) app_init: ESP-IDF:          v5.5.6[0m
+[0;32mI (658) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (662) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (666) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (670) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (676) heap_init: At 3FC98210 len 00051500 (325 KiB): RAM[0m
+[0;32mI (681) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (687) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (692) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (697) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (705) spi_flash: detected chip: generic[0m
+[0;32mI (707) spi_flash: flash io: dio[0m
+[0;32mI (710) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (717) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (724) main_task: Started on CPU0[0m
+[0;32mI (724) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (734) main_task: Calling app_main()[0m
+[0;32mI (734) MAIN: E-NOSE firmware booting[0m
+[0;32mI (744) APP: ====================================[0m
+[0;32mI (744) APP: Application: E-NOSE[0m
+[0;32mI (744) APP: Version: 1.0.0[0m
+[0;32mI (754) APP: ====================================[0m
+[0;32mI (754) SYSTEM_MANAGER: System state: NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (764) SYSTEM_MANAGER: Initializing core system[0m
+[0;32mI (764) ERROR_MANAGER: Error Manager initialized[0m
+[0;32mI (774) HEALTH_MONITOR: Health Monitor initialized[0m
+[0;32mI (774) HEALTH_MONITOR: [SYSTEM] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (784) SYSTEM_MANAGER: System state: INITIALIZING -> READY[0m
+[0;32mI (784) SYSTEM_MANAGER: Core system initialized successfully[0m
+[0;32mI (794) APP: Application initialized successfully[0m
+[0;32mI (794) APP: Starting application[0m
+[0;32mI (794) SYSTEM_MANAGER: Starting core system services[0m
+[0;32mI (804) HEALTH_MONITOR: Health Monitor task running on Core 0[0m
+[0;32mI (814) HEALTH_MONITOR: Health Monitor task created[0m
+[0;32mI (814) HEALTH_MONITOR: [SYSTEM] INITIALIZING -> RUNNING[0m
+[0;32mI (814) SYSTEM_MANAGER: System state: READY -> RUNNING[0m
+[0;32mI (824) SYSTEM_MANAGER: Core system services started[0m
+[0;32mI (824) APP: Initializing I2C HAL[0m
+[0;32mI (834) HEALTH_MONITOR: [I2C] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (834) HAL_I2C: Initializing I2C master bus[0m
+[0;32mI (844) HAL_I2C: I2C bus initialized successfully[0m
+[0;32mI (844) HAL_I2C: SDA GPIO: 11[0m
+[0;32mI (844) HAL_I2C: SCL GPIO: 10[0m
+[0;32mI (854) HAL_I2C: Timeout: 100 ms[0m
+[0;32mI (854) HEALTH_MONITOR: [I2C] INITIALIZING -> RUNNING[0m
+[0;32mI (854) APP: I2C HAL ready[0m
+[0;32mI (864) APP: Checking onboard I2C peripherals[0m
+[0;32mI (864) APP: I/O expander detected at 0x20[0m
+[0;32mI (864) APP: Touch verification deferred until LCD reset[0m
+[0;32mI (874) APP: Initializing SPI HAL[0m
+[0;32mI (874) HEALTH_MONITOR: [SPI] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (884) HAL_SPI: Initializing LCD QSPI bus[0m
+[0;32mI (884) HAL_SPI: QSPI bus initialized successfully[0m
+[0;32mI (894) HAL_SPI: Using official SPD2010 QSPI configuration[0m
+[0;32mI (894) HAL_SPI: Maximum transfer size: 32960 bytes[0m
+[0;32mI (904) HEALTH_MONITOR: [SPI] INITIALIZING -> RUNNING[0m
+[0;32mI (904) APP: SPI HAL ready[0m
+[0;32mI (904) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (914) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (914) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (924) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (924) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (934) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (944) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (944) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (954) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (964) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (964) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (974) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (984) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (984) APP: Fault testing is DISABLED[0m
+[0;32mI (994) APP: Application started successfully[0m
+[0;32mI (994) APP: Application supervision started[0m
+[0;32mI (9994) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (9994) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (9994) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (9994) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (9994) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10004) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (10014) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (10024) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (10024) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10034) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (10044) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10044) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (10054) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (20054) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (20054) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (20054) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (20054) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (20054) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (20064) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (20074) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (20084) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (20084) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (20094) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (20104) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (20104) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (20114) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (30124) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (30124) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (30124) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (30124) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (30124) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (30134) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (30144) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (30154) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (30154) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (30164) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (30174) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (30174) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (30184) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (40194) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (40194) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (40194) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (40194) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (40194) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (40204) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (40214) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (40224) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (40224) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (40234) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (40244) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (40244) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (40254) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (50264) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (50264) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (50264) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (50264) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (50264) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (50274) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (50284) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (50294) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (50294) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (50304) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (50314) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (50314) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (50324) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (60334) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (60334) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (60334) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (60334) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (60334) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (60344) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (60354) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (60364) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (60364) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (60374) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (60384) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (60384) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (60394) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (70404) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (70404) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (70404) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (70404) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (70404) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (70414) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (70424) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (70434) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (70434) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (70444) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (70454) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (70454) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (70464) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (80474) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (80474) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (80474) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (80474) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (80474) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (80484) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (80494) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (80504) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (80504) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (80514) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (80524) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (80524) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (80534) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (90544) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (90544) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (90544) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (90544) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (90544) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (90554) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (90564) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (90574) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (90574) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (90584) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (90594) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (90594) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (90604) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (100614) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (100614) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (100614) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (100614) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (100614) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (100624) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (100634) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (100644) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (100644) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (100654) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (100664) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (100664) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (100674) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (110684) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (110684) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (110684) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (110684) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (110684) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (110694) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (110704) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (110714) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (110714) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (110724) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (110734) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (110734) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (110744) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (120754) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (120754) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (120754) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (120754) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (120754) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (120764) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (120774) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (120784) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (120784) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (120794) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (120804) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (120804) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (120814) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (130824) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (130824) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (130824) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (130824) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (130824) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (130834) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (130844) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (130854) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (130854) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (130864) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (130874) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (130874) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (130884) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (140894) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (140894) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (140894) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (140894) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (140894) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (140904) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (140914) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (140924) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (140924) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (140934) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (140944) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (140944) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (140954) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (150964) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (150964) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (150964) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (150964) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (150964) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (150974) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (150984) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (150994) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (150994) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (151004) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (151014) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (151014) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (151024) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (161034) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (161034) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (161034) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (161034) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (161034) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (161044) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (161054) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (161064) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (161064) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (161074) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (161084) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (161084) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (161094) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (171104) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (171104) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (171104) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (171104) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (171104) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (171114) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (171124) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (171134) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (171134) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (171144) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (171154) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (171154) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (171164) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (181174) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (181174) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (181174) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (181174) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (181174) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (181184) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (181194) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (181204) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (181204) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (181214) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (181224) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (181224) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (181234) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (191244) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (191244) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (191244) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (191244) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (191244) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (191254) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (191264) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (191274) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (191274) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (191284) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (191294) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (191294) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (191304) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (201314) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (201314) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (201314) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (201314) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (201314) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (201324) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (201334) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (201344) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (201344) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (201354) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (201364) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (201364) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (201374) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (211384) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (211384) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (211384) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (211384) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (211384) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (211394) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (211404) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (211414) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (211414) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (211424) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (211434) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (211434) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (211444) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (221454) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (221454) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (221454) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (221454) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (221454) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (221464) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (221474) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (221484) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (221484) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (221494) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (221504) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (221504) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (221514) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (231524) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (231524) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (231524) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (231524) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (231524) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (231534) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (231544) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (231554) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (231554) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (231564) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (231574) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (231574) HEALTH_MONITOR: ==========================================[0m

@@ -1,0 +1,249 @@
+Command: C:\Espressif\tools\python\v5.5.6\venv\Scripts\python.exe C:\esp\v5.5.6\esp-idf\tools/idf_monitor.py -p COM15 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Users\RAJAMURUGAN\Desktop\e nose\build\E_NOSE.elf C:\Users\RAJAMURUGAN\Desktop\e nose\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\tools\python\v5.5.6\venv\Scripts\python.exe' 'C:\esp\v5.5.6\esp-idf\tools\idf.py' '-p' 'COM15'
+--- WARNING: GDB cannot open serial ports accessed as COMx
+--- NOTE: Using \\.\COM15 instead...
+--- esp-idf-monitor 1.10.0 on \\.\COM15 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+--- 0x42007fd8: uart_ll_get_txfifo_len at C:/esp/v5.5.6/esp-idf/components/hal/esp32s3/include/hal/uart_ll.h:432(inlined by) uart_tx_char at C:/esp/v5.5.6/esp-idf/components/esp_driver_uart/src/uart_vfs.c:190
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/esp/v5.5.6/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+--- 0x4037cedd: panic_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/panic.c:489
+--- 0x4037cea5: esp_system_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40384b3d: __assert_func at C:/esp/v5.5.6/esp-idf/components/newlib/src/assert.c:81
+--- 0x40383a4a: remove_free_block at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:372(inlined by) block_locate_free at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:619(inlined by) tlsf_malloc at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf.c:444
+--- 0x40383435: multi_heap_malloc_impl at C:/esp/v5.5.6/esp-idf/components/heap/multi_heap.c:216
+--- 0x40376029: aligned_or_unaligned_alloc at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:93
+--- 0x40376131: heap_caps_aligned_alloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:175
+--- 0x40376161: heap_caps_malloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:202
+--- 0x40375e19: heap_caps_malloc_default at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps.c:118
+--- 0x40384b4d: malloc at C:/esp/v5.5.6/esp-idf/components/newlib/src/heap.c:24
+--- 0x4202366d: lv_malloc_core at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/clib/lv_mem_core_clib.c:66
+--- 0x420237e6: lv_malloc_zeroed at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/lv_mem.c:97
+--- 0x4201ca94: lv_draw_layer_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/draw/lv_draw.c:451
+--- 0x4201c3ae: lv_display_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/display/lv_display.c:109
+--- 0x4200d2f7: display_lvgl_init at C:/Users/RAJAMURUGAN/Desktop/e nose/main/drivers/display.c:931
+--- 0x4200d82f: ui_task at C:/Users/RAJAMURUGAN/Desktop/e nose/main/services/ui_service.c:21
+--- 0x4037dbc1: vPortTaskWrapper at C:/esp/v5.5.6/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:143
+--- 0x42007fdb: uart_ll_get_txfifo_len at C:/esp/v5.5.6/esp-idf/components/hal/esp32s3/include/hal/uart_ll.h:432(inlined by) uart_tx_char at C:/esp/v5.5.6/esp-idf/components/esp_driver_uart/src/uart_vfs.c:190
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/esp/v5.5.6/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+--- 0x4037cedd: panic_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/panic.c:489
+--- 0x4037cea5: esp_system_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40384b3d: __assert_func at C:/esp/v5.5.6/esp-idf/components/newlib/src/assert.c:81
+--- 0x40383a4a: remove_free_block at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:372(inlined by) block_locate_free at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:619(inlined by) tlsf_malloc at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf.c:444
+--- 0x40383435: multi_heap_malloc_impl at C:/esp/v5.5.6/esp-idf/components/heap/multi_heap.c:216
+--- 0x40376029: aligned_or_unaligned_alloc at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:93
+--- 0x40376131: heap_caps_aligned_alloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:175
+--- 0x40376161: heap_caps_malloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:202
+--- 0x40375e19: heap_caps_malloc_default at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps.c:118
+--- 0x40384b4d: malloc at C:/esp/v5.5.6/esp-idf/components/newlib/src/heap.c:24
+--- 0x4202366d: lv_malloc_core at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/clib/lv_mem_core_clib.c:66
+--- 0x420237e6: lv_malloc_zeroed at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/lv_mem.c:97
+--- 0x4201ca94: lv_draw_layer_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/draw/lv_draw.c:451
+--- 0x4201c3ae: lv_display_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/display/lv_display.c:109
+--- 0x4200d2f7: display_lvgl_init at C:/Users/RAJAMURUGAN/Desktop/e nose/main/drivers/display.c:931
+--- 0x4200d82f: ui_task at C:/Users/RAJAMURUGAN/Desktop/e nose/main/services/ui_service.c:21
+--- 0x4037dbc1: vPortTaskWrapper at C:/esp/v5.5.6/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:143
+--- 0x42007fdb: uart_ll_get_txfifo_len at C:/esp/v5.5.6/esp-idf/components/hal/esp32s3/include/hal/uart_ll.h:432(inlined by) uart_tx_char at C:/esp/v5.5.6/esp-idf/components/esp_driver_uart/src/uart_vfs.c:190
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/esp/v5.5.6/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+--- 0x4037cedd: panic_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/panic.c:489
+--- 0x4037cea5: esp_system_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40384b3d: __assert_func at C:/esp/v5.5.6/esp-idf/components/newlib/src/assert.c:81
+--- 0x40383a4a: remove_free_block at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:372(inlined by) block_locate_free at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:619(inlined by) tlsf_malloc at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf.c:444
+--- 0x40383435: multi_heap_malloc_impl at C:/esp/v5.5.6/esp-idf/components/heap/multi_heap.c:216
+--- 0x40376029: aligned_or_unaligned_alloc at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:93
+--- 0x40376131: heap_caps_aligned_alloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:175
+--- 0x40376161: heap_caps_malloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:202
+--- 0x40375e19: heap_caps_malloc_default at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps.c:118
+--- 0x40384b4d: malloc at C:/esp/v5.5.6/esp-idf/components/newlib/src/heap.c:24
+--- 0x4202366d: lv_malloc_core at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/clib/lv_mem_core_clib.c:66
+--- 0x420237e6: lv_malloc_zeroed at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/lv_mem.c:97
+--- 0x4201ca94: lv_draw_layer_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/draw/lv_draw.c:451
+--- 0x4201c3ae: lv_display_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/display/lv_display.c:109
+--- 0x4200d2f7: display_lvgl_init at C:/Users/RAJAMURUGAN/Desktop/e nose/main/drivers/display.c:931
+--- 0x4200d82f: ui_task at C:/Users/RAJAMURUGAN/Desktop/e nose/main/services/ui_service.c:21
+--- 0x4037dbc1: vPortTaskWrapper at C:/esp/v5.5.6/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:143
+--- 0x42007fdb: uart_ll_get_txfifo_len at C:/esp/v5.5.6/esp-idf/components/hal/esp32s3/include/hal/uart_ll.h:432(inlined by) uart_tx_char at C:/esp/v5.5.6/esp-idf/components/esp_driver_uart/src/uart_vfs.c:190
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/esp/v5.5.6/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+--- 0x4037cedd: panic_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/panic.c:489
+--- 0x4037cea5: esp_system_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40384b3d: __assert_func at C:/esp/v5.5.6/esp-idf/components/newlib/src/assert.c:81
+--- 0x40383a4a: remove_free_block at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:372(inlined by) block_locate_free at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:619(inlined by) tlsf_malloc at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf.c:444
+--- 0x40383435: multi_heap_malloc_impl at C:/esp/v5.5.6/esp-idf/components/heap/multi_heap.c:216
+--- 0x40376029: aligned_or_unaligned_alloc at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:93
+--- 0x40376131: heap_caps_aligned_alloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:175
+--- 0x40376161: heap_caps_malloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:202
+--- 0x40375e19: heap_caps_malloc_default at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps.c:118
+--- 0x40384b4d: malloc at C:/esp/v5.5.6/esp-idf/components/newlib/src/heap.c:24
+--- 0x4202366d: lv_malloc_core at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/clib/lv_mem_core_clib.c:66
+--- 0x420237e6: lv_malloc_zeroed at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/lv_mem.c:97
+--- 0x4201ca94: lv_draw_layer_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/draw/lv_draw.c:451
+--- 0x4201c3ae: lv_display_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/display/lv_display.c:109
+--- 0x4200d2f7: display_lvgl_init at C:/Users/RAJAMURUGAN/Desktop/e nose/main/drivers/display.c:931
+--- 0x4200d82f: ui_task at C:/Users/RAJAMURUGAN/Desktop/e nose/main/services/ui_service.c:21
+--- 0x4037dbc1: vPortTaskWrapper at C:/esp/v5.5.6/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:143
+--- 0x42007fdb: uart_ll_get_txfifo_len at C:/esp/v5.5.6/esp-idf/components/hal/esp32s3/include/hal/uart_ll.h:432(inlined by) uart_tx_char at C:/esp/v5.5.6/esp-idf/components/esp_driver_uart/src/uart_vfs.c:190
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/esp/v5.5.6/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+--- 0x4037cedd: panic_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/panic.c:489
+--- 0x4037cea5: esp_system_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40384b3d: __assert_func at C:/esp/v5.5.6/esp-idf/components/newlib/src/assert.c:81
+--- 0x40383a4a: remove_free_block at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:372(inlined by) block_locate_free at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:619(inlined by) tlsf_malloc at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf.c:444
+--- 0x40383435: multi_heap_malloc_impl at C:/esp/v5.5.6/esp-idf/components/heap/multi_heap.c:216
+--- 0x40376029: aligned_or_unaligned_alloc at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:93
+--- 0x40376131: heap_caps_aligned_alloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:175
+--- 0x40376161: heap_caps_malloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:202
+--- 0x40375e19: heap_caps_malloc_default at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps.c:118
+--- 0x40384b4d: malloc at C:/esp/v5.5.6/esp-idf/components/newlib/src/heap.c:24
+--- 0x4202366d: lv_malloc_core at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/clib/lv_mem_core_clib.c:66
+--- 0x420237e6: lv_malloc_zeroed at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/lv_mem.c:97
+--- 0x4201ca94: lv_draw_layer_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/draw/lv_draw.c:451
+--- 0x4201c3ae: lv_display_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/display/lv_display.c:109
+--- 0x4200d2f7: display_lvgl_init at C:/Users/RAJAMURUGAN/Desktop/e nose/main/drivers/display.c:931
+--- 0x4200d82f: ui_task at C:/Users/RAJAMURUGAN/Desktop/e nose/main/services/ui_service.c:21
+--- 0x4037dbc1: vPortTaskWrapper at C:/esp/v5.5.6/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:143
+--- 0x42007fdb: uart_ll_get_txfifo_len at C:/esp/v5.5.6/esp-idf/components/hal/esp32s3/include/hal/uart_ll.h:432(inlined by) uart_tx_char at C:/esp/v5.5.6/esp-idf/components/esp_driver_uart/src/uart_vfs.c:190
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/esp/v5.5.6/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+--- 0x4037cedd: panic_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/panic.c:489
+--- 0x4037cea5: esp_system_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40384b3d: __assert_func at C:/esp/v5.5.6/esp-idf/components/newlib/src/assert.c:81
+--- 0x40383a4a: remove_free_block at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:372(inlined by) block_locate_free at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:619(inlined by) tlsf_malloc at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf.c:444
+--- 0x40383435: multi_heap_malloc_impl at C:/esp/v5.5.6/esp-idf/components/heap/multi_heap.c:216
+--- 0x40376029: aligned_or_unaligned_alloc at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:93
+--- 0x40376131: heap_caps_aligned_alloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:175
+--- 0x40376161: heap_caps_malloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:202
+--- 0x40375e19: heap_caps_malloc_default at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps.c:118
+--- 0x40384b4d: malloc at C:/esp/v5.5.6/esp-idf/components/newlib/src/heap.c:24
+--- 0x4202366d: lv_malloc_core at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/clib/lv_mem_core_clib.c:66
+--- 0x420237e6: lv_malloc_zeroed at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/lv_mem.c:97
+--- 0x4201ca94: lv_draw_layer_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/draw/lv_draw.c:451
+--- 0x4201c3ae: lv_display_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/display/lv_display.c:109
+--- 0x4200d2f7: display_lvgl_init at C:/Users/RAJAMURUGAN/Desktop/e nose/main/drivers/display.c:931
+--- 0x4200d82f: ui_task at C:/Users/RAJAMURUGAN/Desktop/e nose/main/services/ui_service.c:21
+--- 0x4037dbc1: vPortTaskWrapper at C:/esp/v5.5.6/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:143
+--- 0x42007fdb: uart_ll_get_txfifo_len at C:/esp/v5.5.6/esp-idf/components/hal/esp32s3/include/hal/uart_ll.h:432(inlined by) uart_tx_char at C:/esp/v5.5.6/esp-idf/components/esp_driver_uart/src/uart_vfs.c:190
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/esp/v5.5.6/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+--- 0x4037cedd: panic_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/panic.c:489
+--- 0x4037cea5: esp_system_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40384b3d: __assert_func at C:/esp/v5.5.6/esp-idf/components/newlib/src/assert.c:81
+--- 0x40383a4a: remove_free_block at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:372(inlined by) block_locate_free at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:619(inlined by) tlsf_malloc at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf.c:444
+--- 0x40383435: multi_heap_malloc_impl at C:/esp/v5.5.6/esp-idf/components/heap/multi_heap.c:216
+--- 0x40376029: aligned_or_unaligned_alloc at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:93
+--- 0x40376131: heap_caps_aligned_alloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:175
+--- 0x40376161: heap_caps_malloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:202
+--- 0x40375e19: heap_caps_malloc_default at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps.c:118
+--- 0x40384b4d: malloc at C:/esp/v5.5.6/esp-idf/components/newlib/src/heap.c:24
+--- 0x4202366d: lv_malloc_core at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/clib/lv_mem_core_clib.c:66
+--- 0x420237e6: lv_malloc_zeroed at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/lv_mem.c:97
+--- 0x4201ca94: lv_draw_layer_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/draw/lv_draw.c:451
+--- 0x4201c3ae: lv_display_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/display/lv_display.c:109
+--- 0x4200d2f7: display_lvgl_init at C:/Users/RAJAMURUGAN/Desktop/e nose/main/drivers/display.c:931
+--- 0x4200d82f: ui_task at C:/Users/RAJAMURUGAN/Desktop/e nose/main/services/ui_service.c:21
+--- 0x4037dbc1: vPortTaskWrapper at C:/esp/v5.5.6/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:143
+--- 0x42007fdb: uart_ll_get_txfifo_len at C:/esp/v5.5.6/esp-idf/components/hal/esp32s3/include/hal/uart_ll.h:432(inlined by) uart_tx_char at C:/esp/v5.5.6/esp-idf/components/esp_driver_uart/src/uart_vfs.c:190
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/esp/v5.5.6/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+--- 0x4037cedd: panic_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/panic.c:489
+--- 0x4037cea5: esp_system_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40384b3d: __assert_func at C:/esp/v5.5.6/esp-idf/components/newlib/src/assert.c:81
+--- 0x40383a4a: remove_free_block at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:372(inlined by) block_locate_free at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:619(inlined by) tlsf_malloc at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf.c:444
+--- 0x40383435: multi_heap_malloc_impl at C:/esp/v5.5.6/esp-idf/components/heap/multi_heap.c:216
+--- 0x40376029: aligned_or_unaligned_alloc at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:93
+--- 0x40376131: heap_caps_aligned_alloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:175
+--- 0x40376161: heap_caps_malloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:202
+--- 0x40375e19: heap_caps_malloc_default at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps.c:118
+--- 0x40384b4d: malloc at C:/esp/v5.5.6/esp-idf/components/newlib/src/heap.c:24
+--- 0x4202366d: lv_malloc_core at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/clib/lv_mem_core_clib.c:66
+--- 0x420237e6: lv_malloc_zeroed at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/lv_mem.c:97
+--- 0x4201ca94: lv_draw_layer_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/draw/lv_draw.c:451
+--- 0x4201c3ae: lv_display_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/display/lv_display.c:109
+--- 0x4200d2f7: display_lvgl_init at C:/Users/RAJAMURUGAN/Desktop/e nose/main/drivers/display.c:931
+--- 0x4200d82f: ui_task at C:/Users/RAJAMURUGAN/Desktop/e nose/main/services/ui_service.c:21
+--- 0x4037dbc1: vPortTaskWrapper at C:/esp/v5.5.6/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:143
+--- 0x42007fdb: uart_ll_get_txfifo_len at C:/esp/v5.5.6/esp-idf/components/hal/esp32s3/include/hal/uart_ll.h:432(inlined by) uart_tx_char at C:/esp/v5.5.6/esp-idf/components/esp_driver_uart/src/uart_vfs.c:190
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/esp/v5.5.6/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+--- 0x4037cedd: panic_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/panic.c:489
+--- 0x4037cea5: esp_system_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40384b3d: __assert_func at C:/esp/v5.5.6/esp-idf/components/newlib/src/assert.c:81
+--- 0x40383a4a: remove_free_block at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:372(inlined by) block_locate_free at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:619(inlined by) tlsf_malloc at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf.c:444
+--- 0x40383435: multi_heap_malloc_impl at C:/esp/v5.5.6/esp-idf/components/heap/multi_heap.c:216
+--- 0x40376029: aligned_or_unaligned_alloc at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:93
+--- 0x40376131: heap_caps_aligned_alloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:175
+--- 0x40376161: heap_caps_malloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:202
+--- 0x40375e19: heap_caps_malloc_default at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps.c:118
+--- 0x40384b4d: malloc at C:/esp/v5.5.6/esp-idf/components/newlib/src/heap.c:24
+--- 0x4202366d: lv_malloc_core at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/clib/lv_mem_core_clib.c:66
+--- 0x420237e6: lv_malloc_zeroed at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/lv_mem.c:97
+--- 0x4201ca94: lv_draw_layer_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/draw/lv_draw.c:451
+--- 0x4201c3ae: lv_display_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/display/lv_display.c:109
+--- 0x4200d2f7: display_lvgl_init at C:/Users/RAJAMURUGAN/Desktop/e nose/main/drivers/display.c:931
+--- 0x4200d82f: ui_task at C:/Users/RAJAMURUGAN/Desktop/e nose/main/services/ui_service.c:21
+--- 0x4037dbc1: vPortTaskWrapper at C:/esp/v5.5.6/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:143
+--- 0x42007fdb: uart_ll_get_txfifo_len at C:/esp/v5.5.6/esp-idf/components/hal/esp32s3/include/hal/uart_ll.h:432(inlined by) uart_tx_char at C:/esp/v5.5.6/esp-idf/components/esp_driver_uart/src/uart_vfs.c:190
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/esp/v5.5.6/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+--- 0x4037cedd: panic_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/panic.c:489
+--- 0x4037cea5: esp_system_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40384b3d: __assert_func at C:/esp/v5.5.6/esp-idf/components/newlib/src/assert.c:81
+--- 0x40383a4a: remove_free_block at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:372(inlined by) block_locate_free at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:619(inlined by) tlsf_malloc at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf.c:444
+--- 0x40383435: multi_heap_malloc_impl at C:/esp/v5.5.6/esp-idf/components/heap/multi_heap.c:216
+--- 0x40376029: aligned_or_unaligned_alloc at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:93
+--- 0x40376131: heap_caps_aligned_alloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:175
+--- 0x40376161: heap_caps_malloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:202
+--- 0x40375e19: heap_caps_malloc_default at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps.c:118
+--- 0x40384b4d: malloc at C:/esp/v5.5.6/esp-idf/components/newlib/src/heap.c:24
+--- 0x4202366d: lv_malloc_core at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/clib/lv_mem_core_clib.c:66
+--- 0x420237e6: lv_malloc_zeroed at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/lv_mem.c:97
+--- 0x4201ca94: lv_draw_layer_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/draw/lv_draw.c:451
+--- 0x4201c3ae: lv_display_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/display/lv_display.c:109
+--- 0x4200d2f7: display_lvgl_init at C:/Users/RAJAMURUGAN/Desktop/e nose/main/drivers/display.c:931
+--- 0x4200d82f: ui_task at C:/Users/RAJAMURUGAN/Desktop/e nose/main/services/ui_service.c:21
+--- 0x4037dbc1: vPortTaskWrapper at C:/esp/v5.5.6/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:143
+--- 0x42007fdb: uart_ll_get_txfifo_len at C:/esp/v5.5.6/esp-idf/components/hal/esp32s3/include/hal/uart_ll.h:432(inlined by) uart_tx_char at C:/esp/v5.5.6/esp-idf/components/esp_driver_uart/src/uart_vfs.c:190
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/esp/v5.5.6/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+--- 0x4037cedd: panic_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/panic.c:489
+--- 0x4037cea5: esp_system_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40384b3d: __assert_func at C:/esp/v5.5.6/esp-idf/components/newlib/src/assert.c:81
+--- 0x40383a4a: remove_free_block at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:372(inlined by) block_locate_free at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:619(inlined by) tlsf_malloc at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf.c:444
+--- 0x40383435: multi_heap_malloc_impl at C:/esp/v5.5.6/esp-idf/components/heap/multi_heap.c:216
+--- 0x40376029: aligned_or_unaligned_alloc at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:93
+--- 0x40376131: heap_caps_aligned_alloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:175
+--- 0x40376161: heap_caps_malloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:202
+--- 0x40375e19: heap_caps_malloc_default at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps.c:118
+--- 0x40384b4d: malloc at C:/esp/v5.5.6/esp-idf/components/newlib/src/heap.c:24
+--- 0x4202366d: lv_malloc_core at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/clib/lv_mem_core_clib.c:66
+--- 0x420237e6: lv_malloc_zeroed at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/lv_mem.c:97
+--- 0x4201ca94: lv_draw_layer_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/draw/lv_draw.c:451
+--- 0x4201c3ae: lv_display_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/display/lv_display.c:109
+--- 0x4200d2f7: display_lvgl_init at C:/Users/RAJAMURUGAN/Desktop/e nose/main/drivers/display.c:931
+--- 0x4200d82f: ui_task at C:/Users/RAJAMURUGAN/Desktop/e nose/main/services/ui_service.c:21
+--- 0x4037dbc1: vPortTaskWrapper at C:/esp/v5.5.6/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:143
+--- 0x42007fdb: uart_ll_get_txfifo_len at C:/esp/v5.5.6/esp-idf/components/hal/esp32s3/include/hal/uart_ll.h:432(inlined by) uart_tx_char at C:/esp/v5.5.6/esp-idf/components/esp_driver_uart/src/uart_vfs.c:190
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/esp/v5.5.6/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+--- 0x4037cedd: panic_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/panic.c:489
+--- 0x4037cea5: esp_system_abort at C:/esp/v5.5.6/esp-idf/components/esp_system/port/esp_system_chip.c:87
+--- 0x40384b3d: __assert_func at C:/esp/v5.5.6/esp-idf/components/newlib/src/assert.c:81
+--- 0x40383a4a: remove_free_block at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:372(inlined by) block_locate_free at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf_control_functions.h:619(inlined by) tlsf_malloc at C:/esp/v5.5.6/esp-idf/components/heap/tlsf/tlsf.c:444
+--- 0x40383435: multi_heap_malloc_impl at C:/esp/v5.5.6/esp-idf/components/heap/multi_heap.c:216
+--- 0x40376029: aligned_or_unaligned_alloc at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:93
+--- 0x40376131: heap_caps_aligned_alloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:175
+--- 0x40376161: heap_caps_malloc_base at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps_base.c:202
+--- 0x40375e19: heap_caps_malloc_default at C:/esp/v5.5.6/esp-idf/components/heap/heap_caps.c:118
+--- 0x40384b4d: malloc at C:/esp/v5.5.6/esp-idf/components/newlib/src/heap.c:24
+--- 0x4202366d: lv_malloc_core at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/clib/lv_mem_core_clib.c:66
+--- 0x420237e6: lv_malloc_zeroed at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/stdlib/lv_mem.c:97
+--- 0x4201ca94: lv_draw_layer_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/draw/lv_draw.c:451
+--- 0x4201c3ae: lv_display_create at C:/Users/RAJAMURUGAN/Desktop/e nose/managed_components/lvgl__lvgl/src/display/lv_display.c:109
+--- 0x4200d2f7: display_lvgl_init at C:/Users/RAJAMURUGAN/Desktop/e nose/main/drivers/display.c:931
+--- 0x4200d82f: ui_task at C:/Users/RAJAMURUGAN/Desktop/e nose/main/services/ui_service.c:21
+--- 0x4037dbc1: vPortTaskWrapper at C:/esp/v5.5.6/esp-idf/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:143
+--- 0x42007fdb: uart_ll_get_txfifo_len at C:/esp/v5.5.6/esp-idf/components/hal/esp32s3/include/hal/uart_ll.h:432(inlined by) uart_tx_char at C:/esp/v5.5.6/esp-idf/components/esp_driver_uart/src/uart_vfs.c:190
+--- 0x403c8700: _stext at ??:?
+--- 0x403c8918: call_start_cpu0 at C:/esp/v5.5.6/esp-idf/components/bootloader/subproject/main/bootloader_start.c:27
+

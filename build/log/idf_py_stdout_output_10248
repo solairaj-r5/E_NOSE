@@ -1,0 +1,158 @@
+Command: C:\Espressif\tools\python\v5.5.6\venv\Scripts\python.exe C:\esp\v5.5.6\esp-idf\tools/idf_monitor.py -p COM15 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Users\RAJAMURUGAN\Desktop\e nose\build\E_NOSE.elf C:\Users\RAJAMURUGAN\Desktop\e nose\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\tools\python\v5.5.6\venv\Scripts\python.exe' 'C:\esp\v5.5.6\esp-idf\tools\idf.py' '-p' 'COM15'
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x42006a57
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x13ec
+load:0x403c8700,len:0xccc
+load:0x403cb700,len:0x2edc
+entry 0x403c8918
+[0;32mI (24) boot: ESP-IDF v5.5.6 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Dec 24 2026 11:02:06[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (32) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (36) boot: Partition Table:[0m
+[0;32mI (39) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (45) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (51) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (58) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (65) esp_image: segment 0: paddr=00010020 vaddr=3c020020 size=0ac3ch ( 44092) map[0m
+[0;32mI (80) esp_image: segment 1: paddr=0001ac64 vaddr=3fc93900 size=0337ch ( 13180) load[0m
+[0;32mI (83) esp_image: segment 2: paddr=0001dfe8 vaddr=40374000 size=02030h (  8240) load[0m
+[0;32mI (89) esp_image: segment 3: paddr=00020020 vaddr=42000020 size=1500ch ( 86028) map[0m
+[0;32mI (110) esp_image: segment 4: paddr=00035034 vaddr=40376030 size=0d7cch ( 55244) load[0m
+[0;32mI (122) esp_image: segment 5: paddr=00042808 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (129) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (136) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (136) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (136) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (138) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (142) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (147) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (151) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (156) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (160) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (165) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (170) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (174) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (179) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (182) esp_psram: Speed: 80MHz[0m
+[0;32mI (185) cpu_start: Multicore app[0m
+[0;32mI (621) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (629) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (630) cpu_start: Pro cpu start user code[0m
+[0;32mI (630) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (631) app_init: Application information:[0m
+[0;32mI (635) app_init: Project name:     E_NOSE[0m
+[0;32mI (639) app_init: App version:      1[0m
+[0;32mI (642) app_init: Compile time:     Dec 24 2026 10:59:49[0m
+[0;32mI (647) app_init: ELF file SHA256:  d4cde8d19...[0m
+[0;32mI (652) app_init: ESP-IDF:          v5.5.6[0m
+[0;32mI (656) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (659) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (663) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (667) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (674) heap_init: At 3FC97738 len 00051FD8 (327 KiB): RAM[0m
+[0;32mI (679) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (684) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (689) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (694) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (702) spi_flash: detected chip: generic[0m
+[0;32mI (705) spi_flash: flash io: dio[0m
+[0;32mI (708) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (714) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (721) main_task: Started on CPU0[0m
+[0;32mI (721) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (731) main_task: Calling app_main()[0m
+[0;32mI (731) MAIN: E-NOSE firmware booting[0m
+[0;32mI (741) APP: ====================================[0m
+[0;32mI (741) APP: Application: E-NOSE[0m
+[0;32mI (741) APP: Version: 1.0.0[0m
+[0;32mI (751) APP: ====================================[0m
+[0;32mI (751) SYSTEM_MANAGER: System state: NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (761) SYSTEM_MANAGER: Initializing core system[0m
+[0;32mI (761) ERROR_MANAGER: Error Manager initialized[0m
+[0;32mI (771) HEALTH_MONITOR: Health Monitor initialized[0m
+[0;32mI (771) HEALTH_MONITOR: [SYSTEM] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (781) SYSTEM_MANAGER: System state: INITIALIZING -> READY[0m
+[0;32mI (781) SYSTEM_MANAGER: Core system initialized successfully[0m
+[0;32mI (791) APP: Application initialized successfully[0m
+[0;32mI (791) APP: Starting application[0m
+[0;32mI (791) SYSTEM_MANAGER: Starting core system services[0m
+[0;32mI (801) HEALTH_MONITOR: Health Monitor task running on Core 0[0m
+[0;32mI (811) HEALTH_MONITOR: Health Monitor task created[0m
+[0;32mI (811) HEALTH_MONITOR: [SYSTEM] INITIALIZING -> RUNNING[0m
+[0;32mI (811) SYSTEM_MANAGER: System state: READY -> RUNNING[0m
+[0;32mI (821) SYSTEM_MANAGER: Core system services started[0m
+[0;32mI (821) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (831) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (831) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (841) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (841) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (851) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (861) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (861) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (871) HEALTH_MONITOR: I2C      | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (881) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (891) HEALTH_MONITOR: SPI      | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (891) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (901) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (901) APP: Fault testing is DISABLED[0m
+[0;32mI (911) APP: Application started successfully[0m
+[0;32mI (911) APP: Application supervision started[0m
+[0;32mI (9911) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (9911) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (9911) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (9911) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (9911) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (9921) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (9931) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (9931) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (9941) HEALTH_MONITOR: I2C      | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (9951) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (9961) HEALTH_MONITOR: SPI      | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (9961) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (9971) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (19971) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (19971) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (19971) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (19971) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (19971) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (19981) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (19991) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (20001) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (20001) HEALTH_MONITOR: I2C      | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (20011) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (20021) HEALTH_MONITOR: SPI      | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (20021) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (20031) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (30041) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (30041) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (30041) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (30041) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (30041) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (30051) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (30061) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (30071) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (30071) HEALTH_MONITOR: I2C      | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (30081) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (30091) HEALTH_MONITOR: SPI      | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (30091) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (30101) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (40111) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (40111) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (40111) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (40111) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (40111) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (40121) HEALTH_MONITOR: DISPLAY  | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (40131) HEALTH_MONITOR: TOUCH    | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (40141) HEALTH_MONITOR: UI       | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (40141) HEALTH_MONITOR: I2C      | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (40151) HEALTH_MONITOR: BMP280   | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (40161) HEALTH_MONITOR: SPI      | NOT_INITIALIZED  | Errors: 0 | Recovery: 0[0m
+[0;32mI (40161) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (40171) SYSTEM_MANAGER: ===================================[0m

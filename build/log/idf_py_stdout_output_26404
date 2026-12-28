@@ -1,0 +1,1419 @@
+Command: C:\Espressif\tools\python\v5.5.6\venv\Scripts\python.exe C:\esp\v5.5.6\esp-idf\tools/idf_monitor.py -p COM15 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Users\RAJAMURUGAN\Desktop\e nose\build\E_NOSE.elf C:\Users\RAJAMURUGAN\Desktop\e nose\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\tools\python\v5.5.6\venv\Scripts\python.exe' 'C:\esp\v5.5.6\esp-idf\tools\idf.py' '-p' 'COM15'
+[0;32mI (1004) HEALTH_MONITOR: [I2C] NOT_INITIALIZED -> INITIALIZING[0m
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x42007a5f
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x13ec
+load:0x403c8700,len:0xccc
+load:0x403cb700,len:0x2edc
+entry 0x403c8918
+[0;32mI (24) boot: ESP-IDF v5.5.6 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Dec 24 2026 11:02:06[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (32) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (36) boot: Partition Table:[0m
+[0;32mI (39) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (45) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (51) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (58) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (65) esp_image: segment 0: paddr=00010020 vaddr=3c080020 size=45974h (285044) map[0m
+[0;32mI (123) esp_image: segment 1: paddr=0005599c vaddr=3fc97d00 size=03f44h ( 16196) load[0m
+[0;32mI (127) esp_image: segment 2: paddr=000598e8 vaddr=40374000 size=06730h ( 26416) load[0m
+[0;32mI (133) esp_image: segment 3: paddr=00060020 vaddr=42000020 size=72c84h (470148) map[0m
+[0;32mI (219) esp_image: segment 4: paddr=000d2cac vaddr=4037a730 size=0d4e4h ( 54500) load[0m
+[0;32mI (231) esp_image: segment 5: paddr=000e0198 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (240) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (245) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (245) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (246) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (248) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (252) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (256) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (260) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (265) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (270) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (275) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (280) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (284) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (289) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (292) esp_psram: Speed: 80MHz[0m
+[0;32mI (295) cpu_start: Multicore app[0m
+[0;32mI (730) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (739) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (740) cpu_start: Pro cpu start user code[0m
+[0;32mI (740) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (741) app_init: Application information:[0m
+[0;32mI (745) app_init: Project name:     E_NOSE[0m
+[0;32mI (749) app_init: App version:      1[0m
+[0;32mI (752) app_init: Compile time:     Dec 24 2026 13:32:56[0m
+[0;32mI (757) app_init: ELF file SHA256:  46c3bd73f...[0m
+[0;32mI (761) app_init: ESP-IDF:          v5.5.6[0m
+[0;32mI (765) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (769) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (773) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (777) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (783) heap_init: At 3FC9CD90 len 0004C980 (306 KiB): RAM[0m
+[0;32mI (788) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (793) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (799) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (804) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (812) spi_flash: detected chip: generic[0m
+[0;32mI (814) spi_flash: flash io: dio[0m
+[0;32mI (818) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (824) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (830) main_task: Started on CPU0[0m
+[0;32mI (830) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (840) main_task: Calling app_main()[0m
+[0;32mI (840) MAIN: E-NOSE firmware booting[0m
+[0;32mI (850) APP: ====================================[0m
+[0;32mI (850) APP: Application: E-NOSE v1.0.0[0m
+[0;32mI (860) APP: ====================================[0m
+[0;32mI (880) BIOS_CFG: [BIOS TABLE] BMP280 Temp/Press  (I2C 0x76/77) -> ENABLED[0m
+[0;32mI (880) BIOS_CFG: [BIOS TABLE] DHT11 Humidity     (GPIO 13    ) -> DISABLED[0m
+[0;32mI (880) BIOS_CFG: [BIOS TABLE] ENS160 Air Quality (I2C 0x52   ) -> DISABLED[0m
+[0;32mI (890) BIOS_CFG: [BIOS TABLE] MQ135 Gas Sensor   (ADC1 GPIO1 ) -> ENABLED[0m
+[0;32mI (890) BIOS_CFG: [BIOS TABLE] MQ4 Methane Gas    (ADC1 GPIO3 ) -> ENABLED[0m
+[0;32mI (900) BIOS_CFG: [BIOS TABLE] Soil Moisture      (ADC2 GPIO12) -> ENABLED[0m
+[0;32mI (910) BIOS_CFG: [BIOS TABLE] Wi-Fi Radio        (Internal RF) -> DISABLED[0m
+[0;32mI (910) SYSTEM_MANAGER: System state: NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (920) SYSTEM_MANAGER: Initializing core system[0m
+[0;32mI (920) ERROR_MANAGER: Error Manager initialized[0m
+[0;32mI (930) HEALTH_MONITOR: Health Monitor initialized[0m
+[0;32mI (930) HEALTH_MONITOR: [SYSTEM] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (940) SYSTEM_MANAGER: System state: INITIALIZING -> READY[0m
+[0;32mI (940) SYSTEM_MANAGER: Core system initialized successfully[0m
+[0;32mI (950) SYSTEM_MANAGER: Starting core system services[0m
+[0;32mI (950) HEALTH_MONITOR: Health Monitor task running on Core 0[0m
+[0;32mI (960) HEALTH_MONITOR: Health Monitor task created[0m
+[0;32mI (960) HEALTH_MONITOR: [SYSTEM] INITIALIZING -> RUNNING[0m
+[0;32mI (970) SYSTEM_MANAGER: System state: READY -> RUNNING[0m
+[0;32mI (970) SYSTEM_MANAGER: Core system services started[0m
+[0;32mI (980) APP: [BIOS] Initializing I2C HAL[0m
+[0;32mI (980) HEALTH_MONITOR: [I2C] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (990) HAL_I2C: Initializing I2C master bus[0m
+[0;32mI (990) HAL_I2C: I2C bus initialized successfully[0m
+[0;32mI (990) HAL_I2C: SDA GPIO: 11[0m
+[0;32mI (1000) HAL_I2C: SCL GPIO: 10[0m
+[0;32mI (1000) HAL_I2C: Timeout: 100 ms[0m
+[0;32mI (1000) HEALTH_MONITOR: [I2C] INITIALIZING -> RUNNING[0m
+[0;32mI (1010) APP: [BIOS] I/O expander detected at 0x20[0m
+[0;32mI (1010) APP: [BIOS] Initializing SPI HAL[0m
+[0;32mI (1020) HEALTH_MONITOR: [SPI] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1020) HAL_SPI: Initializing LCD QSPI bus[0m
+[0;32mI (1030) HAL_SPI: QSPI bus initialized successfully[0m
+[0;32mI (1030) HAL_SPI: Using official SPD2010 QSPI configuration[0m
+[0;32mI (1040) HAL_SPI: Maximum transfer size: 32960 bytes[0m
+[0;32mI (1040) HEALTH_MONITOR: [SPI] INITIALIZING -> RUNNING[0m
+[0;32mI (1040) APP: [BIOS] Initializing ADC HAL[0m
+[0;32mI (1050) HEALTH_MONITOR: [ADC] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1050) HAL_ADC: Curve-fitting calibration enabled for ADC1[0m
+[0;32mI (1060) HAL_ADC: Curve-fitting calibration enabled for ADC2[0m
+[0;32mI (1060) HAL_ADC: ADC HAL initialized[0m
+[0;32mI (1070) HEALTH_MONITOR: [ADC] INITIALIZING -> RUNNING[0m
+[0;32mI (1070) HEALTH_MONITOR: [DISPLAY] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1080) DISPLAY: Initializing SPD2010 LCD[0m
+[0;32mI (1080) DISPLAY: Starting LCD and touch hardware reset[0m
+[0;32mI (1090) HAL_I2C: Device registered: 0x20[0m
+[0;32mI (1300) DISPLAY: LCD and touch reset sequence completed[0m
+[0;32mI (1300) DISPLAY: DMA buffer allocated: 32960 bytes[0m
+[0;32mI (1300) DISPLAY: LCD panel I/O created[0m
+[0;32mI (1300) spd2010: LCD panel create success, version: 2.0.0[0m
+[0;32mI (1300) DISPLAY: SPD2010 panel created[0m
+[0;32mI (1470) DISPLAY: SPD2010 LCD initialized successfully[0m
+[0;32mI (1470) DISPLAY: Resolution: 412 x 412[0m
+[0;32mI (1470) DISPLAY: Colour format: RGB565[0m
+[0;32mI (1500) DISPLAY: Display filled with colour 0x0000[0m
+[0;32mI (1500) HEALTH_MONITOR: [DISPLAY] INITIALIZING -> RUNNING[0m
+[0;32mI (1500) HEALTH_MONITOR: [TOUCH] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1510) TOUCH: Initializing SPD2010 touchscreen[0m
+[0;32mI (1510) TOUCH: Touch controller detected at 0x53[0m
+[0;32mI (1520) SPD2010: Touch panel create success, version: 2.1.0[0m
+[0;32mI (1520) TOUCH: SPD2010 touchscreen initialized[0m
+[0;32mI (1530) TOUCH: Touch resolution: 412 x 412[0m
+[0;32mI (1530) HEALTH_MONITOR: [TOUCH] INITIALIZING -> RUNNING[0m
+[0;32mI (1540) HEALTH_MONITOR: [UI] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1540) UI_SERVICE: UI task started on Core 1[0m
+[0;32mI (1540) BMP280_SERVICE: Sensor task started on Core 0[0m
+[0;32mI (1550) DISPLAY: Initializing LVGL display[0m
+[0;32mI (1550) HEALTH_MONITOR: [BMP280] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1560) DISPLAY: LVGL display initialized[0m
+[1;31mE (1560) BMP280: BMP280 not detected[0m
+[0;32mI (1560) DISPLAY: LVGL buffer size: 32960 bytes each[0m
+[1;31mE (1570) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 1[0m
+[0;32mI (1570) DISPLAY: LVGL tick: 2 ms[0m
+[0;32mI (1580) HEALTH_MONITOR: [BMP280] INITIALIZING -> OFFLINE[0m
+[0;32mI (1580) TOUCH: LVGL touch input initialized[0m
+[0;33mW (1540) APP: [BIOS GATE] DHT11 locked out by BIOS configuration[0m
+[0;32mI (1600) HEALTH_MONITOR: [DHT11] NOT_INITIALIZED -> OFFLINE[0m
+[0;32mI (1600) UI: E-NOSE interface initialized[0m
+[0;33mW (1600) APP: [BIOS GATE] ENS160 locked out by BIOS configuration[0m
+[0;32mI (1610) DISPLAY: LCD backlight: ON[0m
+[0;32mI (1610) HEALTH_MONITOR: [ENS160] NOT_INITIALIZED -> OFFLINE[0m
+[0;32mI (1620) HEALTH_MONITOR: [UI] INITIALIZING -> RUNNING[0m
+[0;32mI (1620) HEALTH_MONITOR: [MQ135] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1630) UI_SERVICE: UI service running (OS DASHBOARD)[0m
+[0;32mI (1620) HEALTH_MONITOR: [MQ4] NOT_INITIALIZED -> INITIALIZING[0m
+[1;31mE (1650) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 1[0m
+[0;32mI (1650) HEALTH_MONITOR: [MQ4] INITIALIZING -> DEGRADED[0m
+[0;32mI (1620) HEALTH_MONITOR: [SOIL] NOT_INITIALIZED -> INITIALIZING[0m
+[1;31mE (1670) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 1[0m
+[0;32mI (1670) HEALTH_MONITOR: [SOIL] INITIALIZING -> DEGRADED[0m
+[1;31mE (1630) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 1[0m
+[0;32mI (1690) HEALTH_MONITOR: [MQ135] INITIALIZING -> DEGRADED[0m
+[0;33mW (1620) APP: [BIOS GATE] Wi-Fi Radio DISABLED in BIOS (No RF access in OS)[0m
+[0;32mI (1700) SYSTEM_MANAGER: System state: RUNNING -> DEGRADED[0m
+[0;32mI (1710) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (1710) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (1720) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (1720) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (1730) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[1;31mE (1730) lcd_panel.io.i2c: panel_io_i2c_tx_buffer(197): i2c transaction failed[0m
+[0;32mI (1730) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[1;31mE (1740) SPD2010: write_tp_cpu_start_cmd(276): Tx failed[0m
+[0;32mI (1750) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[1;31mE (1750) SPD2010: tp_read_data(469): Write cpu start cmd failed[0m
+[0;32mI (1760) HEALTH_MONITOR: UI       | RUNNING          | Errors: 0 | Recovery: 0[0m
+[1;31mE (1760) SPD2010: read_data(163): read data failed[0m
+[0;32mI (1770) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;33mW (1780) TOUCH: Touch read failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (1780) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (1790) TOUCH: Touch communication restored[0m
+[0;32mI (1790) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (1810) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (1810) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (1820) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (1830) HEALTH_MONITOR: MQ135    | DEGRADED         | Errors: 1 | Recovery: 0[0m
+[0;32mI (1830) HEALTH_MONITOR: MQ4      | DEGRADED         | Errors: 1 | Recovery: 0[0m
+[0;32mI (1840) HEALTH_MONITOR: SOIL     | DEGRADED         | Errors: 1 | Recovery: 0[0m
+[0;32mI (1850) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (1850) SYSTEM_MANAGER: ===================================[0m
+[1;31mE (2660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 2[0m
+[1;31mE (2680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 2[0m
+[1;31mE (2690) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 2[0m
+[1;31mE (3660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 3[0m
+[0;32mI (3660) HEALTH_MONITOR: [MQ4] DEGRADED -> OFFLINE[0m
+[1;31mE (3680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 3[0m
+[0;32mI (3680) HEALTH_MONITOR: [SOIL] DEGRADED -> OFFLINE[0m
+[1;31mE (3690) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 3[0m
+[0;32mI (3690) HEALTH_MONITOR: [MQ135] DEGRADED -> OFFLINE[0m
+[0;32mI (6590) HEALTH_MONITOR: [BMP280] Recovery attempt: 1[0m
+[1;31mE (6590) BMP280: BMP280 not detected[0m
+[1;31mE (6590) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 2[0m
+[0;32mI (6590) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (8660) HEALTH_MONITOR: [MQ4] Recovery attempt: 1[0m
+[1;31mE (8660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 4[0m
+[0;32mI (8660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (8680) HEALTH_MONITOR: [SOIL] Recovery attempt: 1[0m
+[1;31mE (8680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 4[0m
+[0;32mI (8680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (8690) HEALTH_MONITOR: [MQ135] Recovery attempt: 1[0m
+[1;31mE (8690) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 4[0m
+[0;32mI (8700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (10860) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (10860) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (10860) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (10860) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (10860) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10870) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10880) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10890) HEALTH_MONITOR: UI       | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10890) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10900) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10910) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10910) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 2 | Recovery: 1[0m
+[0;32mI (10920) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10930) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10940) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 4 | Recovery: 1[0m
+[0;32mI (10940) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 4 | Recovery: 1[0m
+[0;32mI (10950) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 4 | Recovery: 1[0m
+[0;32mI (10960) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (10960) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (11600) HEALTH_MONITOR: [BMP280] Recovery attempt: 2[0m
+[1;31mE (11600) BMP280: BMP280 not detected[0m
+[1;31mE (11600) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 3[0m
+[0;32mI (11600) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (11640) UI_SERVICE: Internal heap: 197559 bytes | PSRAM: 8385544 bytes[0m
+[1;31mE (11960) ERROR_MANAGER: [UI] Heartbeat timeout | Error: ESP_ERR_TIMEOUT | Count: 1[0m
+[0;33mW (11960) HEALTH_MONITOR: [UI] Heartbeat timeout - OFFLINE[0m
+[0;32mI (13660) HEALTH_MONITOR: [MQ4] Recovery attempt: 2[0m
+[1;31mE (13660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 5[0m
+[0;32mI (13660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (13680) HEALTH_MONITOR: [SOIL] Recovery attempt: 2[0m
+[1;31mE (13680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 5[0m
+[0;32mI (13680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (13700) HEALTH_MONITOR: [MQ135] Recovery attempt: 2[0m
+[1;31mE (13700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 5[0m
+[0;32mI (13700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (16610) HEALTH_MONITOR: [BMP280] Recovery attempt: 3[0m
+[1;31mE (16610) BMP280: BMP280 not detected[0m
+[1;31mE (16610) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 4[0m
+[0;32mI (16610) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (18660) HEALTH_MONITOR: [MQ4] Recovery attempt: 3[0m
+[1;31mE (18660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 6[0m
+[0;32mI (18660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (18680) HEALTH_MONITOR: [SOIL] Recovery attempt: 3[0m
+[1;31mE (18680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 6[0m
+[0;32mI (18680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (18700) HEALTH_MONITOR: [MQ135] Recovery attempt: 3[0m
+[1;31mE (18700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 6[0m
+[0;32mI (18700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (20970) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (20970) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (20970) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (20970) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (20970) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (20980) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (20990) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21000) HEALTH_MONITOR: UI       | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (21000) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21010) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21020) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21020) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 4 | Recovery: 3[0m
+[0;32mI (21030) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21040) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21050) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 6 | Recovery: 3[0m
+[0;32mI (21050) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 6 | Recovery: 3[0m
+[0;32mI (21060) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 6 | Recovery: 3[0m
+[0;32mI (21070) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (21070) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (21620) HEALTH_MONITOR: [BMP280] Recovery attempt: 4[0m
+[1;31mE (21620) BMP280: BMP280 not detected[0m
+[1;31mE (21620) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 5[0m
+[0;32mI (21620) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (21640) UI_SERVICE: Internal heap: 197559 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (23660) HEALTH_MONITOR: [MQ4] Recovery attempt: 4[0m
+[1;31mE (23660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 7[0m
+[0;32mI (23660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (23680) HEALTH_MONITOR: [SOIL] Recovery attempt: 4[0m
+[1;31mE (23680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 7[0m
+[0;32mI (23680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (23700) HEALTH_MONITOR: [MQ135] Recovery attempt: 4[0m
+[1;31mE (23700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 7[0m
+[0;32mI (23700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (26630) HEALTH_MONITOR: [BMP280] Recovery attempt: 5[0m
+[1;31mE (26630) BMP280: BMP280 not detected[0m
+[1;31mE (26630) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 6[0m
+[0;32mI (26630) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (28660) HEALTH_MONITOR: [MQ4] Recovery attempt: 5[0m
+[1;31mE (28660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 8[0m
+[0;32mI (28660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (28680) HEALTH_MONITOR: [SOIL] Recovery attempt: 5[0m
+[1;31mE (28680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 8[0m
+[0;32mI (28680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (28700) HEALTH_MONITOR: [MQ135] Recovery attempt: 5[0m
+[1;31mE (28700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 8[0m
+[0;32mI (28700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (31080) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (31080) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (31080) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (31080) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (31080) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31090) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31100) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31110) HEALTH_MONITOR: UI       | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (31110) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31120) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31130) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31130) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 6 | Recovery: 5[0m
+[0;32mI (31140) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31150) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31160) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 8 | Recovery: 5[0m
+[0;32mI (31160) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 8 | Recovery: 5[0m
+[0;32mI (31170) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 8 | Recovery: 5[0m
+[0;32mI (31180) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (31180) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (31640) HEALTH_MONITOR: [BMP280] Recovery attempt: 6[0m
+[1;31mE (31640) BMP280: BMP280 not detected[0m
+[1;31mE (31640) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 7[0m
+[0;32mI (31640) UI_SERVICE: Internal heap: 197559 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (31640) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (33660) HEALTH_MONITOR: [MQ4] Recovery attempt: 6[0m
+[1;31mE (33660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 9[0m
+[0;32mI (33660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (33680) HEALTH_MONITOR: [SOIL] Recovery attempt: 6[0m
+[1;31mE (33680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 9[0m
+[0;32mI (33680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (33700) HEALTH_MONITOR: [MQ135] Recovery attempt: 6[0m
+[1;31mE (33700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 9[0m
+[0;32mI (33700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (36650) HEALTH_MONITOR: [BMP280] Recovery attempt: 7[0m
+[1;31mE (36650) BMP280: BMP280 not detected[0m
+[1;31mE (36650) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 8[0m
+[0;32mI (36650) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (38660) HEALTH_MONITOR: [MQ4] Recovery attempt: 7[0m
+[1;31mE (38660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 10[0m
+[0;32mI (38660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (38680) HEALTH_MONITOR: [SOIL] Recovery attempt: 7[0m
+[1;31mE (38680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 10[0m
+[0;32mI (38680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (38700) HEALTH_MONITOR: [MQ135] Recovery attempt: 7[0m
+[1;31mE (38700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 10[0m
+[0;32mI (38700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (41190) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (41190) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (41190) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (41190) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (41190) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41200) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41210) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41220) HEALTH_MONITOR: UI       | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (41220) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41230) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41240) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41240) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 8 | Recovery: 7[0m
+[0;32mI (41250) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41260) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41270) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 10 | Recovery: 7[0m
+[0;32mI (41270) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 10 | Recovery: 7[0m
+[0;32mI (41280) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 10 | Recovery: 7[0m
+[0;32mI (41290) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (41290) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (41640) UI_SERVICE: Internal heap: 197559 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (41660) HEALTH_MONITOR: [BMP280] Recovery attempt: 8[0m
+[1;31mE (41660) BMP280: BMP280 not detected[0m
+[1;31mE (41660) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 9[0m
+[0;32mI (41660) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (43660) HEALTH_MONITOR: [MQ4] Recovery attempt: 8[0m
+[1;31mE (43660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 11[0m
+[0;32mI (43660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (43680) HEALTH_MONITOR: [SOIL] Recovery attempt: 8[0m
+[1;31mE (43680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 11[0m
+[0;32mI (43680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (43700) HEALTH_MONITOR: [MQ135] Recovery attempt: 8[0m
+[1;31mE (43700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 11[0m
+[0;32mI (43700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (46670) HEALTH_MONITOR: [BMP280] Recovery attempt: 9[0m
+[1;31mE (46670) BMP280: BMP280 not detected[0m
+[1;31mE (46670) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 10[0m
+[0;32mI (46670) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (48660) HEALTH_MONITOR: [MQ4] Recovery attempt: 9[0m
+[1;31mE (48660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 12[0m
+[0;32mI (48660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (48680) HEALTH_MONITOR: [SOIL] Recovery attempt: 9[0m
+[1;31mE (48680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 12[0m
+[0;32mI (48680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (48700) HEALTH_MONITOR: [MQ135] Recovery attempt: 9[0m
+[1;31mE (48700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 12[0m
+[0;32mI (48700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (51300) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (51300) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (51300) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (51300) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (51300) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (51310) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (51320) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (51330) HEALTH_MONITOR: UI       | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (51330) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (51340) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (51350) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (51350) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 10 | Recovery: 9[0m
+[0;32mI (51360) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (51370) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (51380) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 12 | Recovery: 9[0m
+[0;32mI (51380) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 12 | Recovery: 9[0m
+[0;32mI (51390) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 12 | Recovery: 9[0m
+[0;32mI (51400) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (51400) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (51640) UI_SERVICE: Internal heap: 197559 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (51680) HEALTH_MONITOR: [BMP280] Recovery attempt: 10[0m
+[1;31mE (51680) BMP280: BMP280 not detected[0m
+[1;31mE (51680) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 11[0m
+[0;32mI (51680) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (53660) HEALTH_MONITOR: [MQ4] Recovery attempt: 10[0m
+[1;31mE (53660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 13[0m
+[0;32mI (53660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (53680) HEALTH_MONITOR: [SOIL] Recovery attempt: 10[0m
+[1;31mE (53680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 13[0m
+[0;32mI (53680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (53700) HEALTH_MONITOR: [MQ135] Recovery attempt: 10[0m
+[1;31mE (53700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 13[0m
+[0;32mI (53700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (56690) HEALTH_MONITOR: [BMP280] Recovery attempt: 11[0m
+[1;31mE (56690) BMP280: BMP280 not detected[0m
+[1;31mE (56690) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 12[0m
+[0;32mI (56690) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (58660) HEALTH_MONITOR: [MQ4] Recovery attempt: 11[0m
+[1;31mE (58660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 14[0m
+[0;32mI (58660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (58680) HEALTH_MONITOR: [SOIL] Recovery attempt: 11[0m
+[1;31mE (58680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 14[0m
+[0;32mI (58680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (58700) HEALTH_MONITOR: [MQ135] Recovery attempt: 11[0m
+[1;31mE (58700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 14[0m
+[0;32mI (58700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (61410) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (61410) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (61410) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (61410) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (61410) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (61420) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (61430) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (61440) HEALTH_MONITOR: UI       | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (61440) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (61450) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (61460) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (61460) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 12 | Recovery: 11[0m
+[0;32mI (61470) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (61480) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (61490) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 14 | Recovery: 11[0m
+[0;32mI (61490) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 14 | Recovery: 11[0m
+[0;32mI (61500) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 14 | Recovery: 11[0m
+[0;32mI (61510) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (61510) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (61640) UI_SERVICE: Internal heap: 197559 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (61700) HEALTH_MONITOR: [BMP280] Recovery attempt: 12[0m
+[1;31mE (61700) BMP280: BMP280 not detected[0m
+[1;31mE (61700) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 13[0m
+[0;32mI (61700) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (63660) HEALTH_MONITOR: [MQ4] Recovery attempt: 12[0m
+[1;31mE (63660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 15[0m
+[0;32mI (63660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (63680) HEALTH_MONITOR: [SOIL] Recovery attempt: 12[0m
+[1;31mE (63680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 15[0m
+[0;32mI (63680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (63700) HEALTH_MONITOR: [MQ135] Recovery attempt: 12[0m
+[1;31mE (63700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 15[0m
+[0;32mI (63700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (66710) HEALTH_MONITOR: [BMP280] Recovery attempt: 13[0m
+[1;31mE (66710) BMP280: BMP280 not detected[0m
+[1;31mE (66710) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 14[0m
+[0;32mI (66710) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (68660) HEALTH_MONITOR: [MQ4] Recovery attempt: 13[0m
+[1;31mE (68660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 16[0m
+[0;32mI (68660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (68680) HEALTH_MONITOR: [SOIL] Recovery attempt: 13[0m
+[1;31mE (68680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 16[0m
+[0;32mI (68680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (68700) HEALTH_MONITOR: [MQ135] Recovery attempt: 13[0m
+[1;31mE (68700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 16[0m
+[0;32mI (68700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (71520) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (71520) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (71520) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (71520) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (71520) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (71530) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (71540) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (71550) HEALTH_MONITOR: UI       | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (71550) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (71560) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (71570) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (71570) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 14 | Recovery: 13[0m
+[0;32mI (71580) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (71590) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (71600) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 16 | Recovery: 13[0m
+[0;32mI (71600) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 16 | Recovery: 13[0m
+[0;32mI (71610) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 16 | Recovery: 13[0m
+[0;32mI (71620) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (71620) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (71640) UI_SERVICE: Internal heap: 197559 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (71720) HEALTH_MONITOR: [BMP280] Recovery attempt: 14[0m
+[1;31mE (71720) BMP280: BMP280 not detected[0m
+[1;31mE (71720) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 15[0m
+[0;32mI (71720) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (73660) HEALTH_MONITOR: [MQ4] Recovery attempt: 14[0m
+[1;31mE (73660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 17[0m
+[0;32mI (73660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (73680) HEALTH_MONITOR: [SOIL] Recovery attempt: 14[0m
+[1;31mE (73680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 17[0m
+[0;32mI (73680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (73700) HEALTH_MONITOR: [MQ135] Recovery attempt: 14[0m
+[1;31mE (73700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 17[0m
+[0;32mI (73700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (76730) HEALTH_MONITOR: [BMP280] Recovery attempt: 15[0m
+[1;31mE (76730) BMP280: BMP280 not detected[0m
+[1;31mE (76730) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 16[0m
+[0;32mI (76730) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;33mW (78080) UI_SERVICE: BOOT button held 2s -> Opening BIOS SETUP[0m
+[0;32mI (78660) HEALTH_MONITOR: [MQ4] Recovery attempt: 15[0m
+[1;31mE (78660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 18[0m
+[0;32mI (78660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (78680) HEALTH_MONITOR: [SOIL] Recovery attempt: 15[0m
+[1;31mE (78680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 18[0m
+[0;32mI (78680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (78700) HEALTH_MONITOR: [MQ135] Recovery attempt: 15[0m
+[1;31mE (78700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 18[0m
+[0;32mI (78700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (81630) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (81630) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (81630) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (81630) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (81630) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (81640) UI_SERVICE: Internal heap: 189975 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (81640) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (81660) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (81660) HEALTH_MONITOR: UI       | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (81670) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (81680) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (81680) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (81690) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 16 | Recovery: 15[0m
+[0;32mI (81700) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (81700) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (81710) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 18 | Recovery: 15[0m
+[0;32mI (81720) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 18 | Recovery: 15[0m
+[0;32mI (81730) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 18 | Recovery: 15[0m
+[0;32mI (81730) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (81740) HEALTH_MONITOR: [BMP280] Recovery attempt: 16[0m
+[0;32mI (81740) SYSTEM_MANAGER: ===================================[0m
+[1;31mE (81740) BMP280: BMP280 not detected[0m
+[1;31mE (81750) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 17[0m
+[0;32mI (81760) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (83660) HEALTH_MONITOR: [MQ4] Recovery attempt: 16[0m
+[1;31mE (83660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 19[0m
+[0;32mI (83660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (83680) HEALTH_MONITOR: [SOIL] Recovery attempt: 16[0m
+[1;31mE (83680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 19[0m
+[0;32mI (83680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (83700) HEALTH_MONITOR: [MQ135] Recovery attempt: 16[0m
+[1;31mE (83700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 19[0m
+[0;32mI (83700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (86770) HEALTH_MONITOR: [BMP280] Recovery attempt: 17[0m
+[1;31mE (86770) BMP280: BMP280 not detected[0m
+[1;31mE (86770) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 18[0m
+[0;32mI (86770) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (88660) HEALTH_MONITOR: [MQ4] Recovery attempt: 17[0m
+[1;31mE (88660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 20[0m
+[0;32mI (88660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (88680) HEALTH_MONITOR: [SOIL] Recovery attempt: 17[0m
+[1;31mE (88680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 20[0m
+[0;32mI (88680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (88700) HEALTH_MONITOR: [MQ135] Recovery attempt: 17[0m
+[1;31mE (88700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 20[0m
+[0;32mI (88700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (91640) UI_SERVICE: Internal heap: 189959 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (91780) HEALTH_MONITOR: [BMP280] Recovery attempt: 18[0m
+[0;32mI (91780) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[1;31mE (91780) BMP280: BMP280 not detected[0m
+[1;31mE (91780) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 19[0m
+[0;32mI (91790) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (91790) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (91800) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (91800) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (91810) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (91810) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (91820) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (91830) HEALTH_MONITOR: UI       | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (91840) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (91840) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (91850) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (91860) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 19 | Recovery: 18[0m
+[0;32mI (91860) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (91870) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 0 | Recovery: 0[0m
+[0;32mI (91880) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 20 | Recovery: 17[0m
+[0;32mI (91890) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 20 | Recovery: 17[0m
+[0;32mI (91890) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 20 | Recovery: 17[0m
+[0;32mI (91900) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (91910) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (93660) HEALTH_MONITOR: [MQ4] Recovery attempt: 18[0m
+[1;31mE (93660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 21[0m
+[0;32mI (93660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (93680) HEALTH_MONITOR: [SOIL] Recovery attempt: 18[0m
+[1;31mE (93680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 21[0m
+[0;32mI (93680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (93700) HEALTH_MONITOR: [MQ135] Recovery attempt: 18[0m
+[1;31mE (93700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 21[0m
+[0;32mI (93700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (96790) HEALTH_MONITOR: [BMP280] Recovery attempt: 19[0m
+[1;31mE (96790) BMP280: BMP280 not detected[0m
+[1;31mE (96790) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 20[0m
+[0;32mI (96790) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (98660) HEALTH_MONITOR: [MQ4] Recovery attempt: 19[0m
+[1;31mE (98660) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 22[0m
+[0;32mI (98660) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (98680) HEALTH_MONITOR: [SOIL] Recovery attempt: 19[0m
+[1;31mE (98680) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 22[0m
+[0;32mI (98680) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (98700) HEALTH_MONITOR: [MQ135] Recovery attempt: 19[0m
+[1;31mE (98700) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 22[0m
+[0;32mI (98700) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (100470) BIOS_CFG: BIOS configuration saved to NVS flash[0m
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379e5e
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x13ec
+load:0x403c8700,len:0xccc
+load:0x403cb700,len:0x2edc
+entry 0x403c8918
+[0;32mI (24) boot: ESP-IDF v5.5.6 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Dec 24 2026 11:02:06[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (32) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (36) boot: Partition Table:[0m
+[0;32mI (38) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (44) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (51) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (57) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (64) esp_image: segment 0: paddr=00010020 vaddr=3c080020 size=45974h (285044) map[0m
+[0;32mI (123) esp_image: segment 1: paddr=0005599c vaddr=3fc97d00 size=03f44h ( 16196) load[0m
+[0;32mI (127) esp_image: segment 2: paddr=000598e8 vaddr=40374000 size=06730h ( 26416) load[0m
+[0;32mI (133) esp_image: segment 3: paddr=00060020 vaddr=42000020 size=72c84h (470148) map[0m
+[0;32mI (219) esp_image: segment 4: paddr=000d2cac vaddr=4037a730 size=0d4e4h ( 54500) load[0m
+[0;32mI (231) esp_image: segment 5: paddr=000e0198 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (240) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (245) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (246) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (246) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (248) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (252) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (256) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (260) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (265) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (270) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (275) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (280) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (284) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (289) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (292) esp_psram: Speed: 80MHz[0m
+[0;32mI (295) cpu_start: Multicore app[0m
+[0;32mI (731) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (739) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (740) cpu_start: Pro cpu start user code[0m
+[0;32mI (740) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (741) app_init: Application information:[0m
+[0;32mI (745) app_init: Project name:     E_NOSE[0m
+[0;32mI (749) app_init: App version:      1[0m
+[0;32mI (752) app_init: Compile time:     Dec 24 2026 13:32:56[0m
+[0;32mI (757) app_init: ELF file SHA256:  46c3bd73f...[0m
+[0;32mI (761) app_init: ESP-IDF:          v5.5.6[0m
+[0;32mI (765) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (769) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (773) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (777) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (783) heap_init: At 3FC9CD90 len 0004C980 (306 KiB): RAM[0m
+[0;32mI (788) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (794) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (799) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (804) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (812) spi_flash: detected chip: generic[0m
+[0;32mI (814) spi_flash: flash io: dio[0m
+[0;32mI (818) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (824) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (831) main_task: Started on CPU0[0m
+[0;32mI (831) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (841) main_task: Calling app_main()[0m
+[0;32mI (841) MAIN: E-NOSE firmware booting[0m
+[0;32mI (851) APP: ====================================[0m
+[0;32mI (851) APP: Application: E-NOSE v1.0.0[0m
+[0;32mI (861) APP: ====================================[0m
+[0;32mI (881) BIOS_CFG: [BIOS TABLE] BMP280 Temp/Press  (I2C 0x76/77) -> ENABLED[0m
+[0;32mI (881) BIOS_CFG: [BIOS TABLE] DHT11 Humidity     (GPIO 13    ) -> ENABLED[0m
+[0;32mI (881) BIOS_CFG: [BIOS TABLE] ENS160 Air Quality (I2C 0x52   ) -> ENABLED[0m
+[0;32mI (891) BIOS_CFG: [BIOS TABLE] MQ135 Gas Sensor   (ADC1 GPIO1 ) -> ENABLED[0m
+[0;32mI (891) BIOS_CFG: [BIOS TABLE] MQ4 Methane Gas    (ADC1 GPIO3 ) -> ENABLED[0m
+[0;32mI (901) BIOS_CFG: [BIOS TABLE] Soil Moisture      (ADC2 GPIO12) -> ENABLED[0m
+[0;32mI (911) BIOS_CFG: [BIOS TABLE] Wi-Fi Radio        (Internal RF) -> ENABLED[0m
+[0;32mI (911) SYSTEM_MANAGER: System state: NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (921) SYSTEM_MANAGER: Initializing core system[0m
+[0;32mI (921) ERROR_MANAGER: Error Manager initialized[0m
+[0;32mI (931) HEALTH_MONITOR: Health Monitor initialized[0m
+[0;32mI (931) HEALTH_MONITOR: [SYSTEM] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (941) SYSTEM_MANAGER: System state: INITIALIZING -> READY[0m
+[0;32mI (941) SYSTEM_MANAGER: Core system initialized successfully[0m
+[0;32mI (951) SYSTEM_MANAGER: Starting core system services[0m
+[0;32mI (951) HEALTH_MONITOR: Health Monitor task running on Core 0[0m
+[0;32mI (961) HEALTH_MONITOR: Health Monitor task created[0m
+[0;32mI (961) HEALTH_MONITOR: [SYSTEM] INITIALIZING -> RUNNING[0m
+[0;32mI (971) SYSTEM_MANAGER: System state: READY -> RUNNING[0m
+[0;32mI (971) SYSTEM_MANAGER: Core system services started[0m
+[0;32mI (981) APP: [BIOS] Initializing I2C HAL[0m
+[0;32mI (981) HEALTH_MONITOR: [I2C] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (991) HAL_I2C: Initializing I2C master bus[0m
+[0;32mI (991) HAL_I2C: I2C bus initialized successfully[0m
+[0;32mI (991) HAL_I2C: SDA GPIO: 11[0m
+[0;32mI (1001) HAL_I2C: SCL GPIO: 10[0m
+[0;32mI (1001) HAL_I2C: Timeout: 100 ms[0m
+[0;32mI (1001) HEALTH_MONITOR: [I2C] INITIALIZING -> RUNNING[0m
+[0;32mI (1011) APP: [BIOS] I/O expander detected at 0x20[0m
+[0;32mI (1011) APP: [BIOS] Initializing SPI HAL[0m
+[0;32mI (1021) HEALTH_MONITOR: [SPI] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1021) HAL_SPI: Initializing LCD QSPI bus[0m
+[0;32mI (1031) HAL_SPI: QSPI bus initialized successfully[0m
+[0;32mI (1031) HAL_SPI: Using official SPD2010 QSPI configuration[0m
+[0;32mI (1041) HAL_SPI: Maximum transfer size: 32960 bytes[0m
+[0;32mI (1041) HEALTH_MONITOR: [SPI] INITIALIZING -> RUNNING[0m
+[0;32mI (1041) APP: [BIOS] Initializing ADC HAL[0m
+[0;32mI (1051) HEALTH_MONITOR: [ADC] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1051) HAL_ADC: Curve-fitting calibration enabled for ADC1[0m
+[0;32mI (1061) HAL_ADC: Curve-fitting calibration enabled for ADC2[0m
+[0;32mI (1061) HAL_ADC: ADC HAL initialized[0m
+[0;32mI (1071) HEALTH_MONITOR: [ADC] INITIALIZING -> RUNNING[0m
+[0;32mI (1071) HEALTH_MONITOR: [DISPLAY] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1081) DISPLAY: Initializing SPD2010 LCD[0m
+[0;32mI (1081) DISPLAY: Starting LCD and touch hardware reset[0m
+[0;32mI (1091) HAL_I2C: Device registered: 0x20[0m
+[0;32mI (1301) DISPLAY: LCD and touch reset sequence completed[0m
+[0;32mI (1301) DISPLAY: DMA buffer allocated: 32960 bytes[0m
+[0;32mI (1301) DISPLAY: LCD panel I/O created[0m
+[0;32mI (1301) spd2010: LCD panel create success, version: 2.0.0[0m
+[0;32mI (1301) DISPLAY: SPD2010 panel created[0m
+[0;32mI (1471) DISPLAY: SPD2010 LCD initialized successfully[0m
+[0;32mI (1471) DISPLAY: Resolution: 412 x 412[0m
+[0;32mI (1471) DISPLAY: Colour format: RGB565[0m
+[0;32mI (1501) DISPLAY: Display filled with colour 0x0000[0m
+[0;32mI (1501) HEALTH_MONITOR: [DISPLAY] INITIALIZING -> RUNNING[0m
+[0;32mI (1501) HEALTH_MONITOR: [TOUCH] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1511) TOUCH: Initializing SPD2010 touchscreen[0m
+[0;32mI (1511) TOUCH: Touch controller detected at 0x53[0m
+[0;32mI (1521) SPD2010: Touch panel create success, version: 2.1.0[0m
+[0;32mI (1521) TOUCH: SPD2010 touchscreen initialized[0m
+[0;32mI (1531) TOUCH: Touch resolution: 412 x 412[0m
+[0;32mI (1531) HEALTH_MONITOR: [TOUCH] INITIALIZING -> RUNNING[0m
+[0;32mI (1541) HEALTH_MONITOR: [UI] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1541) UI_SERVICE: UI task started on Core 1[0m
+[0;32mI (1541) BMP280_SERVICE: Sensor task started on Core 0[0m
+[0;32mI (1551) DISPLAY: Initializing LVGL display[0m
+[0;32mI (1541) DHT11_SERVICE: DHT11 task started on Core 0[0m
+[0;32mI (1561) HEALTH_MONITOR: [DHT11] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1561) DISPLAY: LVGL display initialized[0m
+[0;32mI (1541) HEALTH_MONITOR: [MQ135] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1571) DISPLAY: LVGL buffer size: 32960 bytes each[0m
+[0;32mI (1541) HEALTH_MONITOR: [MQ4] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1581) DISPLAY: LVGL tick: 2 ms[0m
+[0;32mI (1541) HEALTH_MONITOR: [SOIL] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1591) TOUCH: LVGL touch input initialized[0m
+[0;32mI (1551) HEALTH_MONITOR: [BMP280] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1541) ENS160_SERVICE: ENS160 task started on Core 0[0m
+[0;32mI (1611) UI: E-NOSE interface initialized[0m
+[1;31mE (1581) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 1[0m
+[0;32mI (1611) DISPLAY: LCD backlight: ON[0m
+[1;31mE (1591) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 1[0m
+[0;32mI (1621) HEALTH_MONITOR: [UI] INITIALIZING -> RUNNING[0m
+[1;31mE (1591) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 1[0m
+[0;32mI (1641) UI_SERVICE: UI service running (OS DASHBOARD)[0m
+[0;32mI (1611) HEALTH_MONITOR: [ENS160] NOT_INITIALIZED -> INITIALIZING[0m
+[1;31mE (1611) BMP280: BMP280 not detected[0m
+[1;31mE (1661) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 1[0m
+[0;32mI (1671) HEALTH_MONITOR: [BMP280] INITIALIZING -> OFFLINE[0m
+[0;32mI (1651) HEALTH_MONITOR: [SOIL] INITIALIZING -> DEGRADED[0m
+[1;31mE (1661) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 1[0m
+[0;32mI (1691) HEALTH_MONITOR: [ENS160] INITIALIZING -> OFFLINE[0m
+[0;32mI (1631) HEALTH_MONITOR: [MQ4] INITIALIZING -> DEGRADED[0m
+[0;32mI (1621) HEALTH_MONITOR: [MQ135] INITIALIZING -> DEGRADED[0m
+[0;32mI (1541) APP: [BIOS GATE] Wi-Fi Radio ENABLED in BIOS[0m
+[0;32mI (1711) SYSTEM_MANAGER: System state: RUNNING -> DEGRADED[0m
+[0;32mI (1721) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (1721) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (1731) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (1731) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (1741) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (1741) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[1;31mE (1751) lcd_panel.io.i2c: panel_io_i2c_tx_buffer(197): i2c transaction failed[0m
+[0;32mI (1751) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[1;31mE (1761) SPD2010: write_tp_cpu_start_cmd(276): Tx failed[0m
+[0;32mI (1771) HEALTH_MONITOR: UI       | RUNNING          | Errors: 0 | Recovery: 0[0m
+[1;31mE (1771) SPD2010: tp_read_data(469): Write cpu start cmd failed[0m
+[0;32mI (1781) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[1;31mE (1781) SPD2010: read_data(163): read data failed[0m
+[0;32mI (1791) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;33mW (1791) TOUCH: Touch read failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (1801) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (1811) TOUCH: Touch communication restored[0m
+[0;32mI (1811) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (1821) HEALTH_MONITOR: DHT11    | INITIALIZING     | Errors: 0 | Recovery: 0[0m
+[0;32mI (1831) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (1841) HEALTH_MONITOR: MQ135    | DEGRADED         | Errors: 1 | Recovery: 0[0m
+[0;32mI (1841) HEALTH_MONITOR: MQ4      | DEGRADED         | Errors: 1 | Recovery: 0[0m
+[0;32mI (1851) HEALTH_MONITOR: SOIL     | DEGRADED         | Errors: 1 | Recovery: 0[0m
+[0;32mI (1861) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (1861) SYSTEM_MANAGER: ===================================[0m
+[1;31mE (2681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 2[0m
+[1;31mE (2701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 2[0m
+[1;31mE (2711) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 2[0m
+[0;32mI (3061) DHT11: DHT11 initialized on GPIO13[0m
+[1;31mE (3081) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 1[0m
+[0;32mI (3081) HEALTH_MONITOR: [DHT11] INITIALIZING -> DEGRADED[0m
+[1;31mE (3681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 3[0m
+[0;32mI (3681) HEALTH_MONITOR: [SOIL] DEGRADED -> OFFLINE[0m
+[1;31mE (3701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 3[0m
+[0;32mI (3701) HEALTH_MONITOR: [MQ4] DEGRADED -> OFFLINE[0m
+[1;31mE (3711) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 3[0m
+[0;32mI (3711) HEALTH_MONITOR: [MQ135] DEGRADED -> OFFLINE[0m
+[1;31mE (5101) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 2[0m
+[0;32mI (6681) HEALTH_MONITOR: [BMP280] Recovery attempt: 1[0m
+[1;31mE (6681) BMP280: BMP280 not detected[0m
+[1;31mE (6681) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 2[0m
+[0;32mI (6681) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (6701) HEALTH_MONITOR: [ENS160] Recovery attempt: 1[0m
+[1;31mE (6701) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 2[0m
+[0;32mI (6701) HEALTH_MONITOR: [ENS160] RECOVERING -> OFFLINE[0m
+[1;31mE (7121) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 3[0m
+[0;32mI (7121) HEALTH_MONITOR: [DHT11] DEGRADED -> OFFLINE[0m
+[0;32mI (8681) HEALTH_MONITOR: [SOIL] Recovery attempt: 1[0m
+[1;31mE (8681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 4[0m
+[0;32mI (8681) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (8701) HEALTH_MONITOR: [MQ4] Recovery attempt: 1[0m
+[1;31mE (8701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 4[0m
+[0;32mI (8701) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (8711) HEALTH_MONITOR: [MQ135] Recovery attempt: 1[0m
+[1;31mE (8711) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 4[0m
+[0;32mI (8721) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (10871) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (10871) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (10871) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (10871) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (10871) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10881) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10891) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10901) HEALTH_MONITOR: UI       | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10901) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10911) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10921) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10921) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 2 | Recovery: 1[0m
+[0;32mI (10931) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 3 | Recovery: 0[0m
+[0;32mI (10941) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 2 | Recovery: 1[0m
+[0;32mI (10951) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 4 | Recovery: 1[0m
+[0;32mI (10951) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 4 | Recovery: 1[0m
+[0;32mI (10961) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 4 | Recovery: 1[0m
+[0;32mI (10971) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (10971) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (11661) UI_SERVICE: Internal heap: 187831 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (11691) HEALTH_MONITOR: [BMP280] Recovery attempt: 2[0m
+[1;31mE (11691) BMP280: BMP280 not detected[0m
+[1;31mE (11691) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 3[0m
+[0;32mI (11691) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (11711) HEALTH_MONITOR: [ENS160] Recovery attempt: 2[0m
+[1;31mE (11711) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 3[0m
+[0;32mI (11711) HEALTH_MONITOR: [ENS160] RECOVERING -> OFFLINE[0m
+[1;31mE (11961) ERROR_MANAGER: [UI] Heartbeat timeout | Error: ESP_ERR_TIMEOUT | Count: 1[0m
+[0;33mW (11961) HEALTH_MONITOR: [UI] Heartbeat timeout - OFFLINE[0m
+[0;32mI (12121) HEALTH_MONITOR: [DHT11] Recovery attempt: 1[0m
+[1;31mE (12141) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 4[0m
+[0;32mI (12141) HEALTH_MONITOR: [DHT11] RECOVERING -> OFFLINE[0m
+[0;32mI (13681) HEALTH_MONITOR: [SOIL] Recovery attempt: 2[0m
+[1;31mE (13681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 5[0m
+[0;32mI (13681) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (13701) HEALTH_MONITOR: [MQ4] Recovery attempt: 2[0m
+[1;31mE (13701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 5[0m
+[0;32mI (13701) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (13721) HEALTH_MONITOR: [MQ135] Recovery attempt: 2[0m
+[1;31mE (13721) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 5[0m
+[0;32mI (13721) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (16701) HEALTH_MONITOR: [BMP280] Recovery attempt: 3[0m
+[1;31mE (16701) BMP280: BMP280 not detected[0m
+[1;31mE (16701) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 4[0m
+[0;32mI (16701) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (16721) HEALTH_MONITOR: [ENS160] Recovery attempt: 3[0m
+[1;31mE (16721) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 4[0m
+[0;32mI (16721) HEALTH_MONITOR: [ENS160] RECOVERING -> OFFLINE[0m
+[0;32mI (17141) HEALTH_MONITOR: [DHT11] Recovery attempt: 2[0m
+[1;31mE (17161) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 5[0m
+[0;32mI (17161) HEALTH_MONITOR: [DHT11] RECOVERING -> OFFLINE[0m
+[0;32mI (18681) HEALTH_MONITOR: [SOIL] Recovery attempt: 3[0m
+[1;31mE (18681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 6[0m
+[0;32mI (18681) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (18701) HEALTH_MONITOR: [MQ4] Recovery attempt: 3[0m
+[1;31mE (18701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 6[0m
+[0;32mI (18701) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (18721) HEALTH_MONITOR: [MQ135] Recovery attempt: 3[0m
+[1;31mE (18721) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 6[0m
+[0;32mI (18721) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (20981) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (20981) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (20981) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (20981) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (20981) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (20991) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21001) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21011) HEALTH_MONITOR: UI       | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (21011) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21021) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21031) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21031) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 4 | Recovery: 3[0m
+[0;32mI (21041) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 5 | Recovery: 2[0m
+[0;32mI (21051) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 4 | Recovery: 3[0m
+[0;32mI (21061) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 6 | Recovery: 3[0m
+[0;32mI (21061) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 6 | Recovery: 3[0m
+[0;32mI (21071) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 6 | Recovery: 3[0m
+[0;32mI (21081) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (21081) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (21661) UI_SERVICE: Internal heap: 184739 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (21711) HEALTH_MONITOR: [BMP280] Recovery attempt: 4[0m
+[1;31mE (21711) BMP280: BMP280 not detected[0m
+[1;31mE (21711) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 5[0m
+[0;32mI (21711) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (21731) HEALTH_MONITOR: [ENS160] Recovery attempt: 4[0m
+[1;31mE (21731) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 5[0m
+[0;32mI (21731) HEALTH_MONITOR: [ENS160] RECOVERING -> OFFLINE[0m
+[0;32mI (22161) HEALTH_MONITOR: [DHT11] Recovery attempt: 3[0m
+[1;31mE (22181) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 6[0m
+[0;32mI (22181) HEALTH_MONITOR: [DHT11] RECOVERING -> OFFLINE[0m
+[0;32mI (23681) HEALTH_MONITOR: [SOIL] Recovery attempt: 4[0m
+[1;31mE (23681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 7[0m
+[0;32mI (23681) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (23701) HEALTH_MONITOR: [MQ4] Recovery attempt: 4[0m
+[1;31mE (23701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 7[0m
+[0;32mI (23701) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (23721) HEALTH_MONITOR: [MQ135] Recovery attempt: 4[0m
+[1;31mE (23721) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 7[0m
+[0;32mI (23721) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;33mW (23901) UI_SERVICE: BOOT button held 2s -> Opening BIOS SETUP[0m
+[0;32mI (26721) HEALTH_MONITOR: [BMP280] Recovery attempt: 5[0m
+[1;31mE (26721) BMP280: BMP280 not detected[0m
+[1;31mE (26721) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 6[0m
+[0;32mI (26721) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (26741) HEALTH_MONITOR: [ENS160] Recovery attempt: 5[0m
+[1;31mE (26741) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 6[0m
+[0;32mI (26741) HEALTH_MONITOR: [ENS160] RECOVERING -> OFFLINE[0m
+[0;32mI (27181) HEALTH_MONITOR: [DHT11] Recovery attempt: 4[0m
+[1;31mE (27201) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 7[0m
+[0;32mI (27201) HEALTH_MONITOR: [DHT11] RECOVERING -> OFFLINE[0m
+[0;32mI (28681) HEALTH_MONITOR: [SOIL] Recovery attempt: 5[0m
+[1;31mE (28681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 8[0m
+[0;32mI (28681) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (28701) HEALTH_MONITOR: [MQ4] Recovery attempt: 5[0m
+[1;31mE (28701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 8[0m
+[0;32mI (28701) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (28721) HEALTH_MONITOR: [MQ135] Recovery attempt: 5[0m
+[1;31mE (28721) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 8[0m
+[0;32mI (28721) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (29431) BIOS_CFG: BIOS configuration saved to NVS flash[0m
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0xc (RTC_SW_CPU_RST),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40379e5e
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x13ec
+load:0x403c8700,len:0xccc
+load:0x403cb700,len:0x2edc
+entry 0x403c8918
+[0;32mI (24) boot: ESP-IDF v5.5.6 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Dec 24 2026 11:02:06[0m
+[0;32mI (24) boot: chip revision: v0.2[0m
+[0;32mI (24) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (32) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (36) boot: Partition Table:[0m
+[0;32mI (38) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (44) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (51) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (57) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (64) esp_image: segment 0: paddr=00010020 vaddr=3c080020 size=45974h (285044) map[0m
+[0;32mI (123) esp_image: segment 1: paddr=0005599c vaddr=3fc97d00 size=03f44h ( 16196) load[0m
+[0;32mI (127) esp_image: segment 2: paddr=000598e8 vaddr=40374000 size=06730h ( 26416) load[0m
+[0;32mI (133) esp_image: segment 3: paddr=00060020 vaddr=42000020 size=72c84h (470148) map[0m
+[0;32mI (219) esp_image: segment 4: paddr=000d2cac vaddr=4037a730 size=0d4e4h ( 54500) load[0m
+[0;32mI (231) esp_image: segment 5: paddr=000e0198 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (240) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (246) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (246) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (246) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (248) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (252) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (256) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (260) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (265) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (270) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (275) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (280) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (284) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (289) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (292) esp_psram: Speed: 80MHz[0m
+[0;32mI (295) cpu_start: Multicore app[0m
+[0;32mI (731) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (739) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (740) cpu_start: Pro cpu start user code[0m
+[0;32mI (740) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (741) app_init: Application information:[0m
+[0;32mI (745) app_init: Project name:     E_NOSE[0m
+[0;32mI (749) app_init: App version:      1[0m
+[0;32mI (752) app_init: Compile time:     Dec 24 2026 13:32:56[0m
+[0;32mI (757) app_init: ELF file SHA256:  46c3bd73f...[0m
+[0;32mI (762) app_init: ESP-IDF:          v5.5.6[0m
+[0;32mI (765) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (769) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (773) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (777) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (783) heap_init: At 3FC9CD90 len 0004C980 (306 KiB): RAM[0m
+[0;32mI (788) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (794) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (799) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (804) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (812) spi_flash: detected chip: generic[0m
+[0;32mI (814) spi_flash: flash io: dio[0m
+[0;32mI (818) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (824) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (831) main_task: Started on CPU0[0m
+[0;32mI (831) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (841) main_task: Calling app_main()[0m
+[0;32mI (841) MAIN: E-NOSE firmware booting[0m
+[0;32mI (851) APP: ====================================[0m
+[0;32mI (851) APP: Application: E-NOSE v1.0.0[0m
+[0;32mI (861) APP: ====================================[0m
+[0;32mI (881) BIOS_CFG: [BIOS TABLE] BMP280 Temp/Press  (I2C 0x76/77) -> ENABLED[0m
+[0;32mI (881) BIOS_CFG: [BIOS TABLE] DHT11 Humidity     (GPIO 13    ) -> ENABLED[0m
+[0;32mI (881) BIOS_CFG: [BIOS TABLE] ENS160 Air Quality (I2C 0x52   ) -> ENABLED[0m
+[0;32mI (891) BIOS_CFG: [BIOS TABLE] MQ135 Gas Sensor   (ADC1 GPIO1 ) -> ENABLED[0m
+[0;32mI (891) BIOS_CFG: [BIOS TABLE] MQ4 Methane Gas    (ADC1 GPIO3 ) -> ENABLED[0m
+[0;32mI (901) BIOS_CFG: [BIOS TABLE] Soil Moisture      (ADC2 GPIO12) -> ENABLED[0m
+[0;32mI (911) BIOS_CFG: [BIOS TABLE] Wi-Fi Radio        (Internal RF) -> DISABLED[0m
+[0;32mI (911) SYSTEM_MANAGER: System state: NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (921) SYSTEM_MANAGER: Initializing core system[0m
+[0;32mI (921) ERROR_MANAGER: Error Manager initialized[0m
+[0;32mI (931) HEALTH_MONITOR: Health Monitor initialized[0m
+[0;32mI (931) HEALTH_MONITOR: [SYSTEM] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (941) SYSTEM_MANAGER: System state: INITIALIZING -> READY[0m
+[0;32mI (941) SYSTEM_MANAGER: Core system initialized successfully[0m
+[0;32mI (951) SYSTEM_MANAGER: Starting core system services[0m
+[0;32mI (951) HEALTH_MONITOR: Health Monitor task running on Core 0[0m
+[0;32mI (961) HEALTH_MONITOR: Health Monitor task created[0m
+[0;32mI (961) HEALTH_MONITOR: [SYSTEM] INITIALIZING -> RUNNING[0m
+[0;32mI (971) SYSTEM_MANAGER: System state: READY -> RUNNING[0m
+[0;32mI (971) SYSTEM_MANAGER: Core system services started[0m
+[0;32mI (981) APP: [BIOS] Initializing I2C HAL[0m
+[0;32mI (981) HEALTH_MONITOR: [I2C] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (991) HAL_I2C: Initializing I2C master bus[0m
+[0;32mI (991) HAL_I2C: I2C bus initialized successfully[0m
+[0;32mI (991) HAL_I2C: SDA GPIO: 11[0m
+[0;32mI (1001) HAL_I2C: SCL GPIO: 10[0m
+[0;32mI (1001) HAL_I2C: Timeout: 100 ms[0m
+[0;32mI (1001) HEALTH_MONITOR: [I2C] INITIALIZING -> RUNNING[0m
+[0;32mI (1011) APP: [BIOS] I/O expander detected at 0x20[0m
+[0;32mI (1011) APP: [BIOS] Initializing SPI HAL[0m
+[0;32mI (1021) HEALTH_MONITOR: [SPI] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1021) HAL_SPI: Initializing LCD QSPI bus[0m
+[0;32mI (1031) HAL_SPI: QSPI bus initialized successfully[0m
+[0;32mI (1031) HAL_SPI: Using official SPD2010 QSPI configuration[0m
+[0;32mI (1041) HAL_SPI: Maximum transfer size: 32960 bytes[0m
+[0;32mI (1041) HEALTH_MONITOR: [SPI] INITIALIZING -> RUNNING[0m
+[0;32mI (1041) APP: [BIOS] Initializing ADC HAL[0m
+[0;32mI (1051) HEALTH_MONITOR: [ADC] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1051) HAL_ADC: Curve-fitting calibration enabled for ADC1[0m
+[0;32mI (1061) HAL_ADC: Curve-fitting calibration enabled for ADC2[0m
+[0;32mI (1061) HAL_ADC: ADC HAL initialized[0m
+[0;32mI (1071) HEALTH_MONITOR: [ADC] INITIALIZING -> RUNNING[0m
+[0;32mI (1071) HEALTH_MONITOR: [DISPLAY] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1081) DISPLAY: Initializing SPD2010 LCD[0m
+[0;32mI (1081) DISPLAY: Starting LCD and touch hardware reset[0m
+[0;32mI (1091) HAL_I2C: Device registered: 0x20[0m
+[0;32mI (1301) DISPLAY: LCD and touch reset sequence completed[0m
+[0;32mI (1301) DISPLAY: DMA buffer allocated: 32960 bytes[0m
+[0;32mI (1301) DISPLAY: LCD panel I/O created[0m
+[0;32mI (1301) spd2010: LCD panel create success, version: 2.0.0[0m
+[0;32mI (1301) DISPLAY: SPD2010 panel created[0m
+[0;32mI (1471) DISPLAY: SPD2010 LCD initialized successfully[0m
+[0;32mI (1471) DISPLAY: Resolution: 412 x 412[0m
+[0;32mI (1471) DISPLAY: Colour format: RGB565[0m
+[0;32mI (1501) DISPLAY: Display filled with colour 0x0000[0m
+[0;32mI (1501) HEALTH_MONITOR: [DISPLAY] INITIALIZING -> RUNNING[0m
+[0;32mI (1501) HEALTH_MONITOR: [TOUCH] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1511) TOUCH: Initializing SPD2010 touchscreen[0m
+[0;32mI (1511) TOUCH: Touch controller detected at 0x53[0m
+[0;32mI (1521) SPD2010: Touch panel create success, version: 2.1.0[0m
+[0;32mI (1521) TOUCH: SPD2010 touchscreen initialized[0m
+[0;32mI (1531) TOUCH: Touch resolution: 412 x 412[0m
+[0;32mI (1531) HEALTH_MONITOR: [TOUCH] INITIALIZING -> RUNNING[0m
+[0;32mI (1541) HEALTH_MONITOR: [UI] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1541) UI_SERVICE: UI task started on Core 1[0m
+[0;32mI (1541) BMP280_SERVICE: Sensor task started on Core 0[0m
+[0;32mI (1551) DISPLAY: Initializing LVGL display[0m
+[0;32mI (1541) DHT11_SERVICE: DHT11 task started on Core 0[0m
+[0;32mI (1561) HEALTH_MONITOR: [DHT11] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1561) DISPLAY: LVGL display initialized[0m
+[0;32mI (1541) HEALTH_MONITOR: [MQ135] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1571) DISPLAY: LVGL buffer size: 32960 bytes each[0m
+[0;32mI (1541) HEALTH_MONITOR: [MQ4] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1581) DISPLAY: LVGL tick: 2 ms[0m
+[0;32mI (1541) HEALTH_MONITOR: [SOIL] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1591) TOUCH: LVGL touch input initialized[0m
+[0;32mI (1551) HEALTH_MONITOR: [BMP280] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1541) ENS160_SERVICE: ENS160 task started on Core 0[0m
+[0;32mI (1611) UI: E-NOSE interface initialized[0m
+[1;31mE (1581) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 1[0m
+[0;32mI (1611) DISPLAY: LCD backlight: ON[0m
+[1;31mE (1591) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 1[0m
+[0;32mI (1621) HEALTH_MONITOR: [UI] INITIALIZING -> RUNNING[0m
+[1;31mE (1591) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 1[0m
+[0;32mI (1641) UI_SERVICE: UI service running (OS DASHBOARD)[0m
+[0;32mI (1611) HEALTH_MONITOR: [ENS160] NOT_INITIALIZED -> INITIALIZING[0m
+[1;31mE (1611) BMP280: BMP280 not detected[0m
+[1;31mE (1661) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 1[0m
+[0;32mI (1671) HEALTH_MONITOR: [BMP280] INITIALIZING -> OFFLINE[0m
+[0;32mI (1651) HEALTH_MONITOR: [SOIL] INITIALIZING -> DEGRADED[0m
+[1;31mE (1661) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 1[0m
+[0;32mI (1691) HEALTH_MONITOR: [ENS160] INITIALIZING -> OFFLINE[0m
+[0;32mI (1631) HEALTH_MONITOR: [MQ4] INITIALIZING -> DEGRADED[0m
+[0;32mI (1621) HEALTH_MONITOR: [MQ135] INITIALIZING -> DEGRADED[0m
+[0;33mW (1541) APP: [BIOS GATE] Wi-Fi Radio DISABLED in BIOS (No RF access in OS)[0m
+[0;32mI (1711) SYSTEM_MANAGER: System state: RUNNING -> DEGRADED[0m
+[0;32mI (1721) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (1721) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (1731) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (1731) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (1741) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (1751) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[1;31mE (1751) lcd_panel.io.i2c: panel_io_i2c_tx_buffer(197): i2c transaction failed[0m
+[0;32mI (1751) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[1;31mE (1761) SPD2010: write_tp_cpu_start_cmd(276): Tx failed[0m
+[0;32mI (1771) HEALTH_MONITOR: UI       | RUNNING          | Errors: 0 | Recovery: 0[0m
+[1;31mE (1771) SPD2010: tp_read_data(469): Write cpu start cmd failed[0m
+[0;32mI (1781) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[1;31mE (1781) SPD2010: read_data(163): read data failed[0m
+[0;32mI (1791) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;33mW (1801) TOUCH: Touch read failed: ESP_ERR_INVALID_STATE[0m
+[0;32mI (1801) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (1811) TOUCH: Touch communication restored[0m
+[0;32mI (1821) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (1831) HEALTH_MONITOR: DHT11    | INITIALIZING     | Errors: 0 | Recovery: 0[0m
+[0;32mI (1831) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (1841) HEALTH_MONITOR: MQ135    | DEGRADED         | Errors: 1 | Recovery: 0[0m
+[0;32mI (1851) HEALTH_MONITOR: MQ4      | DEGRADED         | Errors: 1 | Recovery: 0[0m
+[0;32mI (1851) HEALTH_MONITOR: SOIL     | DEGRADED         | Errors: 1 | Recovery: 0[0m
+[0;32mI (1861) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (1871) SYSTEM_MANAGER: ===================================[0m
+[1;31mE (2681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 2[0m
+[1;31mE (2701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 2[0m
+[1;31mE (2711) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 2[0m
+[0;32mI (3061) DHT11: DHT11 initialized on GPIO13[0m
+[1;31mE (3081) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 1[0m
+[0;32mI (3081) HEALTH_MONITOR: [DHT11] INITIALIZING -> DEGRADED[0m
+[1;31mE (3681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 3[0m
+[0;32mI (3681) HEALTH_MONITOR: [SOIL] DEGRADED -> OFFLINE[0m
+[1;31mE (3701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 3[0m
+[0;32mI (3701) HEALTH_MONITOR: [MQ4] DEGRADED -> OFFLINE[0m
+[1;31mE (3711) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 3[0m
+[0;32mI (3711) HEALTH_MONITOR: [MQ135] DEGRADED -> OFFLINE[0m
+[1;31mE (5101) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 2[0m
+[0;32mI (6681) HEALTH_MONITOR: [BMP280] Recovery attempt: 1[0m
+[1;31mE (6681) BMP280: BMP280 not detected[0m
+[1;31mE (6681) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 2[0m
+[0;32mI (6681) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (6701) HEALTH_MONITOR: [ENS160] Recovery attempt: 1[0m
+[1;31mE (6701) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 2[0m
+[0;32mI (6701) HEALTH_MONITOR: [ENS160] RECOVERING -> OFFLINE[0m
+[1;31mE (7121) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 3[0m
+[0;32mI (7121) HEALTH_MONITOR: [DHT11] DEGRADED -> OFFLINE[0m
+[0;32mI (8681) HEALTH_MONITOR: [SOIL] Recovery attempt: 1[0m
+[1;31mE (8681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 4[0m
+[0;32mI (8681) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (8701) HEALTH_MONITOR: [MQ4] Recovery attempt: 1[0m
+[1;31mE (8701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 4[0m
+[0;32mI (8701) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (8711) HEALTH_MONITOR: [MQ135] Recovery attempt: 1[0m
+[1;31mE (8711) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 4[0m
+[0;32mI (8721) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (10871) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (10871) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (10871) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (10871) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (10871) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10881) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10891) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10901) HEALTH_MONITOR: UI       | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10901) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10911) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10921) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10921) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 2 | Recovery: 1[0m
+[0;32mI (10931) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 3 | Recovery: 0[0m
+[0;32mI (10941) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 2 | Recovery: 1[0m
+[0;32mI (10951) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 4 | Recovery: 1[0m
+[0;32mI (10951) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 4 | Recovery: 1[0m
+[0;32mI (10961) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 4 | Recovery: 1[0m
+[0;32mI (10971) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (10971) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (11661) UI_SERVICE: Internal heap: 184739 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (11691) HEALTH_MONITOR: [BMP280] Recovery attempt: 2[0m
+[1;31mE (11691) BMP280: BMP280 not detected[0m
+[1;31mE (11691) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 3[0m
+[0;32mI (11691) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (11711) HEALTH_MONITOR: [ENS160] Recovery attempt: 2[0m
+[1;31mE (11711) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 3[0m
+[0;32mI (11711) HEALTH_MONITOR: [ENS160] RECOVERING -> OFFLINE[0m
+[1;31mE (11961) ERROR_MANAGER: [UI] Heartbeat timeout | Error: ESP_ERR_TIMEOUT | Count: 1[0m
+[0;33mW (11961) HEALTH_MONITOR: [UI] Heartbeat timeout - OFFLINE[0m
+[0;32mI (12121) HEALTH_MONITOR: [DHT11] Recovery attempt: 1[0m
+[1;31mE (12141) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 4[0m
+[0;32mI (12141) HEALTH_MONITOR: [DHT11] RECOVERING -> OFFLINE[0m
+[0;32mI (13681) HEALTH_MONITOR: [SOIL] Recovery attempt: 2[0m
+[1;31mE (13681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 5[0m
+[0;32mI (13681) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (13701) HEALTH_MONITOR: [MQ4] Recovery attempt: 2[0m
+[1;31mE (13701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 5[0m
+[0;32mI (13701) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (13721) HEALTH_MONITOR: [MQ135] Recovery attempt: 2[0m
+[1;31mE (13721) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 5[0m
+[0;32mI (13721) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (16701) HEALTH_MONITOR: [BMP280] Recovery attempt: 3[0m
+[1;31mE (16701) BMP280: BMP280 not detected[0m
+[1;31mE (16701) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 4[0m
+[0;32mI (16701) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (16721) HEALTH_MONITOR: [ENS160] Recovery attempt: 3[0m
+[1;31mE (16721) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 4[0m
+[0;32mI (16721) HEALTH_MONITOR: [ENS160] RECOVERING -> OFFLINE[0m
+[0;32mI (17141) HEALTH_MONITOR: [DHT11] Recovery attempt: 2[0m
+[1;31mE (17161) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 5[0m
+[0;32mI (17161) HEALTH_MONITOR: [DHT11] RECOVERING -> OFFLINE[0m
+[0;32mI (18681) HEALTH_MONITOR: [SOIL] Recovery attempt: 3[0m
+[1;31mE (18681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 6[0m
+[0;32mI (18681) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (18701) HEALTH_MONITOR: [MQ4] Recovery attempt: 3[0m
+[1;31mE (18701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 6[0m
+[0;32mI (18701) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (18721) HEALTH_MONITOR: [MQ135] Recovery attempt: 3[0m
+[1;31mE (18721) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 6[0m
+[0;32mI (18721) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (20981) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (20981) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (20981) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (20981) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (20981) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (20991) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21001) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21011) HEALTH_MONITOR: UI       | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (21011) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21021) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21031) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (21031) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 4 | Recovery: 3[0m
+[0;32mI (21041) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 5 | Recovery: 2[0m
+[0;32mI (21051) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 4 | Recovery: 3[0m
+[0;32mI (21061) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 6 | Recovery: 3[0m
+[0;32mI (21061) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 6 | Recovery: 3[0m
+[0;32mI (21071) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 6 | Recovery: 3[0m
+[0;32mI (21081) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (21081) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (21661) UI_SERVICE: Internal heap: 188631 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (21711) HEALTH_MONITOR: [BMP280] Recovery attempt: 4[0m
+[1;31mE (21711) BMP280: BMP280 not detected[0m
+[1;31mE (21711) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 5[0m
+[0;32mI (21711) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (21731) HEALTH_MONITOR: [ENS160] Recovery attempt: 4[0m
+[1;31mE (21731) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 5[0m
+[0;32mI (21731) HEALTH_MONITOR: [ENS160] RECOVERING -> OFFLINE[0m
+[0;32mI (22161) HEALTH_MONITOR: [DHT11] Recovery attempt: 3[0m
+[1;31mE (22181) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 6[0m
+[0;32mI (22181) HEALTH_MONITOR: [DHT11] RECOVERING -> OFFLINE[0m
+[0;32mI (23681) HEALTH_MONITOR: [SOIL] Recovery attempt: 4[0m
+[1;31mE (23681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 7[0m
+[0;32mI (23681) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (23701) HEALTH_MONITOR: [MQ4] Recovery attempt: 4[0m
+[1;31mE (23701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 7[0m
+[0;32mI (23701) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (23721) HEALTH_MONITOR: [MQ135] Recovery attempt: 4[0m
+[1;31mE (23721) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 7[0m
+[0;32mI (23721) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (26721) HEALTH_MONITOR: [BMP280] Recovery attempt: 5[0m
+[1;31mE (26721) BMP280: BMP280 not detected[0m
+[1;31mE (26721) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 6[0m
+[0;32mI (26721) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (26741) HEALTH_MONITOR: [ENS160] Recovery attempt: 5[0m
+[1;31mE (26741) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 6[0m
+[0;32mI (26741) HEALTH_MONITOR: [ENS160] RECOVERING -> OFFLINE[0m
+[0;32mI (27181) HEALTH_MONITOR: [DHT11] Recovery attempt: 4[0m
+[1;31mE (27201) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 7[0m
+[0;32mI (27201) HEALTH_MONITOR: [DHT11] RECOVERING -> OFFLINE[0m
+[0;32mI (28681) HEALTH_MONITOR: [SOIL] Recovery attempt: 5[0m
+[1;31mE (28681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 8[0m
+[0;32mI (28681) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (28701) HEALTH_MONITOR: [MQ4] Recovery attempt: 5[0m
+[1;31mE (28701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 8[0m
+[0;32mI (28701) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (28721) HEALTH_MONITOR: [MQ135] Recovery attempt: 5[0m
+[1;31mE (28721) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 8[0m
+[0;32mI (28721) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (31091) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (31091) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (31091) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (31091) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (31091) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31101) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31111) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31121) HEALTH_MONITOR: UI       | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (31121) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31131) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31141) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (31141) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 6 | Recovery: 5[0m
+[0;32mI (31151) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 7 | Recovery: 4[0m
+[0;32mI (31161) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 6 | Recovery: 5[0m
+[0;32mI (31171) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 8 | Recovery: 5[0m
+[0;32mI (31171) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 8 | Recovery: 5[0m
+[0;32mI (31181) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 8 | Recovery: 5[0m
+[0;32mI (31191) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (31191) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (31661) UI_SERVICE: Internal heap: 188631 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (31731) HEALTH_MONITOR: [BMP280] Recovery attempt: 6[0m
+[1;31mE (31731) BMP280: BMP280 not detected[0m
+[1;31mE (31731) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 7[0m
+[0;32mI (31731) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (31751) HEALTH_MONITOR: [ENS160] Recovery attempt: 6[0m
+[1;31mE (31751) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 7[0m
+[0;32mI (31751) HEALTH_MONITOR: [ENS160] RECOVERING -> OFFLINE[0m
+[0;32mI (32201) HEALTH_MONITOR: [DHT11] Recovery attempt: 5[0m
+[1;31mE (32221) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 8[0m
+[0;32mI (32221) HEALTH_MONITOR: [DHT11] RECOVERING -> OFFLINE[0m
+[0;32mI (33681) HEALTH_MONITOR: [SOIL] Recovery attempt: 6[0m
+[1;31mE (33681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 9[0m
+[0;32mI (33681) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (33701) HEALTH_MONITOR: [MQ4] Recovery attempt: 6[0m
+[1;31mE (33701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 9[0m
+[0;32mI (33701) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (33721) HEALTH_MONITOR: [MQ135] Recovery attempt: 6[0m
+[1;31mE (33721) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 9[0m
+[0;32mI (33721) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (36741) HEALTH_MONITOR: [BMP280] Recovery attempt: 7[0m
+[1;31mE (36741) BMP280: BMP280 not detected[0m
+[1;31mE (36741) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 8[0m
+[0;32mI (36741) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (36761) HEALTH_MONITOR: [ENS160] Recovery attempt: 7[0m
+[1;31mE (36761) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 8[0m
+[0;32mI (36761) HEALTH_MONITOR: [ENS160] RECOVERING -> OFFLINE[0m
+[0;32mI (37221) HEALTH_MONITOR: [DHT11] Recovery attempt: 6[0m
+[1;31mE (37241) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 9[0m
+[0;32mI (37241) HEALTH_MONITOR: [DHT11] RECOVERING -> OFFLINE[0m
+[0;32mI (38681) HEALTH_MONITOR: [SOIL] Recovery attempt: 7[0m
+[1;31mE (38681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 10[0m
+[0;32mI (38681) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (38701) HEALTH_MONITOR: [MQ4] Recovery attempt: 7[0m
+[1;31mE (38701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 10[0m
+[0;32mI (38701) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (38721) HEALTH_MONITOR: [MQ135] Recovery attempt: 7[0m
+[1;31mE (38721) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 10[0m
+[0;32mI (38721) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m
+[0;32mI (41201) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (41201) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (41201) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (41201) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (41201) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41211) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41221) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41231) HEALTH_MONITOR: UI       | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (41231) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41241) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41251) HEALTH_MONITOR: ADC      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (41251) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 8 | Recovery: 7[0m
+[0;32mI (41261) HEALTH_MONITOR: DHT11    | OFFLINE          | Errors: 9 | Recovery: 6[0m
+[0;32mI (41271) HEALTH_MONITOR: ENS160   | OFFLINE          | Errors: 8 | Recovery: 7[0m
+[0;32mI (41281) HEALTH_MONITOR: MQ135    | OFFLINE          | Errors: 10 | Recovery: 7[0m
+[0;32mI (41281) HEALTH_MONITOR: MQ4      | OFFLINE          | Errors: 10 | Recovery: 7[0m
+[0;32mI (41291) HEALTH_MONITOR: SOIL     | OFFLINE          | Errors: 10 | Recovery: 7[0m
+[0;32mI (41301) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (41301) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (41661) UI_SERVICE: Internal heap: 188631 bytes | PSRAM: 8385544 bytes[0m
+[0;32mI (41751) HEALTH_MONITOR: [BMP280] Recovery attempt: 8[0m
+[1;31mE (41751) BMP280: BMP280 not detected[0m
+[1;31mE (41751) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 9[0m
+[0;32mI (41751) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (41771) HEALTH_MONITOR: [ENS160] Recovery attempt: 8[0m
+[1;31mE (41771) ERROR_MANAGER: [ENS160] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 9[0m
+[0;32mI (41771) HEALTH_MONITOR: [ENS160] RECOVERING -> OFFLINE[0m
+[0;32mI (42241) HEALTH_MONITOR: [DHT11] Recovery attempt: 7[0m
+[1;31mE (42261) ERROR_MANAGER: [DHT11] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 10[0m
+[0;32mI (42261) HEALTH_MONITOR: [DHT11] RECOVERING -> OFFLINE[0m
+[0;32mI (43681) HEALTH_MONITOR: [SOIL] Recovery attempt: 8[0m
+[1;31mE (43681) ERROR_MANAGER: [SOIL] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 11[0m
+[0;32mI (43681) HEALTH_MONITOR: [SOIL] RECOVERING -> OFFLINE[0m
+[0;32mI (43701) HEALTH_MONITOR: [MQ4] Recovery attempt: 8[0m
+[1;31mE (43701) ERROR_MANAGER: [MQ4] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 11[0m
+[0;32mI (43701) HEALTH_MONITOR: [MQ4] RECOVERING -> OFFLINE[0m
+[0;32mI (43721) HEALTH_MONITOR: [MQ135] Recovery attempt: 8[0m
+[1;31mE (43721) ERROR_MANAGER: [MQ135] Health Monitor detected module error | Error: ESP_ERR_INVALID_RESPONSE | Count: 11[0m
+[0;32mI (43721) HEALTH_MONITOR: [MQ135] RECOVERING -> OFFLINE[0m

@@ -1,0 +1,1 @@
+Command: C:\Espressif\tools\python\v5.5.6\venv\Scripts\python.exe C:\esp\v5.5.6\esp-idf\components/esptool_py/esptool/esptool.py -p COM15 -b 460800 --before default_reset --after hard_reset --chip esp32s3 erase_flash

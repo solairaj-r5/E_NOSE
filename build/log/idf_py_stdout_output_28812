@@ -1,0 +1,256 @@
+Command: C:\Espressif\tools\python\v5.5.6\venv\Scripts\python.exe C:\esp\v5.5.6\esp-idf\tools/idf_monitor.py -p COM15 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 C:\Users\RAJAMURUGAN\Desktop\e nose\build\E_NOSE.elf C:\Users\RAJAMURUGAN\Desktop\e nose\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\tools\python\v5.5.6\venv\Scripts\python.exe' 'C:\esp\v5.5.6\esp-idf\tools\idf.py' '-p' 'COM15'
+[0;32mI (964) APP: Initializing I2C HAL[0m
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x8 (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4200720f
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x13ec
+load:0x403c8700,len:0xccc
+load:0x403cb700,len:0x2edc
+entry 0x403c8918
+[0;32mI (24) boot: ESP-IDF v5.5.6 2nd stage bootloader[0m
+[0;32mI (24) boot: compile time Dec 24 2026 11:02:06[0m
+[0;32mI (25) boot: chip revision: v0.2[0m
+[0;32mI (25) boot.esp32s3: Boot SPI Speed : 80MHz[0m
+[0;32mI (28) boot.esp32s3: SPI Mode       : DIO[0m
+[0;32mI (32) boot.esp32s3: SPI Flash Size : 16MB[0m
+[0;32mI (36) boot: Partition Table:[0m
+[0;32mI (39) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (45) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (51) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (58) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (65) esp_image: segment 0: paddr=00010020 vaddr=3c070020 size=3cfb0h (249776) map[0m
+[0;32mI (117) esp_image: segment 1: paddr=0004cfd8 vaddr=3fc97500 size=03040h ( 12352) load[0m
+[0;32mI (120) esp_image: segment 2: paddr=00050020 vaddr=42000020 size=6a958h (436568) map[0m
+[0;32mI (199) esp_image: segment 3: paddr=000ba980 vaddr=3fc9a540 size=00cfch (  3324) load[0m
+[0;32mI (200) esp_image: segment 4: paddr=000bb684 vaddr=40374000 size=13424h ( 78884) load[0m
+[0;32mI (220) esp_image: segment 5: paddr=000ceab0 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (228) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (234) octal_psram: vendor id    : 0x0d (AP)[0m
+[0;32mI (234) octal_psram: dev id       : 0x02 (generation 3)[0m
+[0;32mI (234) octal_psram: density      : 0x03 (64 Mbit)[0m
+[0;32mI (236) octal_psram: good-die     : 0x01 (Pass)[0m
+[0;32mI (241) octal_psram: Latency      : 0x01 (Fixed)[0m
+[0;32mI (245) octal_psram: VCC          : 0x01 (3V)[0m
+[0;32mI (249) octal_psram: SRF          : 0x01 (Fast Refresh)[0m
+[0;32mI (254) octal_psram: BurstType    : 0x01 (Hybrid Wrap)[0m
+[0;32mI (259) octal_psram: BurstLen     : 0x01 (32 Byte)[0m
+[0;32mI (263) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)[0m
+[0;32mI (269) octal_psram: DriveStrength: 0x00 (1/1)[0m
+[0;32mI (273) MSPI Timing: Enter psram timing tuning[0m
+[0;32mI (278) esp_psram: Found 8MB PSRAM device[0m
+[0;32mI (281) esp_psram: Speed: 80MHz[0m
+[0;32mI (284) cpu_start: Multicore app[0m
+[0;32mI (719) esp_psram: SPI SRAM memory test OK[0m
+[0;32mI (727) cpu_start: GPIO 44 and 43 are used as console UART I/O pins[0m
+[0;32mI (728) cpu_start: Pro cpu start user code[0m
+[0;32mI (728) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (730) app_init: Application information:[0m
+[0;32mI (734) app_init: Project name:     E_NOSE[0m
+[0;32mI (737) app_init: App version:      1[0m
+[0;32mI (741) app_init: Compile time:     Dec 24 2026 13:32:56[0m
+[0;32mI (746) app_init: ELF file SHA256:  bdf090cea...[0m
+[0;32mI (750) app_init: ESP-IDF:          v5.5.6[0m
+[0;32mI (754) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (758) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (762) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (766) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (772) heap_init: At 3FC9C120 len 0004D5F0 (309 KiB): RAM[0m
+[0;32mI (777) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (782) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (787) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (793) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator[0m
+[0;32mI (800) spi_flash: detected chip: generic[0m
+[0;32mI (803) spi_flash: flash io: dio[0m
+[0;32mI (806) sleep_gpio: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (812) sleep_gpio: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (819) main_task: Started on CPU0[0m
+[0;32mI (819) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations[0m
+[0;32mI (829) main_task: Calling app_main()[0m
+[0;32mI (829) MAIN: E-NOSE firmware booting[0m
+[0;32mI (839) APP: ====================================[0m
+[0;32mI (839) APP: Application: E-NOSE[0m
+[0;32mI (839) APP: Version: 1.0.0[0m
+[0;32mI (849) APP: ====================================[0m
+[0;32mI (849) SYSTEM_MANAGER: System state: NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (859) SYSTEM_MANAGER: Initializing core system[0m
+[0;32mI (859) ERROR_MANAGER: Error Manager initialized[0m
+[0;32mI (869) HEALTH_MONITOR: Health Monitor initialized[0m
+[0;32mI (869) HEALTH_MONITOR: [SYSTEM] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (879) SYSTEM_MANAGER: System state: INITIALIZING -> READY[0m
+[0;32mI (879) SYSTEM_MANAGER: Core system initialized successfully[0m
+[0;32mI (889) APP: Application initialized successfully[0m
+[0;32mI (889) APP: Starting application[0m
+[0;32mI (889) SYSTEM_MANAGER: Starting core system services[0m
+[0;32mI (899) HEALTH_MONITOR: Health Monitor task running on Core 0[0m
+[0;32mI (909) HEALTH_MONITOR: Health Monitor task created[0m
+[0;32mI (909) HEALTH_MONITOR: [SYSTEM] INITIALIZING -> RUNNING[0m
+[0;32mI (909) SYSTEM_MANAGER: System state: READY -> RUNNING[0m
+[0;32mI (919) SYSTEM_MANAGER: Core system services started[0m
+[0;32mI (919) APP: Initializing I2C HAL[0m
+[0;32mI (929) HEALTH_MONITOR: [I2C] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (929) HAL_I2C: Initializing I2C master bus[0m
+[0;32mI (939) HAL_I2C: I2C bus initialized successfully[0m
+[0;32mI (939) HAL_I2C: SDA GPIO: 11[0m
+[0;32mI (939) HAL_I2C: SCL GPIO: 10[0m
+[0;32mI (949) HAL_I2C: Timeout: 100 ms[0m
+[0;32mI (949) HEALTH_MONITOR: [I2C] INITIALIZING -> RUNNING[0m
+[0;32mI (949) APP: I2C HAL ready[0m
+[0;32mI (959) APP: Checking onboard I2C peripherals[0m
+[0;32mI (959) APP: I/O expander detected at 0x20[0m
+[0;32mI (959) APP: Touch verification deferred until LCD reset[0m
+[0;32mI (969) APP: Initializing SPI HAL[0m
+[0;32mI (969) HEALTH_MONITOR: [SPI] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (979) HAL_SPI: Initializing LCD QSPI bus[0m
+[0;32mI (979) HAL_SPI: QSPI bus initialized successfully[0m
+[0;32mI (989) HAL_SPI: Using official SPD2010 QSPI configuration[0m
+[0;32mI (989) HAL_SPI: Maximum transfer size: 32960 bytes[0m
+[0;32mI (999) HEALTH_MONITOR: [SPI] INITIALIZING -> RUNNING[0m
+[0;32mI (999) APP: SPI HAL ready[0m
+[0;32mI (999) APP: Initializing display module[0m
+[0;32mI (1009) HEALTH_MONITOR: [DISPLAY] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1009) DISPLAY: Initializing SPD2010 LCD[0m
+[0;32mI (1019) DISPLAY: Starting LCD and touch hardware reset[0m
+[0;32mI (1019) HAL_I2C: Device registered: 0x20[0m
+[0;32mI (1239) DISPLAY: LCD and touch reset sequence completed[0m
+[0;32mI (1239) DISPLAY: DMA buffer allocated: 32960 bytes[0m
+[0;32mI (1239) DISPLAY: LCD panel I/O created[0m
+[0;32mI (1239) spd2010: LCD panel create success, version: 2.0.0[0m
+[0;32mI (1239) DISPLAY: SPD2010 panel created[0m
+[0;32mI (1409) DISPLAY: SPD2010 LCD initialized successfully[0m
+[0;32mI (1409) DISPLAY: Resolution: 412 x 412[0m
+[0;32mI (1409) DISPLAY: Colour format: RGB565[0m
+[0;32mI (1409) APP: LCD hardware initialized[0m
+[0;32mI (1449) DISPLAY: Display filled with colour 0x0000[0m
+[0;32mI (1449) HEALTH_MONITOR: [DISPLAY] INITIALIZING -> RUNNING[0m
+[0;32mI (1449) APP: Display module ready[0m
+[0;32mI (1449) HEALTH_MONITOR: [TOUCH] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1459) TOUCH: Initializing SPD2010 touchscreen[0m
+[0;32mI (1459) TOUCH: Touch controller detected at 0x53[0m
+[0;32mI (1469) SPD2010: Touch panel create success, version: 2.1.0[0m
+[0;32mI (1469) TOUCH: SPD2010 touchscreen initialized[0m
+[0;32mI (1469) TOUCH: Touch resolution: 412 x 412[0m
+[0;32mI (1479) HEALTH_MONITOR: [TOUCH] INITIALIZING -> RUNNING[0m
+[0;32mI (1479) UI_SERVICE: UI task started on Core 1[0m
+[0;32mI (1479) BMP280_SERVICE: Sensor task started on Core 0[0m
+[0;32mI (1489) HEALTH_MONITOR: [UI] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1489) HEALTH_MONITOR: [BMP280] NOT_INITIALIZED -> INITIALIZING[0m
+[0;32mI (1499) DISPLAY: Initializing LVGL display[0m
+[1;31mE (1499) BMP280: BMP280 not detected[0m
+[1;31mE (1509) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 1[0m
+[0;32mI (1509) DISPLAY: LVGL display initialized[0m
+[0;32mI (1519) HEALTH_MONITOR: [BMP280] INITIALIZING -> OFFLINE[0m
+[0;32mI (1519) DISPLAY: LVGL buffer size: 32960 bytes each[0m
+[0;32mI (1479) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (1529) DISPLAY: LVGL tick: 2 ms[0m
+[0;32mI (1539) SYSTEM_MANAGER: System State: RUNNING[0m
+[0;32mI (1549) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (1549) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (1559) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (1559) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (1569) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (1579) HEALTH_MONITOR: UI       | INITIALIZING     | Errors: 0 | Recovery: 0[0m
+[0;32mI (1579) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (1589) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 1 | Recovery: 0[0m
+[0;32mI (1599) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (1599) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (1609) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (1619) APP: Fault testing is DISABLED[0m
+[0;32mI (1619) APP: Application started successfully[0m
+[0;32mI (1619) APP: Application supervision started[0m
+[0;32mI (1629) SYSTEM_MANAGER: System state: RUNNING -> DEGRADED[0m
+[0;32mI (2039) TOUCH: LVGL touch input initialized[0m
+[0;32mI (2049) UI: Home screen opened[0m
+[0;32mI (2049) UI: E-NOSE interface initialized[0m
+[0;32mI (2129) DISPLAY: LCD backlight: ON[0m
+[0;32mI (2129) HEALTH_MONITOR: [UI] INITIALIZING -> RUNNING[0m
+[0;32mI (2129) UI_SERVICE: UI service running[0m
+[1;31mE (2169) lcd_panel.io.i2c: panel_io_i2c_tx_buffer(197): i2c transaction failed[0m
+[1;31mE (2169) SPD2010: write_tp_cpu_start_cmd(276): Tx failed[0m
+[1;31mE (2169) SPD2010: tp_read_data(469): Write cpu start cmd failed[0m
+[1;31mE (2179) SPD2010: read_data(163): read data failed[0m
+[0;33mW (2179) TOUCH: Touch read failed: ESP_ERR_INVALID_STATE[0m
+[1;31mE (2209) lcd_panel.io.i2c: panel_io_i2c_tx_buffer(197): i2c transaction failed[0m
+[1;31mE (2209) SPD2010: read_tp_status_length(302): Tx failed[0m
+[1;31mE (2209) SPD2010: tp_read_data(462): Read status length failed[0m
+[1;31mE (2219) SPD2010: read_data(163): read data failed[0m
+[0;32mI (2259) TOUCH: Touch communication restored[0m
+[0;32mI (6529) HEALTH_MONITOR: [BMP280] Recovery attempt: 1[0m
+[1;31mE (6529) BMP280: BMP280 not detected[0m
+[1;31mE (6529) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 2[0m
+[0;32mI (6529) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (10629) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (10629) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (10629) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (10629) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (10629) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10639) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10649) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10659) HEALTH_MONITOR: UI       | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10659) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10669) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 2 | Recovery: 1[0m
+[0;32mI (10679) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (10679) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (10689) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (11539) HEALTH_MONITOR: [BMP280] Recovery attempt: 2[0m
+[1;31mE (11539) BMP280: BMP280 not detected[0m
+[1;31mE (11539) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 3[0m
+[0;32mI (11539) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (12139) UI_SERVICE: Internal heap: 216763 bytes[0m
+[0;32mI (12139) UI_SERVICE: DMA heap: 208975 bytes[0m
+[0;32mI (12139) UI_SERVICE: PSRAM heap: 8385768 bytes[0m
+[0;32mI (16549) HEALTH_MONITOR: [BMP280] Recovery attempt: 3[0m
+[1;31mE (16549) BMP280: BMP280 not detected[0m
+[1;31mE (16549) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 4[0m
+[0;32mI (16549) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (20699) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (20699) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (20699) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (20699) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (20699) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (20709) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (20719) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (20729) HEALTH_MONITOR: UI       | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (20729) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (20739) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 4 | Recovery: 3[0m
+[0;32mI (20749) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (20749) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (20759) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (21559) HEALTH_MONITOR: [BMP280] Recovery attempt: 4[0m
+[1;31mE (21559) BMP280: BMP280 not detected[0m
+[1;31mE (21559) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 5[0m
+[0;32mI (21559) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (22139) UI_SERVICE: Internal heap: 216763 bytes[0m
+[0;32mI (22139) UI_SERVICE: DMA heap: 208975 bytes[0m
+[0;32mI (22139) UI_SERVICE: PSRAM heap: 8385768 bytes[0m
+[0;32mI (26569) HEALTH_MONITOR: [BMP280] Recovery attempt: 5[0m
+[1;31mE (26569) BMP280: BMP280 not detected[0m
+[1;31mE (26569) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 6[0m
+[0;32mI (26569) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (28679) UI: Dashboard page 1 opened[0m
+[0;32mI (29509) UI: Dashboard page 2 opened[0m
+[0;32mI (30139) UI: Dashboard page 3 opened[0m
+[0;32mI (30739) UI: Dashboard page 2 opened[0m
+[0;32mI (30769) SYSTEM_MANAGER: ========== SYSTEM STATUS ==========[0m
+[0;32mI (30769) SYSTEM_MANAGER: System State: DEGRADED[0m
+[0;32mI (30769) SYSTEM_MANAGER: System Operational: YES[0m
+[0;32mI (30769) HEALTH_MONITOR: ========== MODULE HEALTH STATUS ==========[0m
+[0;32mI (30779) HEALTH_MONITOR: SYSTEM   | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (30779) HEALTH_MONITOR: DISPLAY  | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (30789) HEALTH_MONITOR: TOUCH    | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (30799) HEALTH_MONITOR: UI       | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (30809) HEALTH_MONITOR: I2C      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (30809) HEALTH_MONITOR: BMP280   | OFFLINE          | Errors: 6 | Recovery: 5[0m
+[0;32mI (30819) HEALTH_MONITOR: SPI      | RUNNING          | Errors: 0 | Recovery: 0[0m
+[0;32mI (30829) HEALTH_MONITOR: ==========================================[0m
+[0;32mI (30829) SYSTEM_MANAGER: ===================================[0m
+[0;32mI (31299) UI: Dashboard page 1 opened[0m
+[0;32mI (31579) HEALTH_MONITOR: [BMP280] Recovery attempt: 6[0m
+[1;31mE (31579) BMP280: BMP280 not detected[0m
+[1;31mE (31579) ERROR_MANAGER: [BMP280] Health Monitor detected module error | Error: ESP_ERR_NOT_FOUND | Count: 7[0m
+[0;32mI (31579) HEALTH_MONITOR: [BMP280] RECOVERING -> OFFLINE[0m
+[0;32mI (32139) UI_SERVICE: Internal heap: 212895 bytes[0m
+[0;32mI (32139) UI_SERVICE: DMA heap: 205107 bytes[0m
+[0;32mI (32139) UI_SERVICE: PSRAM heap: 8385768 bytes[0m

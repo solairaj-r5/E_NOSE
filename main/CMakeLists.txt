@@ -1,0 +1,58 @@
+﻿idf_component_register(
+    SRCS
+        "main.c"
+        "app.c"
+        "core/error_manager.c"
+        "core/health_monitor.c"
+        "core/bios_config.c"
+        "core/system_manager.c"
+        "hal/hal_i2c.c"
+        "hal/hal_spi.c"
+        "hal/hal_adc.c"
+        "drivers/display.c"
+        "drivers/touch.c"
+        "services/ui_service.c"
+        "ui/ui.c"
+        "sensors/bmp280.c"
+        "sensors/dht11.c"
+        "sensors/ens160.c"
+        "sensors/analog_sensors.c"
+        "data/data_manager.c"
+        "services/bmp280_service.c"
+        "services/dht11_service.c"
+        "services/ens160_service.c"
+        "services/analog_service.c"
+        "tests/fault_test.c"
+
+    INCLUDE_DIRS
+        "."
+        "config"
+        "core"
+        "hal"
+        "drivers"
+        "sensors"
+        "services"
+        "data"
+        "ui"
+        "tests"
+
+    REQUIRES
+        freertos
+        esp_timer
+        log
+        esp_common
+        esp_driver_i2c
+        esp_driver_gpio
+        esp_driver_spi
+        esp_adc
+        nvs_flash
+        app_update
+        esp_lcd
+        esp_lcd_spd2010
+        esp_lcd_touch
+        esp_lcd_touch_spd2010
+        heap
+        lvgl
+)
+
+

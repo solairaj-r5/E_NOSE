@@ -1,0 +1,414 @@
+#include "ui_service.h"
+#include "app_config.h"
+
+#include "display.h"
+#include "touch.h"
+
+#include "health_monitor.h"
+#include "error_manager.h"
+
+#include "lvgl.h"
+#include "esp_log.h"
+#include "esp_heap_caps.h"
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
+static const char *TAG = "UI_SERVICE";
+
+static bool ui_initialized = false;
+static bool ui_running = false;
+
+static TaskHandle_t ui_task_handle = NULL;
+
+static lv_obj_t *counter_label = NULL;
+
+static uint32_t click_count = 0;
+
+static void ui_button_event(lv_event_t *event)
+{
+    if (lv_event_get_code(event) ==
+        LV_EVENT_CLICKED)
+    {
+        click_count++;
+
+        lv_label_set_text_fmt(
+            counter_label,
+            "Clicks: %u",
+            (unsigned int)click_count
+        );
+
+        ESP_LOGI(TAG, "Button clicked: %u",
+                 (unsigned int)click_count);
+    }
+}
+
+static void ui_create_test_screen(void)
+{
+    lv_obj_t *screen = lv_screen_active();
+
+    lv_obj_set_scrollable(screen, false);
+
+    lv_obj_set_style_bg_color(
+        screen,
+        lv_color_hex(0x0B1220),
+        0
+    );
+
+    lv_obj_t *title = lv_label_create(screen);
+
+    lv_label_set_text(title, "E-NOSE");
+
+    lv_obj_set_style_text_font(
+        title,
+        &lv_font_montserrat_40,
+        0
+    );
+
+    lv_obj_set_style_text_color(
+        title,
+        lv_color_hex(0x2DD4BF),
+        0
+    );
+
+    lv_obj_align(
+        title,
+        LV_ALIGN_CENTER,
+        0,
+        -115
+    );
+
+    lv_obj_t *subtitle = lv_label_create(screen);
+
+    lv_label_set_text(
+        subtitle,
+        "LVGL Integration Test"
+    );
+
+    lv_obj_set_style_text_font(
+        subtitle,
+        &lv_font_montserrat_16,
+        0
+    );
+
+    lv_obj_set_style_text_color(
+        subtitle,
+        lv_color_hex(0x94A3B8),
+        0
+    );
+
+    lv_obj_align(
+        subtitle,
+        LV_ALIGN_CENTER,
+        0,
+        -65
+    );
+
+    lv_obj_t *status = lv_label_create(screen);
+
+    lv_label_set_text(status, "Display Ready");
+
+    lv_obj_set_style_text_color(
+        status,
+        lv_color_hex(0x4ADE80),
+        0
+    );
+
+    lv_obj_align(
+        status,
+        LV_ALIGN_CENTER,
+        0,
+        -30
+    );
+
+    lv_obj_t *button = lv_button_create(screen);
+
+    lv_obj_set_size(button, 210, 65);
+
+    lv_obj_align(
+        button,
+        LV_ALIGN_CENTER,
+        0,
+        30
+    );
+
+    lv_obj_set_style_bg_color(
+        button,
+        lv_color_hex(0x0D9488),
+        0
+    );
+
+    lv_obj_set_style_radius(button, 18, 0);
+
+    lv_obj_add_event_cb(
+        button,
+        ui_button_event,
+        LV_EVENT_CLICKED,
+        NULL
+    );
+
+    lv_obj_t *button_label =
+        lv_label_create(button);
+
+    lv_label_set_text(
+        button_label,
+        "TOUCH TEST"
+    );
+
+    lv_obj_set_style_text_font(
+        button_label,
+        &lv_font_montserrat_20,
+        0
+    );
+
+    lv_obj_center(button_label);
+
+    counter_label = lv_label_create(screen);
+
+    lv_label_set_text(
+        counter_label,
+        "Clicks: 0"
+    );
+
+    lv_obj_set_style_text_font(
+        counter_label,
+        &lv_font_montserrat_24,
+        0
+    );
+
+    lv_obj_set_style_text_color(
+        counter_label,
+        lv_color_hex(0xF8FAFC),
+        0
+    );
+
+    lv_obj_align(
+        counter_label,
+        LV_ALIGN_CENTER,
+        0,
+        95
+    );
+
+    lv_obj_t *footer = lv_label_create(screen);
+
+    lv_label_set_text(
+        footer,
+        "UI Task - Core 1"
+    );
+
+    lv_obj_set_style_text_color(
+        footer,
+        lv_color_hex(0x94A3B8),
+        0
+    );
+
+    lv_obj_align(
+        footer,
+        LV_ALIGN_CENTER,
+        0,
+        140
+    );
+}
+
+static void ui_service_task(void *arg)
+{
+    (void)arg;
+
+    ESP_LOGI(TAG, "UI task started on Core %d",
+             xPortGetCoreID());
+
+    health_monitor_set_state(
+        MODULE_UI,
+        MODULE_INITIALIZING
+    );
+
+    lv_init();
+
+    esp_err_t ret = display_lvgl_init();
+
+    if (ret != ESP_OK)
+    {
+        goto fail;
+    }
+
+    if (touch_is_initialized())
+    {
+        vTaskDelay(pdMS_TO_TICKS(500));
+
+        ret = touch_lvgl_init();
+
+        if (ret != ESP_OK)
+        {
+            health_monitor_report_error(
+                MODULE_TOUCH,
+                ret
+            );
+
+            health_monitor_set_state(
+                MODULE_TOUCH,
+                MODULE_FAILED
+            );
+
+            ESP_LOGW(TAG, "Continuing without touch");
+        }
+    }
+
+    ui_create_test_screen();
+
+    lv_refr_now(display_get_lvgl_handle());
+
+    if (!display_lvgl_is_initialized())
+    {
+        ret = ESP_FAIL;
+        goto fail;
+    }
+
+    ui_running = true;
+
+    health_monitor_set_state(
+        MODULE_UI,
+        MODULE_RUNNING
+    );
+
+    error_manager_clear(MODULE_UI);
+
+    ESP_LOGI(TAG, "UI service running");
+
+    TickType_t last_heartbeat =
+        xTaskGetTickCount();
+
+    TickType_t last_memory_log =
+        xTaskGetTickCount();
+
+    while (1)
+    {
+        lv_timer_handler();
+
+        if (!display_lvgl_is_initialized())
+        {
+            ret = ESP_FAIL;
+
+            health_monitor_report_error(
+                MODULE_DISPLAY,
+                ret
+            );
+
+            health_monitor_set_state(
+                MODULE_DISPLAY,
+                MODULE_FAILED
+            );
+
+            goto fail;
+        }
+
+        TickType_t now = xTaskGetTickCount();
+
+        if ((now - last_heartbeat) >=
+            pdMS_TO_TICKS(1000))
+        {
+            health_monitor_heartbeat(MODULE_UI);
+
+            last_heartbeat = now;
+        }
+
+        if ((now - last_memory_log) >=
+            pdMS_TO_TICKS(10000))
+        {
+            ESP_LOGI(TAG, "Internal heap: %u bytes",
+                (unsigned int)heap_caps_get_free_size(
+                    MALLOC_CAP_INTERNAL
+                ));
+
+            ESP_LOGI(TAG, "DMA heap: %u bytes",
+                (unsigned int)heap_caps_get_free_size(
+                    MALLOC_CAP_DMA
+                ));
+
+            ESP_LOGI(TAG, "PSRAM heap: %u bytes",
+                (unsigned int)heap_caps_get_free_size(
+                    MALLOC_CAP_SPIRAM
+                ));
+
+            last_memory_log = now;
+        }
+
+        vTaskDelay(
+            pdMS_TO_TICKS(UI_TASK_DELAY_MS) + 1
+        );
+    }
+
+fail:
+
+    ui_running = false;
+
+    health_monitor_report_error(
+        MODULE_UI,
+        ret
+    );
+
+    health_monitor_set_state(
+        MODULE_UI,
+        MODULE_FAILED
+    );
+
+    display_set_backlight(false);
+
+    ESP_LOGE(TAG, "UI service failed: %s",
+             esp_err_to_name(ret));
+
+    ui_task_handle = NULL;
+
+    vTaskDelete(NULL);
+}
+
+esp_err_t ui_service_init(void)
+{
+    if (!display_is_initialized())
+    {
+        return ESP_ERR_INVALID_STATE;
+    }
+
+    ui_initialized = true;
+
+    return ESP_OK;
+}
+
+esp_err_t ui_service_start(void)
+{
+    if (!ui_initialized)
+    {
+        return ESP_ERR_INVALID_STATE;
+    }
+
+    if (ui_task_handle != NULL)
+    {
+        return ESP_OK;
+    }
+
+    BaseType_t result = xTaskCreatePinnedToCore(
+        ui_service_task,
+        "ui_service",
+        UI_TASK_STACK_SIZE,
+        NULL,
+        UI_TASK_PRIORITY,
+        &ui_task_handle,
+        UI_TASK_CORE
+    );
+
+    if (result != pdPASS)
+    {
+        return ESP_ERR_NO_MEM;
+    }
+
+    return ESP_OK;
+}
+
+bool ui_service_is_initialized(void)
+{
+    return ui_initialized;
+}
+
+bool ui_service_is_running(void)
+{
+    return ui_running;
+}
