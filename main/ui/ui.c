@@ -827,7 +827,8 @@ void ui_show_home(void)
         lv_obj_align(start, LV_ALIGN_CENTER, 0, 83);
 
     lv_obj_t *version = ui_create_label(
-        screen, "v" APP_VERSION, &lv_font_montserrat_14, COLOR_MUTED
+        char home_ver[24]; snprintf(home_ver, sizeof(home_ver), "v%s", esp_app_get_description()->version);
+        screen, home_ver, &lv_font_montserrat_14, COLOR_MUTED
     );
     lv_obj_align(version, LV_ALIGN_CENTER, 0, 150);
 }
@@ -1815,6 +1816,7 @@ else if (current_page == 3)
     }
 }
 }
+
 
 
 
