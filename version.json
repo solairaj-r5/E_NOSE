@@ -1,7 +1,7 @@
 {
   "device": "E-NOSE",
   "chip": "esp32s3",
-  "update_available": true,
+  "update_available": false,
   "version": "1.1.0",
   "firmware_url": "https://raw.githubusercontent.com/solairaj-r5/E_NOSE/refs/heads/main/firmware/E_NOSE_1.1.0.bin",
   "size": 1642992,
