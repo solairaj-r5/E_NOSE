@@ -1,4 +1,4 @@
-﻿#ifndef SYSTEM_TYPES_H
+#ifndef SYSTEM_TYPES_H
 #define SYSTEM_TYPES_H
 
 #include <stdint.h>
@@ -22,6 +22,7 @@ typedef enum
     MODULE_MQ135,
     MODULE_MQ4,
     MODULE_SOIL,
+    MODULE_OTA,
 
     MODULE_COUNT
 

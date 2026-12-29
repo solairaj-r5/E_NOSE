@@ -1,0 +1,10 @@
+{
+  "device": "E-NOSE",
+  "chip": "esp32s3",
+  "update_available": false,
+  "version": "1.0.0",
+  "firmware_url": "https://raw.githubusercontent.com/solairaj-r5/E_NOSE/refs/heads/main/firmware/E_NOSE_1.0.0.bin",
+  "size": 1643008,
+  "sha256": "0928e06d503a481cf583ceb5fa9f523378c54b7ff1b083fd1b1fa04794e16341",
+  "release_notes": "Initial E-NOSE v1.0.0 release with OTA support"
+}

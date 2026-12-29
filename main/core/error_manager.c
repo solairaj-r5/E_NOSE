@@ -1,4 +1,4 @@
-﻿#include "error_manager.h"
+#include "error_manager.h"
 #include "app_config.h"
 
 #include "esp_log.h"
@@ -281,8 +281,12 @@ const char *error_manager_get_module_name(
         case MODULE_SOIL:
             return "SOIL";
 
+        case MODULE_OTA:
+            return "OTA";
+
         default:
             return "UNKNOWN";
     }
 }
+
 

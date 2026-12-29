@@ -1,4 +1,4 @@
-﻿idf_component_register(
+idf_component_register(
     SRCS
         "main.c"
         "app.c"
@@ -6,12 +6,14 @@
         "core/health_monitor.c"
         "core/bios_config.c"
         "core/system_manager.c"
+        "core/ota_lock/ota_lock.c"
         "hal/hal_i2c.c"
         "hal/hal_spi.c"
         "hal/hal_adc.c"
         "drivers/display.c"
         "drivers/touch.c"
         "services/ui_service.c"
+        "services/ota_service/ota_service.c"
         "ui/ui.c"
         "sensors/bmp280.c"
         "sensors/dht11.c"
@@ -28,10 +30,12 @@
         "."
         "config"
         "core"
+        "core/ota_lock"
         "hal"
         "drivers"
         "sensors"
         "services"
+        "services/ota_service"
         "data"
         "ui"
         "tests"
@@ -47,7 +51,12 @@
         esp_adc
         nvs_flash
         app_update
+        esp_https_ota
+        esp_http_client
+        mbedtls
+        json
         wifi_service
+        esp_wifi
         esp_lcd
         esp_lcd_spd2010
         esp_lcd_touch
@@ -55,6 +64,4 @@
         heap
         lvgl
 )
-
-
 

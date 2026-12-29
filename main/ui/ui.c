@@ -1,10 +1,12 @@
-﻿#include "ui.h"
+#include "ui.h"
 #include "lvgl.h"
 #include "app_config.h"
 #include "health_monitor.h"
 #include "data_manager.h"
 #include "bios_config.h"
 #include "wifi_service.h"
+#include "ota_service.h"
+#include "esp_ota_ops.h"
 #include "esp_system.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -34,6 +36,7 @@ typedef enum
     SCREEN_HOME,
     SCREEN_BIOS,
     SCREEN_WIFI,
+    SCREEN_OTA,
     SCREEN_SETTINGS,
     SCREEN_DASHBOARD,
     SCREEN_BMP280,
@@ -62,6 +65,16 @@ static lv_obj_t *detail_primary_val = NULL;
 static lv_obj_t *detail_secondary_val = NULL;
 static lv_obj_t *detail_tertiary_val = NULL;
 static lv_obj_t *detail_status_label = NULL;
+
+/* Active OTA screen widget pointers */
+static lv_obj_t *s_ota_slot_lbl = NULL;
+static lv_obj_t *s_ota_state_lbl = NULL;
+static lv_obj_t *s_ota_notes_lbl = NULL;
+static lv_obj_t *s_ota_progress_bar = NULL;
+static lv_obj_t *s_ota_progress_lbl = NULL;
+static lv_obj_t *s_ota_check_btn = NULL;
+static lv_obj_t *s_ota_install_btn = NULL;
+static lv_obj_t *s_ota_back_btn = NULL;
 
 static void ui_render_dashboard(void);
 void ui_show_settings(void);
@@ -266,6 +279,7 @@ if (!bios_is_feature_enabled(BIOS_FEAT_WIFI)) {
 ui_show_wifi();
 }
 static void ui_soil_event(lv_event_t *e)   { (void)e; ui_show_soil(); }
+static void ui_ota_card_event(lv_event_t *e) { (void)e; ui_show_ota(); }
 
 static void ui_gesture_event(lv_event_t *event)
 {
@@ -979,6 +993,112 @@ static void ui_create_navigation(lv_obj_t *screen)
     lv_obj_align(home, LV_ALIGN_CENTER, 0, 168);
 }
 
+static void ui_ota_check_event(lv_event_t *e)
+{
+    (void)e;
+    esp_err_t err = ota_service_check_for_update();
+    if (err != ESP_OK && s_ota_state_lbl != NULL)
+    {
+        lv_label_set_text_fmt(s_ota_state_lbl, "Check failed: %s", esp_err_to_name(err));
+        lv_obj_set_style_text_color(s_ota_state_lbl, lv_color_hex(COLOR_ERROR), 0);
+    }
+    ui_update();
+}
+
+static void ui_ota_install_event(lv_event_t *e)
+{
+    (void)e;
+    esp_err_t err = ota_service_install_update();
+    if (err != ESP_OK && s_ota_state_lbl != NULL)
+    {
+        lv_label_set_text_fmt(s_ota_state_lbl, "Install failed: %s", esp_err_to_name(err));
+        lv_obj_set_style_text_color(s_ota_state_lbl, lv_color_hex(COLOR_ERROR), 0);
+    }
+    ui_update();
+}
+
+void ui_show_ota(void)
+{
+    current_screen = SCREEN_OTA;
+    lv_obj_t *screen = ui_prepare_screen();
+
+    lv_obj_t *title = ui_create_label(
+        screen, "FIRMWARE UPDATE", &lv_font_montserrat_20, COLOR_TEAL
+    );
+    lv_obj_align(title, LV_ALIGN_CENTER, 0, -152);
+
+    const esp_partition_t *running = esp_ota_get_running_partition();
+    char ver[OTA_VERSION_MAX_SIZE] = "1.0.0";
+    (void)ota_service_get_current_version(ver, sizeof(ver));
+
+    s_ota_slot_lbl = ui_create_label(
+        screen, "", &lv_font_montserrat_14, COLOR_MUTED
+    );
+    lv_label_set_text_fmt(
+        s_ota_slot_lbl,
+        "Slot: %s | v%s",
+        (running != NULL) ? running->label : "unknown",
+        ver
+    );
+    lv_obj_align(s_ota_slot_lbl, LV_ALIGN_CENTER, 0, -124);
+
+    /* Status & Release Notes Card */
+    lv_obj_t *card = lv_obj_create(screen);
+    lv_obj_set_size(card, 296, 108);
+    lv_obj_set_style_bg_color(card, lv_color_hex(COLOR_CARD), 0);
+    lv_obj_set_style_radius(card, 16, 0);
+    lv_obj_set_style_border_width(card, 1, 0);
+    lv_obj_set_style_border_color(card, lv_color_hex(0x26364F), 0);
+    lv_obj_set_style_pad_all(card, 10, 0);
+    lv_obj_set_scrollable(card, false);
+    lv_obj_align(card, LV_ALIGN_CENTER, 0, -48);
+
+    s_ota_state_lbl = ui_create_label(
+        card, "Tap CHECK to scan GitHub", &lv_font_montserrat_16, COLOR_WHITE
+    );
+    lv_label_set_long_mode(s_ota_state_lbl, LV_LABEL_LONG_DOT);
+    lv_obj_set_width(s_ota_state_lbl, 272);
+    lv_obj_align(s_ota_state_lbl, LV_ALIGN_TOP_LEFT, 0, 0);
+
+    s_ota_notes_lbl = ui_create_label(
+        card, "Requires active Wi-Fi connection", &lv_font_montserrat_14, COLOR_MUTED
+    );
+    lv_label_set_long_mode(s_ota_notes_lbl, LV_LABEL_LONG_WRAP);
+    lv_obj_set_width(s_ota_notes_lbl, 272);
+    lv_obj_align(s_ota_notes_lbl, LV_ALIGN_TOP_LEFT, 0, 28);
+
+    /* Download / Verification Progress Bar */
+    s_ota_progress_bar = lv_bar_create(screen);
+    lv_obj_set_size(s_ota_progress_bar, 268, 12);
+    lv_bar_set_range(s_ota_progress_bar, 0, 100);
+    lv_bar_set_value(s_ota_progress_bar, 0, LV_ANIM_OFF);
+    lv_obj_set_style_bg_color(s_ota_progress_bar, lv_color_hex(COLOR_CARD), LV_PART_MAIN);
+    lv_obj_set_style_bg_opa(s_ota_progress_bar, LV_OPA_COVER, LV_PART_MAIN);
+    lv_obj_set_style_radius(s_ota_progress_bar, 6, LV_PART_MAIN);
+    lv_obj_set_style_bg_color(s_ota_progress_bar, lv_color_hex(COLOR_TEAL), LV_PART_INDICATOR);
+    lv_obj_set_style_radius(s_ota_progress_bar, 6, LV_PART_INDICATOR);
+    lv_obj_align(s_ota_progress_bar, LV_ALIGN_CENTER, 0, 28);
+
+    s_ota_progress_lbl = ui_create_label(
+        screen, "Progress: 0%", &lv_font_montserrat_14, COLOR_MUTED
+    );
+    lv_obj_align(s_ota_progress_lbl, LV_ALIGN_CENTER, 0, 50);
+
+    /* Action Buttons */
+    s_ota_check_btn = ui_create_button(screen, "CHECK", 132, 40, ui_ota_check_event);
+    lv_obj_align(s_ota_check_btn, LV_ALIGN_CENTER, -74, 96);
+
+    s_ota_install_btn = ui_create_button(screen, "INSTALL", 132, 40, ui_ota_install_event);
+    lv_obj_set_style_bg_color(s_ota_install_btn, lv_color_hex(0x16A34A), 0);
+    lv_obj_add_state(s_ota_install_btn, LV_STATE_DISABLED);
+    lv_obj_align(s_ota_install_btn, LV_ALIGN_CENTER, 74, 96);
+
+    s_ota_back_btn = ui_create_button(screen, "BACK", 120, 38, ui_back_event);
+    lv_obj_align(s_ota_back_btn, LV_ALIGN_CENTER, 0, 152);
+
+    ui_update();
+}
+
 static void ui_render_dashboard(void)
 {
     current_screen = SCREEN_DASHBOARD;
@@ -1030,9 +1150,16 @@ static void ui_render_dashboard(void)
             );
             break;
 
-        case 3:
+                case 3:
         {
             bool wifi_on = bios_is_feature_enabled(BIOS_FEAT_WIFI);
+            const esp_partition_t *running = esp_ota_get_running_partition();
+            char ver[OTA_VERSION_MAX_SIZE] = "1.0.0";
+            char line1[64] = {0};
+            (void)ota_service_get_current_version(ver, sizeof(ver));
+            snprintf(line1, sizeof(line1), "v%s | Slot: %s",
+                     ver, (running != NULL) ? running->label : "bios");
+
             ui_create_sensor_card(
                 screen,
                 "WI-FI",
@@ -1042,6 +1169,16 @@ static void ui_render_dashboard(void)
                 -55,
                 wifi_on ? ui_wifi_card_event : NULL,
                 &card_top
+            );
+            ui_create_sensor_card(
+                screen,
+                "FIRMWARE OTA",
+                line1,
+                "Tap to check for updates",
+                COLOR_PRESSURE,
+                55,
+                ui_ota_card_event,
+                &card_bottom
             );
             break;
         }
@@ -1220,6 +1357,113 @@ if (current_screen == SCREEN_WIFI)
     }
     return;
 }
+if (current_screen == SCREEN_OTA)
+{
+    ota_service_status_t ost = {0};
+    if (ota_service_get_status(&ost) == ESP_OK)
+    {
+        uint32_t state_color = COLOR_WHITE;
+        switch (ost.state)
+        {
+            case OTA_SERVICE_CHECKING:
+            case OTA_SERVICE_CONNECTING:
+            case OTA_SERVICE_DOWNLOADING:
+            case OTA_SERVICE_VERIFYING:
+                state_color = COLOR_TEAL;
+                break;
+            case OTA_SERVICE_UPDATE_AVAILABLE:
+            case OTA_SERVICE_SUCCESS:
+            case OTA_SERVICE_UP_TO_DATE:
+                state_color = COLOR_SOIL;
+                break;
+            case OTA_SERVICE_FAILED:
+                state_color = COLOR_ERROR;
+                break;
+            default:
+                state_color = COLOR_WHITE;
+                break;
+        }
+
+        if (s_ota_state_lbl != NULL)
+        {
+            lv_label_set_text(s_ota_state_lbl, ost.message);
+            lv_obj_set_style_text_color(s_ota_state_lbl, lv_color_hex(state_color), 0);
+        }
+
+        if (s_ota_notes_lbl != NULL)
+        {
+            ota_firmware_info_t info = {0};
+            if (ota_service_get_firmware_info(&info) == ESP_OK && info.update_available)
+            {
+                lv_label_set_text_fmt(
+                    s_ota_notes_lbl,
+                    "v%s (%.2f MB): %s",
+                    info.version,
+                    (double)info.size / (1024.0 * 1024.0),
+                    (info.release_notes[0] != '\0') ? info.release_notes : "Ready to install"
+                );
+            }
+            else if (ost.state == OTA_SERVICE_DOWNLOADING || ost.state == OTA_SERVICE_VERIFYING)
+            {
+                lv_label_set_text_fmt(
+                    s_ota_notes_lbl,
+                    "Transferred: %ld / %ld bytes",
+                    (long)ost.bytes_downloaded,
+                    (long)ost.total_bytes
+                );
+            }
+            else
+            {
+                wifi_service_status_t wst = {0};
+                bool wifi_ok = (wifi_service_get_status(&wst) == ESP_OK && wst.connected);
+                lv_label_set_text(
+                    s_ota_notes_lbl,
+                    wifi_ok ? "Wi-Fi connected - Ready for OTA" : "Connect Wi-Fi on Page 4 first"
+                );
+            }
+        }
+
+        if (s_ota_progress_bar != NULL)
+        {
+            lv_bar_set_value(s_ota_progress_bar, ost.progress, LV_ANIM_OFF);
+        }
+        if (s_ota_progress_lbl != NULL)
+        {
+            lv_label_set_text_fmt(s_ota_progress_lbl, "Progress: %u%%", (unsigned int)ost.progress);
+        }
+
+        if (s_ota_check_btn != NULL)
+        {
+            if (ost.running)
+                lv_obj_add_state(s_ota_check_btn, LV_STATE_DISABLED);
+            else
+                lv_obj_remove_state(s_ota_check_btn, LV_STATE_DISABLED);
+        }
+
+        if (s_ota_install_btn != NULL)
+        {
+            if (!ost.running && ost.update_available)
+                lv_obj_remove_state(s_ota_install_btn, LV_STATE_DISABLED);
+            else
+                lv_obj_add_state(s_ota_install_btn, LV_STATE_DISABLED);
+        }
+
+        if (s_ota_back_btn != NULL)
+        {
+            bool flashing = ost.running &&
+                            (ost.state == OTA_SERVICE_CONNECTING ||
+                             ost.state == OTA_SERVICE_DOWNLOADING ||
+                             ost.state == OTA_SERVICE_VERIFYING ||
+                             ost.state == OTA_SERVICE_SUCCESS);
+            if (flashing)
+                lv_obj_add_state(s_ota_back_btn, LV_STATE_DISABLED);
+            else
+                lv_obj_remove_state(s_ota_back_btn, LV_STATE_DISABLED);
+        }
+    }
+    return;
+}
+
 /* ---- 1. INDIVIDUAL SENSOR DETAIL SCREENS ---- */
     if (current_screen == SCREEN_BMP280)
     {
@@ -1534,7 +1778,7 @@ else if (current_page == 3)
                 lv_label_set_text(card_top.line2, "Tap to scan & connect");
             }
         }
-        else
+                else
         {
             lv_label_set_text(card_top.status, "OFFLINE");
             lv_obj_set_style_text_color(card_top.status, lv_color_hex(COLOR_MUTED), 0);
@@ -1542,21 +1786,33 @@ else if (current_page == 3)
             lv_label_set_text(card_top.line2, "Check boot logs");
         }
     }
+
+    ota_service_status_t ost = {0};
+    if (ota_service_get_status(&ost) == ESP_OK && card_bottom.status != NULL)
+    {
+        if (ost.running)
+        {
+            lv_label_set_text(card_bottom.status, "ACTIVE");
+            lv_obj_set_style_text_color(card_bottom.status, lv_color_hex(COLOR_TEAL), 0);
+        }
+        else if (ost.update_available)
+        {
+            lv_label_set_text(card_bottom.status, "NEW");
+            lv_obj_set_style_text_color(card_bottom.status, lv_color_hex(COLOR_SOIL), 0);
+        }
+        else if (ost.state == OTA_SERVICE_FAILED)
+        {
+            lv_label_set_text(card_bottom.status, "ERROR");
+            lv_obj_set_style_text_color(card_bottom.status, lv_color_hex(COLOR_ERROR), 0);
+        }
+        else
+        {
+            lv_label_set_text(card_bottom.status, "READY");
+            lv_obj_set_style_text_color(card_bottom.status, lv_color_hex(COLOR_PRESSURE), 0);
+        }
+        lv_label_set_text(card_bottom.line2, ost.message);
+    }
 }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 

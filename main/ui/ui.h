@@ -1,4 +1,4 @@
-﻿#ifndef UI_H
+#ifndef UI_H
 #define UI_H
 
 #include "esp_err.h"
@@ -9,6 +9,7 @@ void ui_show_home(void);
 void ui_show_bios(void);
 void ui_show_dashboard(void);
 void ui_show_wifi(void);
+void ui_show_ota(void);
 
 void ui_show_bmp280(void);
 void ui_show_dht11(void);
@@ -20,5 +21,3 @@ void ui_show_soil(void);
 void ui_update(void);
 
 #endif
-
-

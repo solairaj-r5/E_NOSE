@@ -1,9 +1,10 @@
-﻿#include "app.h"
+#include "app.h"
 
 #include "app_config.h"
 #include "board_config.h"
 #include "bios_config.h"
 #include "wifi_service.h"
+#include "ota_service.h"
 
 #include "system_manager.h"
 #include "health_monitor.h"
@@ -219,6 +220,12 @@ esp_err_t app_start(void)
     ui_service_init();
     ui_service_start(s_bios_setup_active);
 
+    /* Initialize OTA metadata & confirm boot health if running from an OTA slot */
+    if (ota_service_init() == ESP_OK)
+    {
+        ota_service_confirm_boot();
+    }
+
     if (s_bios_setup_active)
     {
         ESP_LOGW(TAG, "Booted into BIOS SETUP UTILITY - OS services suspended");
@@ -261,8 +268,3 @@ bool app_is_running(void)
 {
     return system_manager_is_operational();
 }
-
-
-
-
-
