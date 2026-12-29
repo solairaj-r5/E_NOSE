@@ -8,6 +8,7 @@ esp_err_t ui_init(void);
 void ui_show_home(void);
 void ui_show_bios(void);
 void ui_show_dashboard(void);
+void ui_show_wifi(void);
 
 void ui_show_bmp280(void);
 void ui_show_dht11(void);
@@ -19,4 +20,5 @@ void ui_show_soil(void);
 void ui_update(void);
 
 #endif
+
 

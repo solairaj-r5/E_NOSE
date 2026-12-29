@@ -47,6 +47,7 @@
         esp_adc
         nvs_flash
         app_update
+        wifi_service
         esp_lcd
         esp_lcd_spd2010
         esp_lcd_touch
@@ -54,5 +55,6 @@
         heap
         lvgl
 )
+
 
 

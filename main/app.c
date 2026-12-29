@@ -3,6 +3,7 @@
 #include "app_config.h"
 #include "board_config.h"
 #include "bios_config.h"
+#include "wifi_service.h"
 
 #include "system_manager.h"
 #include "health_monitor.h"
@@ -170,13 +171,18 @@ static void os_start_enabled_services(void)
         health_monitor_set_state(MODULE_SOIL, MODULE_OFFLINE);
     }
 
-    if (bios_is_feature_enabled(BIOS_FEAT_WIFI))
+    if (wifi_service_init() == ESP_OK)
     {
-        ESP_LOGI(TAG, "[BIOS GATE] Wi-Fi Radio ENABLED in BIOS");
-    }
-    else
-    {
-        ESP_LOGW(TAG, "[BIOS GATE] Wi-Fi Radio DISABLED in BIOS (No RF access in OS)");
+        if (bios_is_feature_enabled(BIOS_FEAT_WIFI))
+        {
+            ESP_LOGI(TAG, "[BIOS GATE] Wi-Fi Radio ENABLED in BIOS -> Starting Wi-Fi service");
+            wifi_service_set_enabled(true);
+        }
+        else
+        {
+            ESP_LOGW(TAG, "[BIOS GATE] Wi-Fi Radio DISABLED in BIOS (No RF access in OS)");
+            wifi_service_set_enabled(false);
+        }
     }
 }
 
@@ -255,6 +261,8 @@ bool app_is_running(void)
 {
     return system_manager_is_operational();
 }
+
+
 
 
 

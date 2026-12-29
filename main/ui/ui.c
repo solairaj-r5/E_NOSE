@@ -4,6 +4,7 @@
 #include "health_monitor.h"
 #include "data_manager.h"
 #include "bios_config.h"
+#include "wifi_service.h"
 #include "esp_system.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -22,7 +23,7 @@
 #define COLOR_SOIL      0x4ADE80
 #define COLOR_ERROR     0xF87171
 
-#define PAGE_COUNT 3
+#define PAGE_COUNT 4
 
 static const char *TAG = "UI";
 
@@ -32,6 +33,8 @@ typedef enum
 {
     SCREEN_HOME,
     SCREEN_BIOS,
+    SCREEN_WIFI,
+    SCREEN_SETTINGS,
     SCREEN_DASHBOARD,
     SCREEN_BMP280,
     SCREEN_DHT11,
@@ -61,6 +64,7 @@ static lv_obj_t *detail_tertiary_val = NULL;
 static lv_obj_t *detail_status_label = NULL;
 
 static void ui_render_dashboard(void);
+void ui_show_settings(void);
 
 /* ========================================
  * COMMON UI HELPERS
@@ -253,6 +257,14 @@ static void ui_dht11_event(lv_event_t *e)  { (void)e; ui_show_dht11(); }
 static void ui_ens160_event(lv_event_t *e) { (void)e; ui_show_ens160(); }
 static void ui_mq135_event(lv_event_t *e)  { (void)e; ui_show_mq135(); }
 static void ui_mq4_event(lv_event_t *e)    { (void)e; ui_show_mq4(); }
+static void ui_wifi_card_event(lv_event_t *e)
+{
+(void)e;
+if (!bios_is_feature_enabled(BIOS_FEAT_WIFI)) {
+    return;
+}
+ui_show_wifi();
+}
 static void ui_soil_event(lv_event_t *e)   { (void)e; ui_show_soil(); }
 
 static void ui_gesture_event(lv_event_t *event)
@@ -499,6 +511,279 @@ void ui_show_bios(void)
     lv_obj_set_style_bg_color(save_btn, lv_color_hex(0xD97706), 0);
     lv_obj_align(save_btn, LV_ALIGN_CENTER, 0, 138);
 }
+/* ========================================
+ * WI-FI SETTINGS & SCANNER SCREEN (OS)
+ * ======================================== */
+
+
+static lv_obj_t *s_wifi_status_lbl = NULL;
+static lv_obj_t *s_wifi_ip_lbl = NULL;
+static lv_obj_t *s_wifi_list = NULL;
+static lv_obj_t *s_wifi_pwd_modal = NULL;
+static lv_obj_t *s_wifi_pwd_ta = NULL;
+static char s_selected_ssid[WIFI_SERVICE_SSID_SIZE] = {0};
+static bool s_wifi_list_populated = false;
+
+static void ui_wifi_open_event(lv_event_t *event)
+{
+    (void)event;
+    if (!bios_is_feature_enabled(BIOS_FEAT_WIFI)) {
+        return;
+    }
+    ui_show_wifi();
+}
+
+static void ui_wifi_back_event(lv_event_t *event)
+{
+    (void)event;
+    ui_show_dashboard();
+}
+
+static void ui_wifi_scan_event(lv_event_t *event)
+{
+    (void)event;
+    s_wifi_list_populated = false;
+    if (s_wifi_list != NULL) {
+        lv_obj_clean(s_wifi_list);
+        lv_obj_t *msg = ui_create_label(s_wifi_list, "Scanning networks...", &lv_font_montserrat_14, COLOR_TEAL);
+        lv_obj_center(msg);
+    }
+    wifi_service_start_scan();
+}
+
+static void ui_wifi_forget_event(lv_event_t *event)
+{
+    (void)event;
+    wifi_service_forget_network();
+}
+
+static void ui_wifi_pwd_cancel_event(lv_event_t *event)
+{
+    (void)event;
+    if (s_wifi_pwd_modal != NULL) {
+        lv_obj_delete(s_wifi_pwd_modal);
+        s_wifi_pwd_modal = NULL;
+        s_wifi_pwd_ta = NULL;
+    }
+}
+
+static void ui_wifi_kb_event(lv_event_t *event)
+{
+    lv_event_code_t code = lv_event_get_code(event);
+    if (code == LV_EVENT_READY) {
+        const char *pwd = (s_wifi_pwd_ta != NULL) ? lv_textarea_get_text(s_wifi_pwd_ta) : "";
+        wifi_service_connect(s_selected_ssid, pwd, true);
+        ui_wifi_pwd_cancel_event(NULL);
+    } else if (code == LV_EVENT_CANCEL) {
+        ui_wifi_pwd_cancel_event(NULL);
+    }
+}
+
+static void ui_wifi_open_password_modal(const char *ssid)
+{
+    if (s_wifi_pwd_modal != NULL) {
+        lv_obj_delete(s_wifi_pwd_modal);
+        s_wifi_pwd_modal = NULL;
+    }
+
+    lv_obj_t *screen = lv_screen_active();
+    s_wifi_pwd_modal = lv_obj_create(screen);
+    lv_obj_set_size(s_wifi_pwd_modal, 390, 340);
+    lv_obj_align(s_wifi_pwd_modal, LV_ALIGN_CENTER, 0, 12);
+    lv_obj_set_style_bg_color(s_wifi_pwd_modal, lv_color_hex(COLOR_BG), 0);
+    lv_obj_set_style_border_color(s_wifi_pwd_modal, lv_color_hex(COLOR_TEAL), 0);
+    lv_obj_set_style_border_width(s_wifi_pwd_modal, 2, 0);
+    lv_obj_set_style_radius(s_wifi_pwd_modal, 16, 0);
+    lv_obj_set_style_pad_all(s_wifi_pwd_modal, 8, 0);
+    lv_obj_set_scrollable(s_wifi_pwd_modal, false);
+
+    lv_obj_t *hdr = ui_create_label(s_wifi_pwd_modal, ssid, &lv_font_montserrat_16, COLOR_TEAL);
+    lv_obj_align(hdr, LV_ALIGN_TOP_MID, 0, 4);
+
+    s_wifi_pwd_ta = lv_textarea_create(s_wifi_pwd_modal);
+    lv_obj_set_size(s_wifi_pwd_ta, 260, 40);
+    lv_obj_align(s_wifi_pwd_ta, LV_ALIGN_TOP_LEFT, 8, 30);
+    lv_textarea_set_one_line(s_wifi_pwd_ta, true);
+    lv_textarea_set_password_mode(s_wifi_pwd_ta, false);
+    lv_textarea_set_placeholder_text(s_wifi_pwd_ta, "Enter Wi-Fi Password");
+
+    lv_obj_t *cancel_btn = ui_create_button(s_wifi_pwd_modal, "X", 44, 40, ui_wifi_pwd_cancel_event);
+    lv_obj_set_style_bg_color(cancel_btn, lv_color_hex(COLOR_ERROR), 0);
+    lv_obj_align(cancel_btn, LV_ALIGN_TOP_RIGHT, -8, 30);
+
+    lv_obj_t *kb = lv_keyboard_create(s_wifi_pwd_modal);
+    lv_obj_set_size(kb, 368, 225);
+    lv_obj_align(kb, LV_ALIGN_BOTTOM_MID, 0, 0);
+    lv_keyboard_set_textarea(kb, s_wifi_pwd_ta);
+    lv_obj_add_event_cb(kb, ui_wifi_kb_event, LV_EVENT_ALL, NULL);
+}
+
+static void ui_wifi_network_click_event(lv_event_t *event)
+{
+    lv_obj_t *btn = lv_event_get_target(event);
+    const char *ssid = (const char *)lv_event_get_user_data(event);
+    bool secured = lv_obj_has_state(btn, LV_STATE_USER_1);
+
+    if (ssid == NULL || ssid[0] == '\0') {
+        return;
+    }
+
+    snprintf(s_selected_ssid, sizeof(s_selected_ssid), "%s", ssid);
+    if (!secured) {
+        wifi_service_connect(s_selected_ssid, "", true);
+    } else {
+        ui_wifi_open_password_modal(s_selected_ssid);
+    }
+}
+
+static void ui_wifi_populate_scan_list(void)
+{
+    if (s_wifi_list == NULL) {
+        return;
+    }
+
+    wifi_service_network_t nets[WIFI_SERVICE_MAX_NETWORKS] = {0};
+    size_t count = 0;
+    if (wifi_service_get_scan_results(nets, WIFI_SERVICE_MAX_NETWORKS, &count) != ESP_OK) {
+        return;
+    }
+
+    lv_obj_clean(s_wifi_list);
+    if (count == 0) {
+        lv_obj_t *empty = ui_create_label(s_wifi_list, "No networks found", &lv_font_montserrat_14, COLOR_MUTED);
+        lv_obj_center(empty);
+        s_wifi_list_populated = true;
+        return;
+    }
+
+    static char s_ssid_pool[WIFI_SERVICE_MAX_NETWORKS][WIFI_SERVICE_SSID_SIZE];
+    for (size_t i = 0; i < count; i++) {
+        snprintf(s_ssid_pool[i], sizeof(s_ssid_pool[i]), "%s", nets[i].ssid);
+
+        lv_obj_t *row = lv_button_create(s_wifi_list);
+        lv_obj_set_size(row, 268, 42);
+        lv_obj_set_style_bg_color(row, lv_color_hex(COLOR_CARD), 0);
+        lv_obj_set_style_radius(row, 10, 0);
+        lv_obj_set_style_pad_hor(row, 10, 0);
+        if (nets[i].password_required) {
+            lv_obj_add_state(row, LV_STATE_USER_1);
+        }
+        lv_obj_add_event_cb(row, ui_wifi_network_click_event, LV_EVENT_CLICKED, s_ssid_pool[i]);
+
+        lv_obj_t *ssid_lbl = ui_create_label(row, s_ssid_pool[i], &lv_font_montserrat_14, COLOR_WHITE);
+        lv_obj_set_width(ssid_lbl, 175);
+        lv_label_set_long_mode(ssid_lbl, LV_LABEL_LONG_CLIP);
+        lv_obj_align(ssid_lbl, LV_ALIGN_LEFT_MID, 0, 0);
+
+        lv_obj_t *rssi_lbl = ui_create_label(row, "", &lv_font_montserrat_14, COLOR_TEAL);
+        lv_label_set_text_fmt(rssi_lbl, "%ddBm%s", nets[i].rssi, nets[i].password_required ? "*" : "");
+        lv_obj_align(rssi_lbl, LV_ALIGN_RIGHT_MID, 0, 0);
+    }
+
+    s_wifi_list_populated = true;
+}
+
+static lv_obj_t *s_settings_wifi_lbl = NULL;
+
+static void ui_settings_back_event(lv_event_t *event)
+{
+    (void)event;
+    ui_show_dashboard();
+}
+
+void ui_show_settings(void)
+{
+    bios_set_ui_active(false);
+    current_screen = SCREEN_SETTINGS;
+    lv_obj_t *screen = ui_prepare_screen();
+    s_settings_wifi_lbl = NULL;
+
+    lv_obj_t *title = ui_create_label(screen, "SETTINGS", &lv_font_montserrat_24, COLOR_TEAL);
+    lv_obj_align(title, LV_ALIGN_CENTER, 0, -142);
+
+    lv_obj_t *sub = ui_create_label(screen, "SYSTEM & CONNECTIVITY", &lv_font_montserrat_14, COLOR_MUTED);
+    lv_obj_align(sub, LV_ALIGN_CENTER, 0, -114);
+
+    bool wifi_bios_on = bios_is_feature_enabled(BIOS_FEAT_WIFI);
+    lv_obj_t *wifi_btn = ui_create_button(
+        screen,
+        wifi_bios_on ? "WI-FI: READY" : "WI-FI: OFF IN BIOS",
+        240,
+        54,
+        ui_wifi_open_event
+    );
+    lv_obj_set_style_bg_color(
+        wifi_btn,
+        lv_color_hex(wifi_bios_on ? 0x1E293B : 0x111827),
+        0
+    );
+    if (!wifi_bios_on) {
+        lv_obj_add_state(wifi_btn, LV_STATE_DISABLED);
+    }
+    s_settings_wifi_lbl = lv_obj_get_child(wifi_btn, 0);
+    lv_obj_align(wifi_btn, LV_ALIGN_CENTER, 0, -36);
+
+    lv_obj_t *bios_hint = ui_create_label(
+        screen,
+        wifi_bios_on ? "Tap WI-FI to scan & connect" : "Enable Wi-Fi Radio in BIOS Setup",
+        &lv_font_montserrat_14,
+        wifi_bios_on ? COLOR_SOIL : COLOR_ERROR
+    );
+    lv_obj_align(bios_hint, LV_ALIGN_CENTER, 0, 12);
+
+    lv_obj_t *back_btn = ui_create_button(screen, "BACK TO MENU", 190, 46, ui_settings_back_event);
+    lv_obj_align(back_btn, LV_ALIGN_CENTER, 0, 108);
+
+    ui_update();
+}
+
+void ui_show_wifi(void)
+{
+    bios_set_ui_active(false);
+    current_screen = SCREEN_WIFI;
+    lv_obj_t *screen = ui_prepare_screen();
+
+    s_wifi_pwd_modal = NULL;
+    s_wifi_pwd_ta = NULL;
+    s_wifi_list_populated = false;
+
+    lv_obj_t *title = ui_create_label(screen, "WI-FI SETUP", &lv_font_montserrat_20, COLOR_TEAL);
+    lv_obj_align(title, LV_ALIGN_CENTER, 0, -162);
+
+    s_wifi_status_lbl = ui_create_label(screen, "State: Checking...", &lv_font_montserrat_14, COLOR_WHITE);
+    lv_obj_align(s_wifi_status_lbl, LV_ALIGN_CENTER, 0, -136);
+
+    s_wifi_ip_lbl = ui_create_label(screen, "IP: --", &lv_font_montserrat_14, COLOR_SOIL);
+    lv_obj_align(s_wifi_ip_lbl, LV_ALIGN_CENTER, 0, -116);
+
+    s_wifi_list = lv_obj_create(screen);
+    lv_obj_set_size(s_wifi_list, 296, 178);
+    lv_obj_align(s_wifi_list, LV_ALIGN_CENTER, 0, -8);
+    lv_obj_set_style_bg_color(s_wifi_list, lv_color_hex(COLOR_BG), 0);
+    lv_obj_set_style_border_color(s_wifi_list, lv_color_hex(COLOR_CARD), 0);
+    lv_obj_set_style_border_width(s_wifi_list, 1, 0);
+    lv_obj_set_style_radius(s_wifi_list, 14, 0);
+    lv_obj_set_style_pad_all(s_wifi_list, 6, 0);
+    lv_obj_set_flex_flow(s_wifi_list, LV_FLEX_FLOW_COLUMN);
+    lv_obj_set_style_pad_row(s_wifi_list, 6, 0);
+
+    lv_obj_t *hint = ui_create_label(s_wifi_list, "Tap SCAN to search networks", &lv_font_montserrat_14, COLOR_MUTED);
+    lv_obj_center(hint);
+
+    lv_obj_t *scan_btn = ui_create_button(screen, "SCAN", 90, 42, ui_wifi_scan_event);
+    lv_obj_set_style_bg_color(scan_btn, lv_color_hex(0x0D9488), 0);
+    lv_obj_align(scan_btn, LV_ALIGN_CENTER, -96, 114);
+
+    lv_obj_t *forget_btn = ui_create_button(screen, "FORGET", 96, 42, ui_wifi_forget_event);
+    lv_obj_set_style_bg_color(forget_btn, lv_color_hex(0xB91C1C), 0);
+    lv_obj_align(forget_btn, LV_ALIGN_CENTER, 4, 114);
+
+    lv_obj_t *back_btn = ui_create_button(screen, "BACK", 84, 42, ui_wifi_back_event);
+    lv_obj_align(back_btn, LV_ALIGN_CENTER, 100, 114);
+
+    wifi_service_start_scan();
+    ui_update();
+}
 void ui_show_home(void)
 {
     bios_set_ui_active(false);
@@ -524,7 +809,7 @@ void ui_show_home(void)
     lv_obj_t *start = ui_create_button(
         screen, "START", 190, 60, ui_start_event
     );
-    lv_obj_align(start, LV_ALIGN_CENTER, 0, 83);
+        lv_obj_align(start, LV_ALIGN_CENTER, 0, 83);
 
     lv_obj_t *version = ui_create_label(
         screen, "v" APP_VERSION, &lv_font_montserrat_14, COLOR_MUTED
@@ -587,6 +872,7 @@ static lv_obj_t *ui_create_sensor_card(
     if (callback != NULL)
     {
         lv_obj_add_flag(card, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_add_flag(card, LV_OBJ_FLAG_GESTURE_BUBBLE);
         lv_obj_add_event_cb(card, callback, LV_EVENT_CLICKED, NULL);
     }
 
@@ -650,8 +936,15 @@ static void ui_build_detail_layout(
  * DASHBOARD NAVIGATION & PAGES
  * ======================================== */
 
+static void ui_open_settings_event(lv_event_t *event)
+{
+    (void)event;
+    ui_show_settings();
+}
+
 static void ui_create_navigation(lv_obj_t *screen)
 {
+
     lv_obj_t *previous = ui_create_button(screen, "<", 48, 38, ui_previous_event);
     lv_obj_align(previous, LV_ALIGN_CENTER, -100, 125);
 
@@ -679,7 +972,7 @@ static void ui_create_navigation(lv_obj_t *screen)
             0
         );
         lv_obj_remove_flag(dot, LV_OBJ_FLAG_CLICKABLE);
-        lv_obj_align(dot, LV_ALIGN_CENTER, (i - 1) * 20, 125);
+        lv_obj_align(dot, LV_ALIGN_CENTER, (i * 20) - ((PAGE_COUNT - 1) * 10), 125);
     }
 
     lv_obj_t *home = ui_create_button(screen, "HOME", 100, 34, ui_home_event);
@@ -736,6 +1029,22 @@ static void ui_render_dashboard(void)
                 COLOR_SOIL, 55, ui_soil_event, &card_bottom
             );
             break;
+
+        case 3:
+        {
+            bool wifi_on = bios_is_feature_enabled(BIOS_FEAT_WIFI);
+            ui_create_sensor_card(
+                screen,
+                "WI-FI",
+                wifi_on ? "Radio: Enabled" : "Radio: Disabled in BIOS",
+                wifi_on ? "Tap to scan & connect" : "Enable in BIOS Setup",
+                wifi_on ? COLOR_TEAL : COLOR_MUTED,
+                -55,
+                wifi_on ? ui_wifi_card_event : NULL,
+                &card_top
+            );
+            break;
+        }
 
         default:
             current_page = 0;
@@ -840,6 +1149,13 @@ esp_err_t ui_init(void)
     }
 
     lv_obj_add_event_cb(screen, ui_gesture_event, LV_EVENT_GESTURE, NULL);
+    lv_indev_t *indev = lv_indev_get_next(NULL);
+    while (indev != NULL) {
+        if (lv_indev_get_type(indev) == LV_INDEV_TYPE_POINTER) {
+            lv_indev_set_gesture_min_velocity(indev, 2);
+        }
+        indev = lv_indev_get_next(indev);
+    }
     ui_show_home();
     ESP_LOGI(TAG, "E-NOSE interface initialized");
     return ESP_OK;
@@ -847,7 +1163,64 @@ esp_err_t ui_init(void)
 
 void ui_update(void)
 {
-    /* ---- 1. INDIVIDUAL SENSOR DETAIL SCREENS ---- */
+if (current_screen == SCREEN_SETTINGS && s_settings_wifi_lbl != NULL)
+{
+    if (!bios_is_feature_enabled(BIOS_FEAT_WIFI)) {
+        lv_label_set_text(s_settings_wifi_lbl, "WI-FI: OFF IN BIOS");
+    } else {
+        wifi_service_status_t wst = {0};
+        if (wifi_service_get_status(&wst) == ESP_OK && wst.connected) {
+            lv_label_set_text_fmt(s_settings_wifi_lbl, "WI-FI: %s", wst.ssid);
+        } else if (wst.state == WIFI_SERVICE_STATE_CONNECTING) {
+            lv_label_set_text(s_settings_wifi_lbl, "WI-FI: CONNECTING...");
+        } else {
+            lv_label_set_text(s_settings_wifi_lbl, "WI-FI: TAP TO OPEN");
+        }
+    }
+    return;
+}
+
+if (current_screen == SCREEN_WIFI)
+{
+    wifi_service_status_t wst = {0};
+    esp_err_t werr = wifi_service_get_status(&wst);
+    if (werr == ESP_OK) {
+        const char *st_str = "READY";
+        switch (wst.state) {
+            case WIFI_SERVICE_STATE_OFF:          st_str = "OFF"; break;
+            case WIFI_SERVICE_STATE_SCANNING:     st_str = "SCANNING..."; break;
+            case WIFI_SERVICE_STATE_CONNECTING:   st_str = "CONNECTING..."; break;
+            case WIFI_SERVICE_STATE_CONNECTED:    st_str = "CONNECTED"; break;
+            case WIFI_SERVICE_STATE_DISCONNECTED: st_str = "DISCONNECTED"; break;
+            case WIFI_SERVICE_STATE_ERROR:        st_str = "ERROR"; break;
+            default:                              st_str = "READY"; break;
+        }
+        if (s_wifi_status_lbl != NULL) {
+            if (wst.connected) {
+                lv_label_set_text_fmt(s_wifi_status_lbl, "%s (%s)", st_str, wst.ssid);
+            } else {
+                lv_label_set_text_fmt(s_wifi_status_lbl, "State: %s (%u)", st_str, (unsigned int)wst.network_count);
+            }
+        }
+        if (s_wifi_ip_lbl != NULL) {
+            if (wst.connected) {
+                lv_label_set_text_fmt(s_wifi_ip_lbl, "IP: %s | %ddBm", wst.ip_address, wst.rssi);
+            } else {
+                lv_label_set_text(s_wifi_ip_lbl, "IP: Not Connected");
+            }
+        }
+        if (!wst.scanning && !wst.scan_complete && wst.state == WIFI_SERVICE_STATE_IDLE) {
+            wifi_service_start_scan();
+        }
+        if (!wst.scanning && wst.scan_complete && !s_wifi_list_populated) {
+            ui_wifi_populate_scan_list();
+        }
+    } else if (s_wifi_status_lbl != NULL) {
+        lv_label_set_text_fmt(s_wifi_status_lbl, "Svc Err: %s", esp_err_to_name(werr));
+    }
+    return;
+}
+/* ---- 1. INDIVIDUAL SENSOR DETAIL SCREENS ---- */
     if (current_screen == SCREEN_BMP280)
     {
         bmp280_data_t bmp = {0};
@@ -1118,7 +1491,68 @@ void ui_update(void)
             lv_label_set_text(card_bottom.line2, "Voltage: -- mV");
         }
     }
+else if (current_page == 3)
+{
+    if (!bios_is_feature_enabled(BIOS_FEAT_WIFI))
+    {
+        lv_label_set_text(card_top.status, "LOCKED");
+        lv_obj_set_style_text_color(card_top.status, lv_color_hex(COLOR_ERROR), 0);
+        lv_label_set_text(card_top.line1, "Radio: Disabled in BIOS");
+        lv_label_set_text(card_top.line2, "Enable in BIOS Setup to use");
+    }
+    else
+    {
+        wifi_service_status_t wst = {0};
+        if (wifi_service_get_status(&wst) == ESP_OK)
+        {
+            if (wst.connected)
+            {
+                lv_label_set_text(card_top.status, "CONNECTED");
+                lv_obj_set_style_text_color(card_top.status, lv_color_hex(COLOR_SOIL), 0);
+                lv_label_set_text_fmt(card_top.line1, "SSID: %s (%ddBm)", wst.ssid, wst.rssi);
+                lv_label_set_text_fmt(card_top.line2, "IP: %s", wst.ip_address);
+            }
+            else if (wst.state == WIFI_SERVICE_STATE_SCANNING)
+            {
+                lv_label_set_text(card_top.status, "SCANNING");
+                lv_obj_set_style_text_color(card_top.status, lv_color_hex(COLOR_TEAL), 0);
+                lv_label_set_text(card_top.line1, "Searching nearby APs...");
+                lv_label_set_text(card_top.line2, "Tap to open Wi-Fi");
+            }
+            else if (wst.state == WIFI_SERVICE_STATE_CONNECTING)
+            {
+                lv_label_set_text(card_top.status, "CONNECTING");
+                lv_obj_set_style_text_color(card_top.status, lv_color_hex(COLOR_TEMP), 0);
+                lv_label_set_text_fmt(card_top.line1, "Target: %s", wst.ssid);
+                lv_label_set_text(card_top.line2, "Acquiring IP...");
+            }
+            else
+            {
+                lv_label_set_text(card_top.status, "READY");
+                lv_obj_set_style_text_color(card_top.status, lv_color_hex(COLOR_TEAL), 0);
+                lv_label_set_text(card_top.line1, "Radio: Enabled");
+                lv_label_set_text(card_top.line2, "Tap to scan & connect");
+            }
+        }
+        else
+        {
+            lv_label_set_text(card_top.status, "OFFLINE");
+            lv_obj_set_style_text_color(card_top.status, lv_color_hex(COLOR_MUTED), 0);
+            lv_label_set_text(card_top.line1, "Service not ready");
+            lv_label_set_text(card_top.line2, "Check boot logs");
+        }
+    }
 }
+}
+
+
+
+
+
+
+
+
+
 
 
 
