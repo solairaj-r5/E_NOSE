@@ -1,10 +1,10 @@
 {
   "device": "E-NOSE",
   "chip": "esp32s3",
-  "update_available": false,
-  "version": "1.1.0",
-  "firmware_url": "https://raw.githubusercontent.com/solairaj-r5/E_NOSE/refs/heads/main/firmware/E_NOSE_1.1.0.bin",
+  "update_available": true,
+  "version": "1.1.1",
+  "firmware_url": "https://raw.githubusercontent.com/solairaj-r5/E_NOSE/refs/heads/main/firmware/E_NOSE_1.1.1.bin",
   "size": 1642992,
-  "sha256": "22720901f5f6bec007ab010ddbedd4d961ad1a0173793c7bceaa8c7b32d1cf45",
-  "release_notes": "E-NOSE v1.1.0 OTA release with boot confirmation fix"
+  "sha256": "706c3b742d3d62cedf2d382db7ea431eb76cffb717ff7adbef6e82b39fdec0ce",
+  "release_notes": "Dynamic home screen firmware version display (v1.1.1)"
 }
