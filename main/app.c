@@ -1,6 +1,7 @@
 #include "app.h"
 
 #include "app_config.h"
+#include "esp_app_desc.h"
 #include "board_config.h"
 #include "bios_config.h"
 #include "wifi_service.h"
@@ -190,7 +191,7 @@ static void os_start_enabled_services(void)
 esp_err_t app_init(void)
 {
     ESP_LOGI(TAG, "====================================");
-    ESP_LOGI(TAG, "Application: %s v%s", APP_NAME, APP_VERSION);
+    ESP_LOGI(TAG, "Application: %s v%s", APP_NAME, esp_app_get_description()->version);
     ESP_LOGI(TAG, "====================================");
 
     /* 1. Load persistent BIOS hardware feature table from NVS */
@@ -268,3 +269,4 @@ bool app_is_running(void)
 {
     return system_manager_is_operational();
 }
+

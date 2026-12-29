@@ -1065,14 +1065,21 @@ esp_err_t ota_service_confirm_boot(void)
     }
 
     if (state == ESP_OTA_IMG_PENDING_VERIFY) {
-        /* Confirm core platform health only (ignore disconnected external sensors) */
-        bool core_ok = health_monitor_is_healthy(MODULE_SYSTEM) &&
-                       health_monitor_is_healthy(MODULE_DISPLAY) &&
-                       health_monitor_is_healthy(MODULE_TOUCH) &&
-                       health_monitor_is_healthy(MODULE_UI) &&
-                       health_monitor_is_healthy(MODULE_I2C) &&
-                       health_monitor_is_healthy(MODULE_SPI) &&
-                       health_monitor_is_healthy(MODULE_ADC);
+        /* Wait up to 3s for Core 1 UI task & core HALs to reach MODULE_RUNNING */
+        bool core_ok = false;
+        for (int attempt = 0; attempt < 30; attempt++) {
+            core_ok = health_monitor_is_healthy(MODULE_SYSTEM) &&
+                      health_monitor_is_healthy(MODULE_DISPLAY) &&
+                      health_monitor_is_healthy(MODULE_TOUCH) &&
+                      health_monitor_is_healthy(MODULE_UI) &&
+                      health_monitor_is_healthy(MODULE_I2C) &&
+                      health_monitor_is_healthy(MODULE_SPI) &&
+                      health_monitor_is_healthy(MODULE_ADC);
+            if (core_ok) {
+                break;
+            }
+            vTaskDelay(pdMS_TO_TICKS(100));
+        }
 
         if (!core_ok) {
             ESP_LOGE(TAG, "Core platform health check failed during PENDING_VERIFY - triggering rollback");
@@ -1104,3 +1111,4 @@ esp_err_t ota_service_rollback(void)
     ESP_LOGW(TAG, "Rolling back to previous valid firmware...");
     return esp_ota_mark_app_invalid_rollback_and_reboot();
 }
+

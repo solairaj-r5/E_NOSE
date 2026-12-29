@@ -4,7 +4,7 @@
   "update_available": true,
   "version": "1.1.0",
   "firmware_url": "https://raw.githubusercontent.com/solairaj-r5/E_NOSE/refs/heads/main/firmware/E_NOSE_1.1.0.bin",
-  "size": 1643008,
-  "sha256": "f617a9876634f9194b6ea596ea87549599ef9254703fe08c623233681bda446e",
-  "release_notes": "E-NOSE v1.1.0 OTA test release"
+  "size": 1642992,
+  "sha256": "22720901f5f6bec007ab010ddbedd4d961ad1a0173793c7bceaa8c7b32d1cf45",
+  "release_notes": "E-NOSE v1.1.0 OTA release with boot confirmation fix"
 }
