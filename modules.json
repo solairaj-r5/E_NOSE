@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "diag_ping": {
+      "name": "OTA Diagnostic Ping",
+      "version": "1.0.0",
+      "abi_version": 1,
+      "min_app_version": "1.1.3",
+      "url": "https://raw.githubusercontent.com/solairaj-r5/E_NOSE/refs/heads/main/modules/diag_ping.elf",
+      "size": 2888,
+      "sha256": "a9c1de55de151f3dd6053abe2204b634d6d22fb4712502305a6e93b19a986b00",
+      "signature": "3044022045a11f55668246e6f1f64a4c829c097e410eade13a0ad7bd819db4ca76399435022023b7ee7779dca968247c9fdc5bd733102e31c9b86ef970ce5cc0dce35b66dbf0"
+    }
+  }
+}
