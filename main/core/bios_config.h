@@ -1,4 +1,4 @@
-﻿#ifndef BIOS_CONFIG_H
+#ifndef BIOS_CONFIG_H
 #define BIOS_CONFIG_H
 
 #include <stdbool.h>
@@ -77,8 +77,13 @@ const char *bios_get_boot_target_name(bios_boot_target_t target);
 bool bios_is_boot_target_bootable(bios_boot_target_t target);
 esp_err_t bios_apply_boot_target(bios_boot_target_t target);
 
+void bios_set_io_expander_detected(bool detected);
+bool bios_is_io_expander_detected(void);
+bool bios_is_boot_gpio_initialized(void);
+
 void bios_set_ui_active(bool active);
 bool bios_is_ui_active(void);
 
 #endif
+
 

@@ -1,3 +1,11 @@
 
 build/
 ota_release/
+
+tools/module_packager/keys/
+ota_release/
+build/
+
+tools/module_packager/keys/
+ota_release/
+build/

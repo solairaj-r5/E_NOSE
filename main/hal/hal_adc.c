@@ -1,4 +1,4 @@
-﻿#include "hal_adc.h"
+#include "hal_adc.h"
 #include "app_config.h"
 
 #include "esp_adc/adc_cali.h"
@@ -97,6 +97,16 @@ esp_err_t hal_adc_init(void)
 bool hal_adc_is_initialized(void)
 {
     return adc_initialized;
+}
+
+bool hal_adc_is_unit1_initialized(void)
+{
+    return adc_initialized && (adc1_handle != NULL);
+}
+
+bool hal_adc_is_unit2_initialized(void)
+{
+    return adc_initialized && (adc2_handle != NULL);
 }
 
 esp_err_t hal_adc_configure_channel(
@@ -210,3 +220,4 @@ esp_err_t hal_adc_read_averaged(
     xSemaphoreGive(adc_mutex);
     return ESP_OK;
 }
+

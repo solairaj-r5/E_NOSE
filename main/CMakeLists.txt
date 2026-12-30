@@ -7,6 +7,9 @@ idf_component_register(
         "core/bios_config.c"
         "core/system_manager.c"
         "core/ota_lock/ota_lock.c"
+        "modules/elf_loader.c"
+        "modules/module_manager.c"
+        "services/module_ota_service.c"
         "hal/hal_i2c.c"
         "hal/hal_spi.c"
         "hal/hal_adc.c"
@@ -31,6 +34,7 @@ idf_component_register(
         "config"
         "core"
         "core/ota_lock"
+        "modules"
         "hal"
         "drivers"
         "sensors"
@@ -50,6 +54,7 @@ idf_component_register(
         esp_driver_spi
         esp_adc
         nvs_flash
+        spiffs
         app_update
         esp_https_ota
         esp_http_client
@@ -64,4 +69,5 @@ idf_component_register(
         heap
         lvgl
 )
+
 

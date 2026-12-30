@@ -1,4 +1,4 @@
-﻿#ifndef HAL_ADC_H
+#ifndef HAL_ADC_H
 #define HAL_ADC_H
 
 #include <stdbool.h>
@@ -8,6 +8,8 @@
 
 esp_err_t hal_adc_init(void);
 bool hal_adc_is_initialized(void);
+bool hal_adc_is_unit1_initialized(void);
+bool hal_adc_is_unit2_initialized(void);
 
 esp_err_t hal_adc_configure_channel(
     adc_unit_t unit,
@@ -23,3 +25,4 @@ esp_err_t hal_adc_read_averaged(
 );
 
 #endif
+

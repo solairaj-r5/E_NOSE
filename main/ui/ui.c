@@ -5,8 +5,16 @@
 #include "health_monitor.h"
 #include "data_manager.h"
 #include "bios_config.h"
+#include "board_config.h"
+#include "hal_i2c.h"
+#include "hal_spi.h"
+#include "hal_adc.h"
+#include "display.h"
+#include "touch.h"
 #include "wifi_service.h"
 #include "ota_service.h"
+#include "module_ota_service.h"
+#include "module_manager.h"
 #include "esp_ota_ops.h"
 #include "esp_system.h"
 #include "freertos/FreeRTOS.h"
@@ -76,6 +84,9 @@ static lv_obj_t *s_ota_progress_lbl = NULL;
 static lv_obj_t *s_ota_check_btn = NULL;
 static lv_obj_t *s_ota_install_btn = NULL;
 static lv_obj_t *s_ota_back_btn = NULL;
+static lv_obj_t *s_ota_mode_btn = NULL;
+static lv_obj_t *s_ota_mode_lbl = NULL;
+static bool s_ota_module_mode = false;
 
 static void ui_render_dashboard(void);
 void ui_show_settings(void);
@@ -376,6 +387,128 @@ static void ui_bios_save_reboot_event(lv_event_t *event)
     esp_restart();
 }
 
+typedef struct
+{
+    const char *component;
+    const char *details;
+    const char *status_text;
+    uint32_t status_color;
+} bios_hw_item_t;
+
+static void ui_bios_get_module_status(module_id_t mod, bool fallback_ok, const char **out_text, uint32_t *out_color)
+{
+    module_health_t health = {0};
+    if (health_monitor_get_health(mod, &health) == ESP_OK)
+    {
+        switch (health.state)
+        {
+            case MODULE_RUNNING:
+                *out_text = "RUNNING";
+                *out_color = COLOR_SOIL;
+                return;
+            case MODULE_INITIALIZING:
+                *out_text = "INITIALIZING";
+                *out_color = COLOR_TEMP;
+                return;
+            case MODULE_DEGRADED:
+                *out_text = "DEGRADED";
+                *out_color = COLOR_TEMP;
+                return;
+            case MODULE_OFFLINE:
+                *out_text = "OFFLINE";
+                *out_color = COLOR_ERROR;
+                return;
+            case MODULE_FAILED:
+                *out_text = "FAILED";
+                *out_color = COLOR_ERROR;
+                return;
+            case MODULE_NOT_INITIALIZED:
+            default:
+                *out_text = "NOT INIT";
+                *out_color = COLOR_MUTED;
+                return;
+        }
+    }
+    *out_text = fallback_ok ? "READY" : "NOT INIT";
+    *out_color = fallback_ok ? COLOR_TEAL : COLOR_MUTED;
+}
+
+static void ui_bios_add_section_header(lv_obj_t *parent, const char *text, uint32_t color)
+{
+    lv_obj_t *hdr = ui_create_label(parent, text, &lv_font_montserrat_14, color);
+    lv_obj_set_width(hdr, 286);
+}
+
+static void ui_bios_add_hw_row(lv_obj_t *parent, const bios_hw_item_t *item)
+{
+    lv_obj_t *row = lv_obj_create(parent);
+    lv_obj_set_size(row, 286, 54);
+    lv_obj_set_scrollable(row, false);
+    lv_obj_set_style_bg_color(row, lv_color_hex(0x131E30), 0);
+    lv_obj_set_style_border_width(row, 1, 0);
+    lv_obj_set_style_border_color(row, lv_color_hex(0x23324A), 0);
+    lv_obj_set_style_radius(row, 10, 0);
+    lv_obj_set_style_pad_ver(row, 4, 0);
+    lv_obj_set_style_pad_hor(row, 10, 0);
+
+    lv_obj_t *name_lbl = ui_create_label(
+        row, item->component, &lv_font_montserrat_14, COLOR_WHITE
+    );
+    lv_obj_set_width(name_lbl, 178);
+    lv_label_set_long_mode(name_lbl, LV_LABEL_LONG_CLIP);
+    lv_obj_align(name_lbl, LV_ALIGN_TOP_LEFT, 0, 1);
+
+    lv_obj_t *det_lbl = ui_create_label(
+        row, item->details, &lv_font_montserrat_14, COLOR_MUTED
+    );
+    lv_obj_set_width(det_lbl, 178);
+    lv_label_set_long_mode(det_lbl, LV_LABEL_LONG_CLIP);
+    lv_obj_align(det_lbl, LV_ALIGN_BOTTOM_LEFT, 0, -1);
+
+    lv_obj_t *st_lbl = ui_create_label(
+        row, item->status_text, &lv_font_montserrat_14, item->status_color
+    );
+    lv_obj_align(st_lbl, LV_ALIGN_RIGHT_MID, 0, 0);
+}
+
+static void ui_bios_populate_hw_overview(lv_obj_t *parent)
+{
+    ui_bios_add_section_header(parent, "BIOS HARDWARE INITIALIZATION", COLOR_TEAL);
+
+    const char *i2c_st = NULL, *spi_st = NULL, *disp_st = NULL, *touch_st = NULL, *adc_st = NULL;
+    uint32_t i2c_col = COLOR_MUTED, spi_col = COLOR_MUTED, disp_col = COLOR_MUTED, touch_col = COLOR_MUTED, adc_col = COLOR_MUTED;
+
+    ui_bios_get_module_status(MODULE_I2C, hal_i2c_is_initialized(), &i2c_st, &i2c_col);
+    ui_bios_get_module_status(MODULE_SPI, hal_spi_is_initialized(), &spi_st, &spi_col);
+    ui_bios_get_module_status(MODULE_DISPLAY, display_is_initialized(), &disp_st, &disp_col);
+    ui_bios_get_module_status(MODULE_TOUCH, touch_is_initialized(), &touch_st, &touch_col);
+    ui_bios_get_module_status(MODULE_ADC, hal_adc_is_initialized(), &adc_st, &adc_col);
+
+    bool adc1_ok = hal_adc_is_unit1_initialized();
+    bool adc2_ok = hal_adc_is_unit2_initialized();
+    bool exp_ok  = bios_is_io_expander_detected();
+    bool bl_ok   = display_is_backlight_initialized();
+    bool btn_ok  = bios_is_boot_gpio_initialized();
+
+    const bios_hw_item_t hw_items[] = {
+        { "I2C Controller",   "I2C0 GPIO11 / GPIO10", i2c_st, i2c_col },
+        { "SPI / QSPI Bus",   "SPI2 LCD 4-Lane DMA",  spi_st, spi_col },
+        { "ADC1 Subsystem",   "GPIO1, GPIO3 (Calib)", adc1_ok ? adc_st : "FAILED", adc1_ok ? adc_col : COLOR_ERROR },
+        { "ADC2 Subsystem",   "GPIO12 Soil (Calib)",  adc2_ok ? "RUNNING" : "OFFLINE", adc2_ok ? COLOR_SOIL : COLOR_ERROR },
+        { "Display Driver",   "SPD2010 412x412 QSPI", disp_st, disp_col },
+        { "Touch Controller", "SPD2010 I2C 0x53",     touch_st, touch_col },
+        { "IO Expander",      "TCA9554 I2C 0x20",     exp_ok ? "READY" : "OFFLINE", exp_ok ? COLOR_SOIL : COLOR_TEMP },
+        { "LCD Backlight",    "GPIO5 Output Control", bl_ok ? "RUNNING" : "FAILED", bl_ok ? COLOR_SOIL : COLOR_ERROR },
+        { "BOOT Button GPIO", "GPIO0 Pull-Up Input",  btn_ok ? "READY" : "NOT INIT", btn_ok ? COLOR_SOIL : COLOR_MUTED }
+    };
+
+    for (size_t i = 0; i < (sizeof(hw_items) / sizeof(hw_items[0])); i++)
+    {
+        ui_bios_add_hw_row(parent, &hw_items[i]);
+    }
+
+    ui_bios_add_section_header(parent, "SYSTEM FEATURE GATES", COLOR_TEMP);
+}
 static void ui_bios_populate_list(void)
 {
     if (s_bios_list == NULL)
@@ -414,6 +547,7 @@ static void ui_bios_populate_list(void)
             boot_row, "TAP", &lv_font_montserrat_14, COLOR_WHITE
         );
         lv_obj_align(swap_hint, LV_ALIGN_RIGHT_MID, 0, 0);
+            ui_bios_populate_hw_overview(s_bios_list);
     }
 
     /* Populate matching category items (SYSTEM = inbuilt hardware, APP = external sensors) */
@@ -996,10 +1130,21 @@ static void ui_create_navigation(lv_obj_t *screen)
     lv_obj_align(home, LV_ALIGN_CENTER, 0, 168);
 }
 
+static void ui_ota_mode_toggle_event(lv_event_t *e)
+{
+    (void)e;
+    s_ota_module_mode = !s_ota_module_mode;
+    if (s_ota_mode_lbl != NULL)
+    {
+        lv_label_set_text(s_ota_mode_lbl, s_ota_module_mode ? "MODE: MODULES" : "MODE: FIRMWARE");
+    }
+    ui_update();
+}
+
 static void ui_ota_check_event(lv_event_t *e)
 {
     (void)e;
-    esp_err_t err = ota_service_check_for_update();
+    esp_err_t err = s_ota_module_mode ? module_ota_check_manifest() : ota_service_check_for_update();
     if (err != ESP_OK && s_ota_state_lbl != NULL)
     {
         lv_label_set_text_fmt(s_ota_state_lbl, "Check failed: %s", esp_err_to_name(err));
@@ -1011,7 +1156,7 @@ static void ui_ota_check_event(lv_event_t *e)
 static void ui_ota_install_event(lv_event_t *e)
 {
     (void)e;
-    esp_err_t err = ota_service_install_update();
+    esp_err_t err = s_ota_module_mode ? module_ota_install_available() : ota_service_install_update();
     if (err != ESP_OK && s_ota_state_lbl != NULL)
     {
         lv_label_set_text_fmt(s_ota_state_lbl, "Install failed: %s", esp_err_to_name(err));
@@ -1043,7 +1188,17 @@ void ui_show_ota(void)
         (running != NULL) ? running->label : "unknown",
         ver
     );
-    lv_obj_align(s_ota_slot_lbl, LV_ALIGN_CENTER, 0, -124);
+    lv_obj_align(s_ota_slot_lbl, LV_ALIGN_CENTER, 0, -128);
+
+    s_ota_mode_btn = ui_create_button(screen, s_ota_module_mode ? "MODE: MODULES" : "MODE: FIRMWARE", 156, 26, ui_ota_mode_toggle_event);
+    lv_obj_set_style_bg_color(s_ota_mode_btn, lv_color_hex(COLOR_CARD), 0);
+    s_ota_mode_lbl = lv_obj_get_child(s_ota_mode_btn, 0);
+    if (s_ota_mode_lbl != NULL)
+    {
+        lv_obj_set_style_text_font(s_ota_mode_lbl, &lv_font_montserrat_14, 0);
+        lv_obj_set_style_text_color(s_ota_mode_lbl, lv_color_hex(COLOR_TEAL), 0);
+    }
+    lv_obj_align(s_ota_mode_btn, LV_ALIGN_CENTER, 0, -102);
 
     /* Status & Release Notes Card */
     lv_obj_t *card = lv_obj_create(screen);
@@ -1054,7 +1209,8 @@ void ui_show_ota(void)
     lv_obj_set_style_border_color(card, lv_color_hex(0x26364F), 0);
     lv_obj_set_style_pad_all(card, 10, 0);
     lv_obj_set_scrollable(card, false);
-    lv_obj_align(card, LV_ALIGN_CENTER, 0, -48);
+    lv_obj_set_size(card, 296, 98);
+    lv_obj_align(card, LV_ALIGN_CENTER, 0, -36);
 
     s_ota_state_lbl = ui_create_label(
         card, "Tap CHECK to scan GitHub", &lv_font_montserrat_16, COLOR_WHITE
@@ -1360,7 +1516,47 @@ if (current_screen == SCREEN_WIFI)
     }
     return;
 }
-if (current_screen == SCREEN_OTA)
+if (current_screen == SCREEN_OTA && s_ota_module_mode)
+{
+    module_ota_status_t mst = {0};
+    if (module_ota_get_status(&mst) == ESP_OK)
+    {
+        uint32_t col = COLOR_WHITE;
+        if (mst.state == MOD_OTA_CHECKING || mst.state == MOD_OTA_DOWNLOADING || mst.state == MOD_OTA_VERIFYING || mst.state == MOD_OTA_ACTIVATING) col = COLOR_TEAL;
+        else if (mst.state == MOD_OTA_UPDATE_AVAILABLE || mst.state == MOD_OTA_SUCCESS || mst.state == MOD_OTA_UP_TO_DATE) col = COLOR_SOIL;
+        else if (mst.state == MOD_OTA_FAILED) col = COLOR_ERROR;
+
+        if (s_ota_state_lbl != NULL)
+        {
+            lv_label_set_text(s_ota_state_lbl, mst.message);
+            lv_obj_set_style_text_color(s_ota_state_lbl, lv_color_hex(col), 0);
+        }
+        if (s_ota_notes_lbl != NULL)
+        {
+            if (mst.update_available)
+            {
+                lv_label_set_text_fmt(s_ota_notes_lbl, "%s (%s) v%s - %lu B", mst.target_name, mst.target_id, mst.latest_version, (unsigned long)mst.package_size);
+            }
+            else
+            {
+                lv_label_set_text_fmt(s_ota_notes_lbl, "Active dynamic modules: %u", (unsigned int)module_manager_get_active_count());
+            }
+        }
+        if (s_ota_progress_bar != NULL) lv_bar_set_value(s_ota_progress_bar, mst.progress, LV_ANIM_OFF);
+        if (s_ota_progress_lbl != NULL) lv_label_set_text_fmt(s_ota_progress_lbl, "Progress: %u%%", (unsigned int)mst.progress);
+        if (s_ota_check_btn != NULL)
+        {
+            if (mst.running) lv_obj_add_state(s_ota_check_btn, LV_STATE_DISABLED);
+            else lv_obj_remove_state(s_ota_check_btn, LV_STATE_DISABLED);
+        }
+        if (s_ota_install_btn != NULL)
+        {
+            if (!mst.running && mst.update_available) lv_obj_remove_state(s_ota_install_btn, LV_STATE_DISABLED);
+            else lv_obj_add_state(s_ota_install_btn, LV_STATE_DISABLED);
+        }
+    }
+}
+else if (current_screen == SCREEN_OTA)
 {
     ota_service_status_t ost = {0};
     if (ota_service_get_status(&ost) == ESP_OK)
@@ -1817,6 +2013,11 @@ else if (current_page == 3)
     }
 }
 }
+
+
+
+
+
 
 
 

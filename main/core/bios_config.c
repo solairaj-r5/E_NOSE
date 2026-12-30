@@ -1,4 +1,4 @@
-﻿#include "bios_config.h"
+#include "bios_config.h"
 #include "nvs_flash.h"
 #include "nvs.h"
 #include "driver/gpio.h"
@@ -10,6 +10,8 @@
 #include "freertos/task.h"
 
 static const char *TAG = "BIOS_CFG";
+static bool s_io_expander_detected = false;
+static bool s_boot_gpio_initialized = false;
 #define BIOS_NVS_NAMESPACE "enose_bios"
 #define BIOS_BOOT_BTN_GPIO GPIO_NUM_0
 
@@ -108,7 +110,7 @@ bool bios_check_boot_button_hold(uint32_t hold_ms)
         .pull_down_en = GPIO_PULLDOWN_DISABLE,
         .intr_type = GPIO_INTR_DISABLE
     };
-    gpio_config(&io_conf);
+    if (gpio_config(&io_conf) == ESP_OK) { s_boot_gpio_initialized = true; }
 
     if (gpio_get_level(BIOS_BOOT_BTN_GPIO) != 0)
     {
@@ -249,7 +251,12 @@ esp_err_t bios_apply_boot_target(bios_boot_target_t target)
     return err;
 }
 
+void bios_set_io_expander_detected(bool detected) { s_io_expander_detected = detected; }
+bool bios_is_io_expander_detected(void) { return s_io_expander_detected; }
+bool bios_is_boot_gpio_initialized(void) { return s_boot_gpio_initialized; }
+
 static bool s_bios_ui_active = false;
 void bios_set_ui_active(bool active) { s_bios_ui_active = active; }
 bool bios_is_ui_active(void) { return s_bios_ui_active; }
+
 

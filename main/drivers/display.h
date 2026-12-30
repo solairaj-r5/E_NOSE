@@ -30,6 +30,7 @@ esp_err_t display_init(void);
  */
 
 bool display_is_initialized(void);
+bool display_is_backlight_initialized(void);
 
 /*
  * Enable or disable the LCD backlight.
@@ -66,4 +67,5 @@ bool display_lvgl_is_initialized(void);
 lv_display_t *display_get_lvgl_handle(void);
 
 #endif
+
 

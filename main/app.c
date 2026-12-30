@@ -6,6 +6,8 @@
 #include "bios_config.h"
 #include "wifi_service.h"
 #include "ota_service.h"
+#include "module_manager.h"
+#include "module_ota_service.h"
 
 #include "system_manager.h"
 #include "health_monitor.h"
@@ -47,7 +49,12 @@ static esp_err_t bios_init_i2c(void)
     error_manager_clear(MODULE_I2C);
     if (hal_i2c_probe(BOARD_EXPANDER_ADDR) == ESP_OK)
     {
+        bios_set_io_expander_detected(true);
         ESP_LOGI(TAG, "[BIOS] I/O expander detected at 0x%02X", (unsigned int)BOARD_EXPANDER_ADDR);
+    }
+    else
+    {
+        bios_set_io_expander_detected(false);
     }
     return ESP_OK;
 }
@@ -233,9 +240,14 @@ esp_err_t app_start(void)
         return ESP_OK;
     }
 
-    /* Normal OS Boot: start only features enabled in BIOS */
+    /* Normal OS Boot: initialize Module Manager (SPIFFS /storage) & Module OTA */
     if (data_manager_init() == ESP_OK)
     {
+        if (module_manager_init() == ESP_OK)
+        {
+            module_manager_discover_and_start_all();
+        }
+        module_ota_service_init();
         os_start_enabled_services();
     }
 
@@ -269,4 +281,6 @@ bool app_is_running(void)
 {
     return system_manager_is_operational();
 }
+
+
 

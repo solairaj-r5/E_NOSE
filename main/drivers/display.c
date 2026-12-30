@@ -200,6 +200,7 @@ bool display_is_initialized(void)
     return display_initialized;
 }
 
+
 /*
  * Return display width.
  */
@@ -238,6 +239,11 @@ static SemaphoreHandle_t transfer_done = NULL;
 static uint16_t *color_buffer = NULL;
 
 static bool backlight_initialized = false;
+
+bool display_is_backlight_initialized(void)
+{
+    return backlight_initialized;
+}
 
 static bool transfer_faulted = false;
 
@@ -1037,4 +1043,6 @@ lv_display_t *display_get_lvgl_handle(void)
 {
     return lvgl_display;
 }
+
+
 
