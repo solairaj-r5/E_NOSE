@@ -1,4 +1,4 @@
-﻿#ifndef ENS160_SERVICE_H
+#ifndef ENS160_SERVICE_H
 #define ENS160_SERVICE_H
 
 #include "esp_err.h"

@@ -1,0 +1,764 @@
+﻿FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\app.c
+LINE: 26
+#include "ens160_service.h"
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\app.c
+LINE: 150
+    if (bios_is_feature_enabled(BIOS_FEAT_ENS160))
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\app.c
+LINE: 152
+        ens160_service_start();
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\app.c
+LINE: 156
+        ESP_LOGW(TAG, "[BIOS GATE] ENS160 locked out by BIOS configuration");
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\app.c
+LINE: 157
+        health_monitor_set_state(MODULE_ENS160, MODULE_OFFLINE);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\CMakeLists.txt
+LINE: 23
+        "sensors/ens160.c"
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\CMakeLists.txt
+LINE: 28
+        "services/ens160_service.c"
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\config\app_config.h
+LINE: 21
+#define ENS160_TASK_STACK_SIZE  4096
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\config\app_config.h
+LINE: 29
+#define ENS160_TASK_PRIORITY  4
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\config\app_config.h
+LINE: 38
+#define ENS160_TASK_CORE  0
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\config\app_config.h
+LINE: 56
+#define ENS160_SAMPLE_INTERVAL_MS 1000
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\config\app_config.h
+LINE: 57
+#define ENS160_STALE_TIMEOUT_MS   3000
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\config\board_config.h
+LINE: 80
+/* ENS160 I2C Addresses (0x52 when ADDR=LOW, 0x53 conflicts with Touch) */
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\config\board_config.h
+LINE: 81
+#define BOARD_ENS160_ADDR_PRIMARY   0x52
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\config\board_config.h
+LINE: 82
+#define BOARD_ENS160_ADDR_SECONDARY 0x53
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\core\bios_config.c
+LINE: 32
+    { BIOS_FEAT_ENS160,  BIOS_CAT_APP,    "f_ens160", "ENS160 Air Quality", "I2C 0x52",        true,  true  },
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\core\bios_config.h
+LINE: 29
+    BIOS_FEAT_ENS160,
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\core\error_manager.c
+LINE: 272
+        case MODULE_ENS160:
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\core\error_manager.c
+LINE: 273
+            return "ENS160";
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\core\health_monitor.c
+LINE: 324
+            module != MODULE_ENS160 &&
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\core\system_types.h
+LINE: 21
+    MODULE_ENS160,
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\data\data_manager.c
+LINE: 11
+static ens160_data_t ens160_data = {0};
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\data\data_manager.c
+LINE: 63
+DEFINE_DATA_ACCESSORS(ens160, ens160_data_t, ens160_data)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\data\data_manager.h
+LINE: 15
+esp_err_t data_manager_set_ens160(const ens160_data_t *data);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\data\data_manager.h
+LINE: 16
+esp_err_t data_manager_get_ens160(ens160_data_t *data);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\data\sensor_data.h
+LINE: 29
+    uint8_t validity;          /* ENS160 device status validity flag (0..3) */
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\data\sensor_data.h
+LINE: 30
+    uint8_t opmode;            /* ENS160 active operating mode (0x00, 0x01, 0x02) */
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\data\sensor_data.h
+LINE: 37
+} ens160_data_t;
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\modules\module_abi.h
+LINE: 58
+    esp_err_t (*publish_ens160)(const ens160_data_t *data);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\modules\module_manager.c
+LINE: 124
+    .publish_ens160 = data_manager_set_ens160,
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 1
+#include "ens160.h"
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 10
+static const char *TAG = "ENS160";
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 12
+/* ENS160 Registers (Datasheet v1.3) */
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 13
+#define ENS160_REG_PART_ID       0x00
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 14
+#define ENS160_REG_OPMODE        0x10
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 15
+#define ENS160_REG_TEMP_IN       0x13
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 16
+#define ENS160_REG_RH_IN         0x15
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 17
+#define ENS160_REG_DEVICE_STATUS 0x20
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 18
+#define ENS160_REG_DATA_AQI      0x21
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 19
+#define ENS160_REG_DATA_TVOC     0x22
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 20
+#define ENS160_REG_DATA_ECO2     0x24
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 21
+#define ENS160_REG_GPR_READ      0x48
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 23
+#define ENS160_EXPECTED_PART_ID  0x0160
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 24
+#define ENS160_OPMODE_DEEP_SLEEP 0x00
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 25
+#define ENS160_OPMODE_IDLE       0x01
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 26
+#define ENS160_OPMODE_STANDARD   0x02
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 27
+#define ENS160_OPMODE_RESET      0xF0
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 29
+#define ENS160_STATUS_NEWGPR     (1U << 0)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 30
+#define ENS160_STATUS_NEWDAT     (1U << 1)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 31
+#define ENS160_STATUS_STATAS     (1U << 7)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 33
+static i2c_master_dev_handle_t ens160_dev = NULL;
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 34
+static bool ens160_initialized = false;
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 36
+void ens160_deinit(void)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 38
+    if (ens160_dev != NULL)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 40
+        hal_i2c_remove_device(ens160_dev);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 41
+        ens160_dev = NULL;
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 43
+    ens160_initialized = false;
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 61
+    ret = hal_i2c_read_register(dev, ENS160_REG_PART_ID, id_buf, 2);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 69
+    if (part_id != ENS160_EXPECTED_PART_ID)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 71
+        ESP_LOGW(TAG, "Device at 0x%02X has PART_ID 0x%04X (not ENS160)", addr, part_id);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 76
+    ens160_dev = dev;
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 77
+    ESP_LOGI(TAG, "ENS160 verified at I2C address 0x%02X (PART_ID=0x%04X)", addr, part_id);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 81
+esp_err_t ens160_init(void)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 83
+    if (ens160_initialized && ens160_dev != NULL)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 92
+    ens160_deinit();
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 94
+    esp_err_t ret = try_bind_address(BOARD_ENS160_ADDR_PRIMARY);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 100
+    ret = hal_i2c_write_register(ens160_dev, ENS160_REG_OPMODE, ENS160_OPMODE_RESET);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 103
+        ens160_deinit();
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 108
+    ret = hal_i2c_write_register(ens160_dev, ENS160_REG_OPMODE, ENS160_OPMODE_STANDARD);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 111
+        ens160_deinit();
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 117
+    ret = hal_i2c_read_register(ens160_dev, ENS160_REG_DEVICE_STATUS, &status, 1);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 120
+        ens160_deinit();
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 124
+    ens160_initialized = true;
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 125
+    ESP_LOGI(TAG, "ENS160 initialized in STANDARD mode (status=0x%02X)", status);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 129
+esp_err_t ens160_get_opmode(uint8_t *opmode)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 131
+    if (!ens160_is_initialized())
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 141
+    esp_err_t ret = hal_i2c_read_register(ens160_dev, ENS160_REG_OPMODE, &mode_reg, 1);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 144
+        ens160_deinit();
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 152
+bool ens160_is_initialized(void)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 154
+    return ens160_initialized && (ens160_dev != NULL);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 157
+esp_err_t ens160_set_env_compensation(float temperature_c, float humidity_pct)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 159
+    if (!ens160_is_initialized())
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 175
+        ENS160_REG_TEMP_IN,
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 182
+        ENS160_REG_RH_IN,
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 187
+    esp_err_t ret = hal_i2c_write(ens160_dev, temp_cmd, sizeof(temp_cmd));
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 192
+    return hal_i2c_write(ens160_dev, rh_cmd, sizeof(rh_cmd));
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 195
+esp_err_t ens160_read(ens160_reading_t *reading)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 197
+    if (!ens160_is_initialized())
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 206
+    *reading = (ens160_reading_t){0};
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 209
+    esp_err_t ret = hal_i2c_read_register(ens160_dev, ENS160_REG_DEVICE_STATUS, &status, 1);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 212
+        ens160_deinit();
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 216
+    uint8_t mode_reg = (status & ENS160_STATUS_STATAS) ? ENS160_OPMODE_STANDARD : ENS160_OPMODE_IDLE;
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 217
+    if (hal_i2c_read_register(ens160_dev, ENS160_REG_OPMODE, &mode_reg, 1) != ESP_OK)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 219
+        ens160_deinit();
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 225
+    reading->data_ready = ((status & ENS160_STATUS_NEWDAT) != 0);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 226
+    reading->gpr_ready = ((status & ENS160_STATUS_NEWGPR) != 0);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 231
+        if (hal_i2c_read_register(ens160_dev, ENS160_REG_GPR_READ, gpr, sizeof(gpr)) == ESP_OK)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 247
+    ret = hal_i2c_read_register(ens160_dev, ENS160_REG_DATA_AQI, raw, sizeof(raw));
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.c
+LINE: 250
+        ens160_deinit();
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.h
+LINE: 1
+#ifndef ENS160_H
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.h
+LINE: 2
+#define ENS160_H
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.h
+LINE: 21
+} ens160_reading_t;
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.h
+LINE: 23
+esp_err_t ens160_init(void);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.h
+LINE: 24
+void ens160_deinit(void);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.h
+LINE: 25
+esp_err_t ens160_set_env_compensation(float temperature_c, float humidity_pct);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.h
+LINE: 26
+esp_err_t ens160_read(ens160_reading_t *reading);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.h
+LINE: 27
+esp_err_t ens160_get_opmode(uint8_t *opmode);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\sensors\ens160.h
+LINE: 28
+bool ens160_is_initialized(void);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 1
+#include "ens160_service.h"
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 2
+#include "ens160.h"
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 15
+static const char *TAG = "ENS160_SERVICE";
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 34
+    ens160_data_t data = {0};
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 36
+    data_manager_set_ens160(&data);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 39
+static void ens160_task(void *arg)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 45
+    if (!bios_is_feature_enabled(BIOS_FEAT_ENS160))
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 47
+        ESP_LOGW(TAG, "ENS160 disabled by BIOS feature gate; terminating task");
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 49
+        health_monitor_set_state(MODULE_ENS160, MODULE_OFFLINE);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 55
+    ESP_LOGI(TAG, "ENS160 task started on Core %d", xPortGetCoreID());
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 56
+    health_monitor_set_state(MODULE_ENS160, MODULE_INITIALIZING);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 60
+        if (!ens160_is_initialized())
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 63
+            esp_err_t ret = ens160_init();
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 67
+                health_monitor_report_error(MODULE_ENS160, ret);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 68
+                ens160_deinit();
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 69
+                health_monitor_set_state(MODULE_ENS160, MODULE_OFFLINE);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 71
+                health_monitor_record_recovery(MODULE_ENS160);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 75
+            health_monitor_set_state(MODULE_ENS160, MODULE_RUNNING);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 76
+            error_manager_clear(MODULE_ENS160);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 77
+            health_monitor_heartbeat(MODULE_ENS160);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 78
+            ESP_LOGI(TAG, "ENS160 service running");
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 81
+            vTaskDelay(pdMS_TO_TICKS(ENS160_SAMPLE_INTERVAL_MS));
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 92
+        ens160_set_env_compensation(comp_temp, comp_rh);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 94
+        ens160_reading_t reading = {0};
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 95
+        esp_err_t ret = ens160_read(&reading);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 100
+            health_monitor_set_state(MODULE_ENS160, MODULE_RUNNING);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 101
+            error_manager_clear(MODULE_ENS160);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 102
+            health_monitor_heartbeat(MODULE_ENS160);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 118
+                ens160_data_t data = {
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 132
+                data_manager_set_ens160(&data);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 144
+                    ESP_LOGI(TAG, "ENS160 waiting for valid output (validity=%u, mode=0x%02X)",
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 152
+                ens160_data_t current = {0};
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 153
+                data_manager_get_ens160(&current);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 157
+                                   ((now_ms - current.timestamp_ms) <= ENS160_STALE_TIMEOUT_MS);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 173
+                data_manager_set_ens160(&current);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 176
+            vTaskDelay(pdMS_TO_TICKS(ENS160_SAMPLE_INTERVAL_MS));
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 186
+        health_monitor_report_error(MODULE_ENS160, ret);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 187
+        ESP_LOGW(TAG, "ENS160 read failed (%lu/%d): %s",
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 194
+            ens160_deinit();
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 195
+            health_monitor_set_state(MODULE_ENS160, MODULE_OFFLINE);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 197
+            health_monitor_record_recovery(MODULE_ENS160);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 201
+            health_monitor_set_state(MODULE_ENS160, MODULE_DEGRADED);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 202
+            health_monitor_heartbeat(MODULE_ENS160);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 203
+            vTaskDelay(pdMS_TO_TICKS(ENS160_SAMPLE_INTERVAL_MS));
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 208
+esp_err_t ens160_service_start(void)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 210
+    if (!bios_is_feature_enabled(BIOS_FEAT_ENS160))
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 212
+        ESP_LOGW(TAG, "ENS160 disabled in BIOS; skipping service start");
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 213
+        health_monitor_set_state(MODULE_ENS160, MODULE_OFFLINE);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 223
+        ens160_task,
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 224
+        "ens160_task",
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 225
+        ENS160_TASK_STACK_SIZE,
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 227
+        ENS160_TASK_PRIORITY,
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.c
+LINE: 229
+        ENS160_TASK_CORE
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.h
+LINE: 1
+#ifndef ENS160_SERVICE_H
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.h
+LINE: 2
+#define ENS160_SERVICE_H
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\services\ens160_service.h
+LINE: 6
+esp_err_t ens160_service_start(void);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 53
+    SCREEN_ENS160,
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 78
+/* ENS160 two-page detail view state (GUI-only, Core 1) */
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 314
+static void ui_ens160_event(lv_event_t *e) { (void)e; ui_show_ens160(); }
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1324
+                screen, "ENS160", "AQI: -- | eCO2: -- ppm", "TVOC: -- ppb",
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1325
+                COLOR_AIR, -55, ui_ens160_event, &card_top
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1428
+static void ui_ens160_set_page(uint8_t page)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1460
+static void ui_ens160_toggle_page_event(lv_event_t *e)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1463
+ui_ens160_set_page((s_ens_page == 0) ? 1 : 0);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1466
+static const char *ens160_aqi_category_name(uint8_t aqi)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1479
+static uint32_t ens160_aqi_category_color(uint8_t aqi)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1516
+void ui_show_ens160(void)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1518
+current_screen = SCREEN_ENS160;
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1528
+lv_obj_t *title = ui_create_label(screen, "ENS160", &lv_font_montserrat_20, COLOR_AIR);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1621
+s_ens_page_btn = ui_create_button(screen, "DIAGNOSTICS", 148, 38, ui_ens160_toggle_page_event);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1627
+ui_ens160_set_page(0);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1962
+    if (current_screen == SCREEN_ENS160)
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1964
+        ens160_data_t ens = {0};
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1965
+        data_manager_get_ens160(&ens);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1966
+        bool fresh = ens.valid && is_fresh(ens.timestamp_ms, ENS160_STALE_TIMEOUT_MS);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 1969
+        bool has_health = (health_monitor_get_health(MODULE_ENS160, &health) == ESP_OK);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 2001
+                lv_label_set_text(s_ens_aqi_cat_lbl, ens160_aqi_category_name(ens.aqi));
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 2003
+                                          lv_color_hex(ens160_aqi_category_color(ens.aqi)), 0);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 2236
+        ens160_data_t ens = {0};
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 2237
+        data_manager_get_ens160(&ens);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 2238
+        apply_module_status(card_top.status, MODULE_ENS160, NULL);
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.c
+LINE: 2240
+        if (ens.valid && is_fresh(ens.timestamp_ms, ENS160_STALE_TIMEOUT_MS))
+----------------------------------------
+FILE: C:\Users\RAJAMURUGAN\Desktop\e nose\main\ui\ui.h
+LINE: 16
+void ui_show_ens160(void);
+----------------------------------------

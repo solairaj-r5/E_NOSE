@@ -1,4 +1,4 @@
-﻿#include "data_manager.h"
+#include "data_manager.h"
 #include "app_config.h"
 
 #include "freertos/FreeRTOS.h"
@@ -8,10 +8,10 @@ static SemaphoreHandle_t data_mutex = NULL;
 
 static bmp280_data_t bmp280_data = {0};
 static dht11_data_t dht11_data = {0};
-static ens160_data_t ens160_data = {0};
 static mq_sensor_data_t mq135_data = {0};
 static mq_sensor_data_t mq4_data = {0};
 static soil_data_t soil_data = {0};
+static ens160_data_t ens160_data = {0};
 
 esp_err_t data_manager_init(void)
 {
@@ -60,7 +60,7 @@ esp_err_t data_manager_init(void)
 
 DEFINE_DATA_ACCESSORS(bmp280, bmp280_data_t, bmp280_data)
 DEFINE_DATA_ACCESSORS(dht11, dht11_data_t, dht11_data)
-DEFINE_DATA_ACCESSORS(ens160, ens160_data_t, ens160_data)
 DEFINE_DATA_ACCESSORS(mq135, mq_sensor_data_t, mq135_data)
 DEFINE_DATA_ACCESSORS(mq4, mq_sensor_data_t, mq4_data)
 DEFINE_DATA_ACCESSORS(soil, soil_data_t, soil_data)
+DEFINE_DATA_ACCESSORS(ens160, ens160_data_t, ens160_data)

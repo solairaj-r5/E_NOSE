@@ -75,6 +75,23 @@ static lv_obj_t *detail_secondary_val = NULL;
 static lv_obj_t *detail_tertiary_val = NULL;
 static lv_obj_t *detail_status_label = NULL;
 
+/* ENS160 two-page detail view state (GUI-only, Core 1) */
+static uint8_t s_ens_page = 0; /* 0 = Overview, 1 = Diagnostics */
+static uint8_t s_ens_hist_count = 0;
+static lv_obj_t *s_ens_page_overview = NULL;
+static lv_obj_t *s_ens_page_diag = NULL;
+static lv_obj_t *s_ens_page_btn = NULL;
+static lv_obj_t *s_ens_aqi_cat_lbl = NULL;
+static lv_obj_t *s_ens_tvoc_card = NULL;
+static lv_obj_t *s_ens_eco2_card = NULL;
+static lv_obj_t *s_ens_chart = NULL;
+static lv_obj_t *s_ens_no_data_lbl = NULL;
+static lv_chart_series_t *s_ens_tvoc_series = NULL;
+static lv_chart_series_t *s_ens_eco2_series = NULL;
+static lv_obj_t *s_ens_rs_lbl[4] = { NULL, NULL, NULL, NULL };
+static lv_obj_t *s_ens_mode_lbl = NULL;
+static lv_obj_t *s_ens_valid_lbl = NULL;
+static lv_obj_t *s_ens_status_bar = NULL;
 /* Active OTA screen widget pointers */
 static lv_obj_t *s_ota_slot_lbl = NULL;
 static lv_obj_t *s_ota_state_lbl = NULL;
@@ -122,6 +139,21 @@ static void ui_clear_refs(void)
     detail_secondary_val = NULL;
     detail_tertiary_val = NULL;
     detail_status_label = NULL;
+s_ens_hist_count = 0;
+s_ens_page_overview = NULL;
+s_ens_page_diag = NULL;
+s_ens_page_btn = NULL;
+s_ens_aqi_cat_lbl = NULL;
+s_ens_tvoc_card = NULL;
+s_ens_eco2_card = NULL;
+s_ens_chart = NULL;
+s_ens_no_data_lbl = NULL;
+s_ens_tvoc_series = NULL;
+s_ens_eco2_series = NULL;
+for (int i = 0; i < 4; i++) { s_ens_rs_lbl[i] = NULL; }
+s_ens_mode_lbl = NULL;
+s_ens_valid_lbl = NULL;
+s_ens_status_bar = NULL;
 }
 
 static lv_obj_t *ui_prepare_screen(void)
@@ -1369,6 +1401,15 @@ void ui_show_bmp280(void)
         "ATMOSPHERIC PRESSURE", COLOR_PRESSURE,
         false
     );
+
+    lv_obj_t *sub = ui_create_label(
+        lv_screen_active(),
+        "BMP280 ENVIRONMENTAL DATA",
+        &lv_font_montserrat_14,
+        COLOR_MUTED
+    );
+    lv_obj_align(sub, LV_ALIGN_CENTER, 0, -118);
+
     ui_update();
 }
 
@@ -1384,16 +1425,206 @@ void ui_show_dht11(void)
     ui_update();
 }
 
+static void ui_ens160_set_page(uint8_t page)
+{
+s_ens_page = (page > 1) ? 1 : page;
+
+if (s_ens_page_overview != NULL)
+{
+    if (s_ens_page == 0)
+        lv_obj_remove_flag(s_ens_page_overview, LV_OBJ_FLAG_HIDDEN);
+    else
+        lv_obj_add_flag(s_ens_page_overview, LV_OBJ_FLAG_HIDDEN);
+}
+
+if (s_ens_page_diag != NULL)
+{
+    if (s_ens_page == 1)
+        lv_obj_remove_flag(s_ens_page_diag, LV_OBJ_FLAG_HIDDEN);
+    else
+        lv_obj_add_flag(s_ens_page_diag, LV_OBJ_FLAG_HIDDEN);
+}
+
+if (s_ens_page_btn != NULL)
+{
+    lv_obj_t *btn_lbl = lv_obj_get_child(s_ens_page_btn, 0);
+    if (btn_lbl != NULL)
+    {
+        lv_label_set_text(btn_lbl, (s_ens_page == 0) ? "DIAGNOSTICS" : "OVERVIEW");
+    }
+}
+
+ui_update();
+}
+
+static void ui_ens160_toggle_page_event(lv_event_t *e)
+{
+(void)e;
+ui_ens160_set_page((s_ens_page == 0) ? 1 : 0);
+}
+
+static const char *ens160_aqi_category_name(uint8_t aqi)
+{
+switch (aqi)
+{
+    case 1: return "EXCELLENT";
+    case 2: return "GOOD";
+    case 3: return "MODERATE";
+    case 4: return "POOR";
+    case 5: return "UNHEALTHY";
+    default: return "UNAVAILABLE";
+}
+}
+
+static uint32_t ens160_aqi_category_color(uint8_t aqi)
+{
+switch (aqi)
+{
+    case 1: return COLOR_SOIL;
+    case 2: return COLOR_AIR;
+    case 3: return COLOR_TEMP;
+    case 4:
+    case 5: return COLOR_ERROR;
+    default: return COLOR_MUTED;
+}
+}
+
+static lv_obj_t *ui_ens_make_metric_card(lv_obj_t *parent, const char *title,
+                                     const char *init_val, uint32_t accent_hex,
+                                     int32_t x_ofs, lv_obj_t **out_val_lbl)
+{
+lv_obj_t *card = lv_obj_create(parent);
+lv_obj_set_size(card, 146, 62);
+lv_obj_align(card, LV_ALIGN_TOP_MID, x_ofs, 92);
+lv_obj_set_style_bg_color(card, lv_color_hex(COLOR_CARD), 0);
+lv_obj_set_style_bg_opa(card, LV_OPA_COVER, 0);
+lv_obj_set_style_border_color(card, lv_color_hex(accent_hex), 0);
+lv_obj_set_style_border_width(card, 1, 0);
+lv_obj_set_style_radius(card, 10, 0);
+lv_obj_set_style_pad_all(card, 6, 0);
+lv_obj_set_scrollable(card, false);
+
+lv_obj_t *hdr = ui_create_label(card, title, &lv_font_montserrat_14, accent_hex);
+lv_obj_align(hdr, LV_ALIGN_TOP_MID, 0, 0);
+
+lv_obj_t *val = ui_create_label(card, init_val, &lv_font_montserrat_16, COLOR_WHITE);
+lv_obj_align(val, LV_ALIGN_BOTTOM_MID, 0, -2);
+*out_val_lbl = val;
+return card;
+}
+
 void ui_show_ens160(void)
 {
-    current_screen = SCREEN_ENS160;
-    ui_build_detail_layout(
-        "ENS160", COLOR_AIR,
-        "AIR QUALITY (AQI)", COLOR_AIR,
-        "TVOC CONCENTRATION", COLOR_TEAL,
-        true
-    );
-    ui_update();
+current_screen = SCREEN_ENS160;
+s_ens_page = 0;
+
+lv_obj_t *screen = ui_prepare_screen();
+detail_primary_val = NULL;
+detail_secondary_val = NULL;
+detail_tertiary_val = NULL;
+detail_status_label = NULL;
+
+/* Circular-safe header */
+lv_obj_t *title = ui_create_label(screen, "ENS160", &lv_font_montserrat_20, COLOR_AIR);
+lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 22);
+
+/* Page 1: Air Quality Overview */
+s_ens_page_overview = lv_obj_create(screen);
+lv_obj_set_size(s_ens_page_overview, 336, 228);
+lv_obj_align(s_ens_page_overview, LV_ALIGN_CENTER, 0, -14);
+lv_obj_set_style_bg_opa(s_ens_page_overview, LV_OPA_TRANSP, 0);
+lv_obj_set_style_border_width(s_ens_page_overview, 0, 0);
+lv_obj_set_style_pad_all(s_ens_page_overview, 0, 0);
+lv_obj_set_scrollable(s_ens_page_overview, false);
+
+lv_obj_t *sub1 = ui_create_label(s_ens_page_overview, "AIR QUALITY OVERVIEW", &lv_font_montserrat_14, COLOR_MUTED);
+lv_obj_align(sub1, LV_ALIGN_TOP_MID, 0, 0);
+
+detail_primary_val = ui_create_label(s_ens_page_overview, "--", &lv_font_montserrat_32, COLOR_WHITE);
+lv_obj_align(detail_primary_val, LV_ALIGN_TOP_MID, 0, 20);
+
+s_ens_aqi_cat_lbl = ui_create_label(s_ens_page_overview, "UNAVAILABLE (SCALE 1-5)", &lv_font_montserrat_14, COLOR_MUTED);
+lv_obj_align(s_ens_aqi_cat_lbl, LV_ALIGN_TOP_MID, 0, 60);
+
+s_ens_tvoc_card = ui_ens_make_metric_card(s_ens_page_overview, "TVOC", "TVOC: -- ppb", COLOR_TEAL, -78, &detail_secondary_val);
+s_ens_eco2_card = ui_ens_make_metric_card(s_ens_page_overview, "eCO2 EST.", "eCO2: -- ppm", COLOR_AIR, 78, &detail_tertiary_val);
+
+s_ens_no_data_lbl = ui_create_label(s_ens_page_overview, "NO DATA AVAILABLE", &lv_font_montserrat_14, COLOR_MUTED);
+lv_obj_align(s_ens_no_data_lbl, LV_ALIGN_BOTTOM_MID, 0, -20);
+
+s_ens_chart = lv_chart_create(s_ens_page_overview);
+lv_obj_set_size(s_ens_chart, 296, 54);
+lv_obj_align(s_ens_chart, LV_ALIGN_BOTTOM_MID, 0, 0);
+lv_chart_set_type(s_ens_chart, LV_CHART_TYPE_LINE);
+lv_chart_set_point_count(s_ens_chart, 20);
+lv_chart_set_range(s_ens_chart, LV_CHART_AXIS_PRIMARY_Y, 0, 1000);
+lv_chart_set_range(s_ens_chart, LV_CHART_AXIS_SECONDARY_Y, 400, 2000);
+lv_obj_set_style_bg_color(s_ens_chart, lv_color_hex(COLOR_CARD), 0);
+lv_obj_set_style_border_width(s_ens_chart, 0, 0);
+lv_obj_set_style_radius(s_ens_chart, 8, 0);
+lv_obj_add_flag(s_ens_chart, LV_OBJ_FLAG_HIDDEN);
+s_ens_tvoc_series = lv_chart_add_series(s_ens_chart, lv_color_hex(COLOR_TEAL), LV_CHART_AXIS_PRIMARY_Y);
+s_ens_eco2_series = lv_chart_add_series(s_ens_chart, lv_color_hex(COLOR_AIR), LV_CHART_AXIS_SECONDARY_Y);
+
+/* Page 2: Advanced Sensor Diagnostics */
+s_ens_page_diag = lv_obj_create(screen);
+lv_obj_set_size(s_ens_page_diag, 324, 224);
+lv_obj_align(s_ens_page_diag, LV_ALIGN_CENTER, 0, -14);
+lv_obj_set_style_bg_opa(s_ens_page_diag, LV_OPA_TRANSP, 0);
+lv_obj_set_style_border_width(s_ens_page_diag, 0, 0);
+lv_obj_set_style_pad_all(s_ens_page_diag, 0, 0);
+lv_obj_set_scrollable(s_ens_page_diag, false);
+lv_obj_add_flag(s_ens_page_diag, LV_OBJ_FLAG_HIDDEN);
+
+lv_obj_t *sub2 = ui_create_label(s_ens_page_diag, "ADVANCED SENSOR DIAGNOSTICS", &lv_font_montserrat_14, COLOR_MUTED);
+lv_obj_align(sub2, LV_ALIGN_TOP_MID, 0, 0);
+
+const char *rs_names[4] = { "RS1", "RS2", "RS3", "RS4" };
+int32_t rs_x[2] = { -78, 78 };
+int32_t rs_y[2] = { 28, 72 };
+for (int i = 0; i < 4; i++)
+{
+    lv_obj_t *box = lv_obj_create(s_ens_page_diag);
+    lv_obj_set_size(box, 146, 38);
+    lv_obj_align(box, LV_ALIGN_TOP_MID, rs_x[i % 2], rs_y[i / 2]);
+    lv_obj_set_style_bg_color(box, lv_color_hex(COLOR_CARD), 0);
+    lv_obj_set_style_border_width(box, 0, 0);
+    lv_obj_set_style_radius(box, 8, 0);
+    lv_obj_set_style_pad_hor(box, 8, 0);
+    lv_obj_set_scrollable(box, false);
+
+    char buf[24];
+    snprintf(buf, sizeof(buf), "%s: --", rs_names[i]);
+    s_ens_rs_lbl[i] = ui_create_label(box, buf, &lv_font_montserrat_16, COLOR_WHITE);
+    lv_obj_center(s_ens_rs_lbl[i]);
+}
+
+s_ens_mode_lbl = ui_create_label(s_ens_page_diag, "Mode: --", &lv_font_montserrat_16, COLOR_WHITE);
+lv_obj_align(s_ens_mode_lbl, LV_ALIGN_TOP_MID, 0, 126);
+
+s_ens_valid_lbl = ui_create_label(s_ens_page_diag, "Validity: UNAVAILABLE", &lv_font_montserrat_14, COLOR_MUTED);
+lv_obj_align(s_ens_valid_lbl, LV_ALIGN_TOP_MID, 0, 156);
+
+/* Single shared status pill inside circular safe arc */
+s_ens_status_bar = lv_obj_create(screen);
+lv_obj_set_size(s_ens_status_bar, 180, 28);
+lv_obj_align(s_ens_status_bar, LV_ALIGN_CENTER, 0, 106);
+lv_obj_set_style_bg_color(s_ens_status_bar, lv_color_hex(COLOR_CARD), 0);
+lv_obj_set_style_border_width(s_ens_status_bar, 0, 0);
+lv_obj_set_style_radius(s_ens_status_bar, 14, 0);
+lv_obj_set_scrollable(s_ens_status_bar, false);
+
+detail_status_label = ui_create_label(s_ens_status_bar, "OFFLINE", &lv_font_montserrat_14, COLOR_MUTED);
+lv_obj_center(detail_status_label);
+
+/* Paired bottom navigation inside 412x412 radius */
+s_ens_page_btn = ui_create_button(screen, "DIAGNOSTICS", 148, 38, ui_ens160_toggle_page_event);
+lv_obj_align(s_ens_page_btn, LV_ALIGN_CENTER, -78, 146);
+
+lv_obj_t *back = ui_create_button(screen, "BACK", 104, 38, ui_back_event);
+lv_obj_align(back, LV_ALIGN_CENTER, 88, 146);
+
+ui_ens160_set_page(0);
 }
 
 void ui_show_mq135(void)
@@ -1668,18 +1899,44 @@ else if (current_screen == SCREEN_OTA)
     {
         bmp280_data_t bmp = {0};
         data_manager_get_bmp280(&bmp);
+        bool data_ok = bmp.valid && is_fresh(bmp.timestamp_ms, BMP280_STALE_TIMEOUT_MS);
 
-        if (bmp.valid && is_fresh(bmp.timestamp_ms, BMP280_STALE_TIMEOUT_MS))
+        if (data_ok)
         {
             lv_label_set_text_fmt(detail_primary_val, "%.2f C", bmp.temperature_c);
-            lv_label_set_text_fmt(detail_secondary_val, "%.1f hPa", bmp.pressure_hpa);
+            lv_label_set_text_fmt(detail_secondary_val, "%.2f hPa", bmp.pressure_hpa);
         }
         else
         {
-            lv_label_set_text(detail_primary_val, "-- C");
-            lv_label_set_text(detail_secondary_val, "-- hPa");
+            lv_label_set_text(detail_primary_val, "--");
+            lv_label_set_text(detail_secondary_val, "--");
         }
-        apply_module_status(detail_status_label, MODULE_BMP280, "Status: ");
+
+        if (detail_status_label != NULL)
+        {
+            module_health_t health = {0};
+            if (health_monitor_get_health(MODULE_BMP280, &health) == ESP_OK)
+            {
+                const char *status_text = "OFFLINE";
+                uint32_t status_col = COLOR_ERROR;
+
+                if (health.state == MODULE_RUNNING && data_ok)
+                {
+                    status_text = "ONLINE";
+                    status_col = COLOR_SOIL;
+                }
+                else if (health.state == MODULE_DEGRADED ||
+                         health.state == MODULE_FAILED ||
+                         health.state == MODULE_RECOVERING)
+                {
+                    status_text = "ERROR";
+                    status_col = COLOR_TEMP;
+                }
+
+                lv_label_set_text_fmt(detail_status_label, "Sensor Status: %s", status_text);
+                lv_obj_set_style_text_color(detail_status_label, lv_color_hex(status_col), 0);
+            }
+        }
         return;
     }
 
@@ -1706,27 +1963,150 @@ else if (current_screen == SCREEN_OTA)
     {
         ens160_data_t ens = {0};
         data_manager_get_ens160(&ens);
+        bool fresh = ens.valid && is_fresh(ens.timestamp_ms, ENS160_STALE_TIMEOUT_MS);
 
-        if (ens.valid && is_fresh(ens.timestamp_ms, ENS160_STALE_TIMEOUT_MS))
+        module_health_t health = {0};
+        bool has_health = (health_monitor_get_health(MODULE_ENS160, &health) == ESP_OK);
+
+        bool diag_fresh = (ens.opmode != 0) && is_fresh(ens.timestamp_ms, ENS160_STALE_TIMEOUT_MS);
+        bool diag_live = has_health &&
+                         (health.state == MODULE_RUNNING || health.state == MODULE_INITIALIZING) &&
+                         diag_fresh;
+
+        const char *status_str = "OFFLINE";
+        uint32_t status_col = COLOR_ERROR;
+        if (has_health)
         {
-            lv_label_set_text_fmt(detail_primary_val, "%u (%s)",
-                                  ens.aqi, get_aqi_rating_text(ens.aqi));
-            lv_label_set_text_fmt(detail_secondary_val, "%u ppb", ens.tvoc_ppb);
+            if (health.state == MODULE_RUNNING && fresh)
+            {
+                status_str = "ONLINE";
+                status_col = COLOR_SOIL;
+            }
+            else if (health.state == MODULE_RUNNING || health.state == MODULE_INITIALIZING)
+            {
+                status_str = "INITIALIZING";
+                status_col = COLOR_TEMP;
+            }
+            else if (health.state == MODULE_DEGRADED ||
+                     health.state == MODULE_FAILED ||
+                     health.state == MODULE_RECOVERING)
+            {
+                status_str = "ERROR";
+                status_col = COLOR_TEMP;
+            }
+        }
+
+        if (fresh)
+        {
+            lv_label_set_text_fmt(detail_primary_val, "%u", (unsigned int)ens.aqi);
+            if (s_ens_aqi_cat_lbl != NULL)
+            {
+                lv_label_set_text(s_ens_aqi_cat_lbl, ens160_aqi_category_name(ens.aqi));
+                lv_obj_set_style_text_color(s_ens_aqi_cat_lbl,
+                                          lv_color_hex(ens160_aqi_category_color(ens.aqi)), 0);
+            }
+            lv_label_set_text_fmt(detail_secondary_val, "TVOC: %u ppb", (unsigned int)ens.tvoc_ppb);
             if (detail_tertiary_val != NULL)
             {
-                lv_label_set_text_fmt(detail_tertiary_val, "eCO2: %u ppm", ens.eco2_ppm);
+                lv_label_set_text_fmt(detail_tertiary_val, "eCO2 est.: %u ppm", (unsigned int)ens.eco2_ppm);
+            }
+            if (s_ens_chart != NULL && s_ens_tvoc_series != NULL && s_ens_eco2_series != NULL)
+            {
+                lv_chart_set_next_value(s_ens_chart, s_ens_tvoc_series, (int32_t)ens.tvoc_ppb);
+                lv_chart_set_next_value(s_ens_chart, s_ens_eco2_series, (int32_t)ens.eco2_ppm);
             }
         }
         else
         {
             lv_label_set_text(detail_primary_val, "--");
-            lv_label_set_text(detail_secondary_val, "-- ppb");
+            if (s_ens_aqi_cat_lbl != NULL)
+            {
+                lv_label_set_text(s_ens_aqi_cat_lbl, "UNAVAILABLE");
+                lv_obj_set_style_text_color(s_ens_aqi_cat_lbl, lv_color_hex(COLOR_MUTED), 0);
+            }
+            lv_label_set_text(detail_secondary_val, "TVOC: -- ppb");
             if (detail_tertiary_val != NULL)
             {
-                lv_label_set_text(detail_tertiary_val, "eCO2: -- ppm");
+                lv_label_set_text(detail_tertiary_val, "eCO2 est.: -- ppm");
             }
         }
-        apply_module_status(detail_status_label, MODULE_ENS160, "Status: ");
+
+        if (detail_status_label != NULL)
+        {
+            lv_label_set_text_fmt(detail_status_label, "Status: %s", status_str);
+            lv_obj_set_style_text_color(detail_status_label, lv_color_hex(status_col), 0);
+        }
+
+        /* Page 2 diagnostics: RS1 (raw log), RS2/RS3 (--), RS4 (Ohms), live OPMODE & validity */
+        if (s_ens_rs_lbl[0] != NULL)
+        {
+            if (diag_live && ens.raw_rs_available)
+            {
+                lv_label_set_text_fmt(s_ens_rs_lbl[0], "RS1: %u (log)", (unsigned int)ens.rs1_raw);
+            }
+            else
+            {
+                lv_label_set_text(s_ens_rs_lbl[0], "RS1: --");
+            }
+        }
+        if (s_ens_rs_lbl[1] != NULL)
+        {
+            lv_label_set_text(s_ens_rs_lbl[1], "RS2: --");
+        }
+        if (s_ens_rs_lbl[2] != NULL)
+        {
+            lv_label_set_text(s_ens_rs_lbl[2], "RS3: --");
+        }
+        if (s_ens_rs_lbl[3] != NULL)
+        {
+            if (diag_live && ens.raw_rs_available && ens.rs4_ohms > 0.0f)
+            {
+                if (ens.rs4_ohms >= 1000.0f)
+                {
+                    lv_label_set_text_fmt(s_ens_rs_lbl[3], "RS4: %.2f kOhm", ens.rs4_ohms / 1000.0f);
+                }
+                else
+                {
+                    lv_label_set_text_fmt(s_ens_rs_lbl[3], "RS4: %.0f Ohm", ens.rs4_ohms);
+                }
+            }
+            else
+            {
+                lv_label_set_text(s_ens_rs_lbl[3], "RS4: --");
+            }
+        }
+        if (s_ens_mode_lbl != NULL)
+        {
+            if (diag_live)
+            {
+                const char *mode_name = "UNKNOWN";
+                if (ens.opmode == 0x00) mode_name = "DEEP SLEEP";
+                else if (ens.opmode == 0x01) mode_name = "IDLE";
+                else if (ens.opmode == 0x02) mode_name = "STANDARD";
+                lv_label_set_text_fmt(s_ens_mode_lbl, "Mode: %s (0x%02X)",
+                                      mode_name, (unsigned int)ens.opmode);
+            }
+            else
+            {
+                lv_label_set_text(s_ens_mode_lbl, "Mode: --");
+            }
+        }
+        if (s_ens_valid_lbl != NULL)
+        {
+            if (diag_live)
+            {
+                const char *val_name = "INVALID";
+                if (ens.validity == 0) val_name = "NORMAL";
+                else if (ens.validity == 1) val_name = "WARM-UP";
+                else if (ens.validity == 2) val_name = "INIT START-UP";
+                lv_label_set_text_fmt(s_ens_valid_lbl, "Validity: %s (flag %u)",
+                                      val_name, (unsigned int)ens.validity);
+            }
+            else
+            {
+                lv_label_set_text(s_ens_valid_lbl, "Validity: UNAVAILABLE");
+            }
+        }
         return;
     }
 
@@ -2013,6 +2393,15 @@ else if (current_page == 3)
     }
 }
 }
+
+
+
+
+
+
+
+
+
 
 
 

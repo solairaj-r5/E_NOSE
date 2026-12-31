@@ -26,10 +26,10 @@ typedef enum
     /* APP: External Sensors */
     BIOS_FEAT_BMP280,
     BIOS_FEAT_DHT11,
-    BIOS_FEAT_ENS160,
     BIOS_FEAT_MQ135,
     BIOS_FEAT_MQ4,
     BIOS_FEAT_SOIL,
+    BIOS_FEAT_ENS160,
 
     BIOS_FEAT_COUNT
 } bios_feature_id_t;

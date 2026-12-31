@@ -55,10 +55,10 @@ typedef struct
     /* Data Manager Publishers */
     esp_err_t (*publish_bmp280)(const bmp280_data_t *data);
     esp_err_t (*publish_dht11)(const dht11_data_t *data);
-    esp_err_t (*publish_ens160)(const ens160_data_t *data);
     esp_err_t (*publish_mq135)(const mq_sensor_data_t *data);
     esp_err_t (*publish_mq4)(const mq_sensor_data_t *data);
     esp_err_t (*publish_soil)(const soil_data_t *data);
+    esp_err_t (*publish_ens160)(const ens160_data_t *data);
 
     /* Health & Error Manager */
     esp_err_t (*health_set_state)(module_id_t module, module_state_t state);

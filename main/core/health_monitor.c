@@ -1,4 +1,4 @@
-﻿#include "health_monitor.h"
+#include "health_monitor.h"
 #include "error_manager.h"
 #include "app_config.h"
 
@@ -321,10 +321,10 @@ static void check_heartbeat_timeout(void)
         if (module != MODULE_UI &&
             module != MODULE_BMP280 &&
             module != MODULE_DHT11 &&
-            module != MODULE_ENS160 &&
             module != MODULE_MQ135 &&
             module != MODULE_MQ4 &&
-            module != MODULE_SOIL)
+            module != MODULE_SOIL &&
+            module != MODULE_ENS160)
         {
             continue;
         }
@@ -480,4 +480,5 @@ esp_err_t health_monitor_start(void)
 
     return ESP_OK;
 }
+
 

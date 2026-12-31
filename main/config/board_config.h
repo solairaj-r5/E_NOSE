@@ -1,4 +1,4 @@
-﻿#ifndef BOARD_CONFIG_H
+#ifndef BOARD_CONFIG_H
 #define BOARD_CONFIG_H
 
 #include "driver/gpio.h"
@@ -57,6 +57,10 @@
 #define BOARD_TOUCH_RESET_BIT (1U << 1)
 #define BOARD_LCD_RESET_BIT   (1U << 2)
 
+/* ================= ENS160 AIR QUALITY SENSOR ================= */
+
+#define BOARD_ENS160_I2C_ADDR  0x52
+#define BOARD_ENS160_I2C_SPEED 100000
 /* ================= TOUCHSCREEN CONFIGURATION ================= */
 
 #define BOARD_TOUCH_I2C_ADDR 0x53
@@ -76,11 +80,6 @@
 
 /* DHT11 Single-Wire Digital GPIO (Header Pin 13) */
 #define BOARD_DHT11_GPIO        GPIO_NUM_13
-
-/* ENS160 I2C Addresses (0x52 when ADDR=LOW, 0x53 conflicts with Touch) */
-#define BOARD_ENS160_ADDR_PRIMARY   0x52
-#define BOARD_ENS160_ADDR_SECONDARY 0x53
-
 /* MQ135 Analog Input (Header Pin 1 -> GPIO1 -> ADC1_CH0) */
 #define BOARD_MQ135_GPIO        GPIO_NUM_1
 #define BOARD_MQ135_ADC_UNIT    ADC_UNIT_1

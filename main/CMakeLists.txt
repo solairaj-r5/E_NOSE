@@ -19,13 +19,13 @@ idf_component_register(
         "services/ota_service/ota_service.c"
         "ui/ui.c"
         "sensors/bmp280.c"
-        "sensors/dht11.c"
         "sensors/ens160.c"
+        "sensors/dht11.c"
         "sensors/analog_sensors.c"
         "data/data_manager.c"
         "services/bmp280_service.c"
-        "services/dht11_service.c"
         "services/ens160_service.c"
+        "services/dht11_service.c"
         "services/analog_service.c"
         "tests/fault_test.c"
 
@@ -69,5 +69,6 @@ idf_component_register(
         heap
         lvgl
 )
+
 
 

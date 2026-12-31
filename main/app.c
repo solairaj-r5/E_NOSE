@@ -22,8 +22,9 @@
 #include "data_manager.h"
 
 #include "bmp280_service.h"
-#include "dht11_service.h"
 #include "ens160_service.h"
+#include "dht11_service.h"
+
 #include "analog_service.h"
 #include "analog_sensors.h"
 
@@ -137,6 +138,16 @@ static void os_start_enabled_services(void)
         health_monitor_set_state(MODULE_BMP280, MODULE_OFFLINE);
     }
 
+    if (bios_is_feature_enabled(BIOS_FEAT_ENS160))
+    {
+        ens160_service_start();
+    }
+    else
+    {
+        ESP_LOGW(TAG, "[BIOS GATE] ENS160 locked out by BIOS configuration");
+        health_monitor_set_state(MODULE_ENS160, MODULE_OFFLINE);
+    }
+
     if (bios_is_feature_enabled(BIOS_FEAT_DHT11))
     {
         dht11_service_start();
@@ -147,15 +158,6 @@ static void os_start_enabled_services(void)
         health_monitor_set_state(MODULE_DHT11, MODULE_OFFLINE);
     }
 
-    if (bios_is_feature_enabled(BIOS_FEAT_ENS160))
-    {
-        ens160_service_start();
-    }
-    else
-    {
-        ESP_LOGW(TAG, "[BIOS GATE] ENS160 locked out by BIOS configuration");
-        health_monitor_set_state(MODULE_ENS160, MODULE_OFFLINE);
-    }
 
     /* Analog sensors: gated individually by BIOS feature flags */
     if (bios_is_feature_enabled(BIOS_FEAT_MQ135) ||
@@ -281,6 +283,7 @@ bool app_is_running(void)
 {
     return system_manager_is_operational();
 }
+
 
 
 

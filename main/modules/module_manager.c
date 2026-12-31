@@ -121,10 +121,10 @@ static const enose_host_api_t s_host_api = {
 
     .publish_bmp280 = data_manager_set_bmp280,
     .publish_dht11 = data_manager_set_dht11,
-    .publish_ens160 = data_manager_set_ens160,
     .publish_mq135 = data_manager_set_mq135,
     .publish_mq4 = data_manager_set_mq4,
     .publish_soil = data_manager_set_soil,
+    .publish_ens160 = data_manager_set_ens160,
 
     .health_set_state = health_monitor_set_state,
     .health_heartbeat = health_monitor_heartbeat,

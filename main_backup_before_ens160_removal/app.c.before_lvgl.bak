@@ -1,0 +1,548 @@
+#include "app.h"
+
+#include "app_config.h"
+#include "board_config.h"
+
+#include "system_manager.h"
+#include "health_monitor.h"
+#include "error_manager.h"
+
+#include "hal_i2c.h"
+#include "hal_spi.h"
+#include "display.h"
+#include "touch.h"
+
+#include "fault_test.h"
+
+#include "esp_log.h"
+
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
+static const char *TAG = "APP";
+
+/*
+ * Initialize I2C HAL.
+ */
+
+static esp_err_t app_init_i2c(void)
+{
+    ESP_LOGI(TAG, "Initializing I2C HAL");
+
+    health_monitor_set_state(
+        MODULE_I2C,
+        MODULE_INITIALIZING
+    );
+
+    esp_err_t ret = hal_i2c_init();
+
+    if (ret != ESP_OK)
+    {
+        health_monitor_report_error(MODULE_I2C, ret);
+
+        health_monitor_set_state(
+            MODULE_I2C,
+            MODULE_FAILED
+        );
+
+        ESP_LOGE(TAG, "I2C HAL initialization failed: %s",
+                 esp_err_to_name(ret));
+
+        return ret;
+    }
+
+    health_monitor_set_state(
+        MODULE_I2C,
+        MODULE_RUNNING
+    );
+
+    error_manager_clear(MODULE_I2C);
+
+    ESP_LOGI(TAG, "I2C HAL ready");
+
+    return ESP_OK;
+}
+
+/*
+ * Verify onboard I2C peripherals.
+ */
+
+static void app_verify_onboard_i2c(void)
+{
+    if (!hal_i2c_is_initialized())
+    {
+        ESP_LOGW(TAG, "Skipping I2C device verification");
+
+        return;
+    }
+
+    ESP_LOGI(TAG, "Checking onboard I2C peripherals");
+
+    esp_err_t ret = hal_i2c_probe(
+        BOARD_EXPANDER_ADDR
+    );
+
+    if (ret == ESP_OK)
+    {
+        ESP_LOGI(TAG, "I/O expander detected at 0x%02X",
+                 (unsigned int)BOARD_EXPANDER_ADDR);
+    }
+    else
+    {
+        ESP_LOGW(TAG, "I/O expander probe failed: %s",
+                 esp_err_to_name(ret));
+    }
+
+    ESP_LOGI(TAG, "Touch verification deferred until LCD reset");
+}
+
+/*
+ * Initialize SPI HAL.
+ */
+
+static esp_err_t app_init_spi(void)
+{
+    ESP_LOGI(TAG, "Initializing SPI HAL");
+
+    health_monitor_set_state(
+        MODULE_SPI,
+        MODULE_INITIALIZING
+    );
+
+    esp_err_t ret = hal_spi_init();
+
+    if (ret != ESP_OK)
+    {
+        health_monitor_report_error(MODULE_SPI, ret);
+
+        health_monitor_set_state(
+            MODULE_SPI,
+            MODULE_FAILED
+        );
+
+        ESP_LOGE(TAG, "SPI HAL initialization failed: %s",
+                 esp_err_to_name(ret));
+
+        return ret;
+    }
+
+    health_monitor_set_state(
+        MODULE_SPI,
+        MODULE_RUNNING
+    );
+
+    error_manager_clear(MODULE_SPI);
+
+    ESP_LOGI(TAG, "SPI HAL ready");
+
+    return ESP_OK;
+}
+
+/*
+ * Initialize and test the LCD display.
+ */
+
+static esp_err_t app_init_display(void)
+{
+    ESP_LOGI(TAG, "Initializing display module");
+
+    health_monitor_set_state(
+        MODULE_DISPLAY,
+        MODULE_INITIALIZING
+    );
+
+    esp_err_t ret;
+
+    if (!hal_i2c_is_initialized() ||
+        !hal_spi_is_initialized())
+    {
+        ESP_LOGE(TAG, "Display dependencies unavailable");
+
+        ret = ESP_ERR_INVALID_STATE;
+
+        goto fail;
+    }
+
+    ret = display_init();
+
+    if (ret != ESP_OK)
+    {
+        goto fail;
+    }
+
+    ESP_LOGI(TAG, "LCD hardware initialized");
+
+    /*
+     * Perform the hardware colour test.
+     */
+
+    ret = display_test_colors();
+
+    if (ret != ESP_OK)
+    {
+        goto fail;
+    }
+
+    health_monitor_set_state(
+        MODULE_DISPLAY,
+        MODULE_RUNNING
+    );
+
+    error_manager_clear(MODULE_DISPLAY);
+
+    ESP_LOGI(TAG, "Display module ready");
+
+    return ESP_OK;
+
+fail:
+
+    health_monitor_report_error(
+        MODULE_DISPLAY,
+        ret
+    );
+
+    health_monitor_set_state(
+        MODULE_DISPLAY,
+        MODULE_FAILED
+    );
+
+    ESP_LOGE(TAG, "Display module failed: %s",
+             esp_err_to_name(ret));
+
+    ESP_LOGW(TAG, "Independent system services may continue");
+
+    return ret;
+}
+
+/*
+ * Initialize the application.
+ */
+
+
+/*
+ * Temporary touchscreen testing task.
+ */
+
+static void app_touch_test_task(void *arg)
+{
+    (void)arg;
+
+    bool previous_pressed = false;
+
+    uint16_t previous_x = 0;
+    uint16_t previous_y = 0;
+
+    uint32_t consecutive_errors = 0;
+
+    ESP_LOGI(TAG, "Waiting for touch controller to stabilize");
+
+    vTaskDelay(pdMS_TO_TICKS(500));
+
+    ESP_LOGI(TAG, "Touch testing task started");
+
+    while (1)
+    {
+        touch_data_t data = {0};
+
+        esp_err_t ret = touch_read(&data);
+
+        if (ret == ESP_OK)
+        {
+            if (consecutive_errors >= 3)
+            {
+                health_monitor_set_state(
+                    MODULE_TOUCH,
+                    MODULE_RUNNING
+                );
+
+                error_manager_clear(MODULE_TOUCH);
+
+                ESP_LOGI(TAG, "Touch communication restored");
+            }
+
+            if (consecutive_errors > 0 &&
+                consecutive_errors < 3)
+            {
+                ESP_LOGI(TAG, "Transient touch error cleared");
+            }
+
+            consecutive_errors = 0;
+
+            health_monitor_heartbeat(MODULE_TOUCH);
+
+            if (data.pressed)
+            {
+                if (!previous_pressed ||
+                    data.x != previous_x ||
+                    data.y != previous_y)
+                {
+                    ESP_LOGI(
+                        TAG,
+                        "TOUCH: X=%u Y=%u Strength=%u",
+                        (unsigned int)data.x,
+                        (unsigned int)data.y,
+                        (unsigned int)data.strength
+                    );
+                }
+
+                previous_x = data.x;
+                previous_y = data.y;
+            }
+            else if (previous_pressed)
+            {
+                ESP_LOGI(TAG, "TOUCH RELEASED");
+            }
+
+            previous_pressed = data.pressed;
+        }
+        else
+        {
+            consecutive_errors++;
+
+            if (consecutive_errors == 1)
+            {
+                ESP_LOGW(TAG, "Touch read failed: %s",
+                         esp_err_to_name(ret));
+            }
+
+            if (consecutive_errors == 3)
+            {
+                health_monitor_report_error(
+                    MODULE_TOUCH,
+                    ret
+                );
+
+                health_monitor_set_state(
+                    MODULE_TOUCH,
+                    MODULE_DEGRADED
+                );
+
+                ESP_LOGW(TAG, "Touch communication degraded");
+            }
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+}
+
+/*
+ * Initialize touchscreen and start testing.
+ */
+
+static esp_err_t app_init_touch(void)
+{
+    health_monitor_set_state(
+        MODULE_TOUCH,
+        MODULE_INITIALIZING
+    );
+
+    esp_err_t ret = touch_init();
+
+    if (ret != ESP_OK)
+    {
+        goto fail;
+    }
+
+    BaseType_t result = xTaskCreatePinnedToCore(
+        app_touch_test_task,
+        "touch_test",
+        4096,
+        NULL,
+        3,
+        NULL,
+        1
+    );
+
+    if (result != pdPASS)
+    {
+        ret = ESP_ERR_NO_MEM;
+        goto fail;
+    }
+
+    health_monitor_set_state(
+        MODULE_TOUCH,
+        MODULE_RUNNING
+    );
+
+    error_manager_clear(MODULE_TOUCH);
+
+    ESP_LOGI(TAG, "Touch module ready");
+
+    return ESP_OK;
+
+fail:
+
+    health_monitor_report_error(MODULE_TOUCH, ret);
+
+    health_monitor_set_state(
+        MODULE_TOUCH,
+        MODULE_FAILED
+    );
+
+    ESP_LOGE(TAG, "Touch module failed: %s",
+             esp_err_to_name(ret));
+
+    return ret;
+}
+
+esp_err_t app_init(void)
+{
+    ESP_LOGI(TAG, "====================================");
+    ESP_LOGI(TAG, "Application: %s", APP_NAME);
+    ESP_LOGI(TAG, "Version: %s", APP_VERSION);
+    ESP_LOGI(TAG, "====================================");
+
+    esp_err_t ret = system_manager_init();
+
+    if (ret != ESP_OK)
+    {
+        ESP_LOGE(TAG, "System initialization failed: %s",
+                 esp_err_to_name(ret));
+
+        return ret;
+    }
+
+    ESP_LOGI(TAG, "Application initialized successfully");
+
+    return ESP_OK;
+}
+
+/*
+ * Start application modules.
+ */
+
+esp_err_t app_start(void)
+{
+    ESP_LOGI(TAG, "Starting application");
+
+    esp_err_t ret = system_manager_start();
+
+    if (ret != ESP_OK)
+    {
+        ESP_LOGE(TAG, "System startup failed: %s",
+                 esp_err_to_name(ret));
+
+        return ret;
+    }
+
+    /*
+     * Initialize I2C.
+     */
+
+    ret = app_init_i2c();
+
+    if (ret == ESP_OK)
+    {
+        app_verify_onboard_i2c();
+    }
+    else
+    {
+        ESP_LOGW(TAG, "Continuing without I2C");
+    }
+
+    /*
+     * Initialize SPI.
+     */
+
+    ret = app_init_spi();
+
+    if (ret != ESP_OK)
+    {
+        ESP_LOGW(TAG, "Continuing without SPI");
+    }
+
+    /*
+     * Initialize the display.
+     */
+
+    ret = app_init_display();
+
+    if (ret != ESP_OK)
+    {
+        ESP_LOGW(TAG, "Continuing without display");
+    }
+
+    /*
+     * Update system health.
+     */
+
+    ret = app_init_touch();
+
+    if (ret != ESP_OK)
+    {
+        ESP_LOGW(TAG, "Continuing without touchscreen");
+    }
+
+    system_manager_update_state();
+
+    system_manager_print_status();
+
+#if ENABLE_FAULT_TEST
+
+    ESP_LOGW(TAG, "Fault testing is ENABLED");
+
+    ret = fault_test_start();
+
+    if (ret != ESP_OK)
+    {
+        ESP_LOGE(TAG, "Fault test startup failed: %s",
+                 esp_err_to_name(ret));
+
+        ESP_LOGW(TAG, "Core system will continue operating");
+    }
+    else
+    {
+        ESP_LOGI(TAG, "Fault test task started successfully");
+    }
+
+#else
+
+    ESP_LOGI(TAG, "Fault testing is DISABLED");
+
+#endif
+
+    ESP_LOGI(TAG, "Application started successfully");
+
+    return ESP_OK;
+}
+
+/*
+ * Application supervision loop.
+ */
+
+void app_run(void)
+{
+    uint32_t status_counter = 0;
+
+    ESP_LOGI(TAG, "Application supervision started");
+
+    while (system_manager_is_operational())
+    {
+        system_manager_update_state();
+
+        status_counter++;
+
+        if (status_counter >= 10)
+        {
+            system_manager_print_status();
+
+            status_counter = 0;
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+
+    ESP_LOGE(TAG, "Application is no longer operational");
+}
+
+/*
+ * Check application operating status.
+ */
+
+bool app_is_running(void)
+{
+    return system_manager_is_operational();
+}
+
+
+

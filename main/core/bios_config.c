@@ -29,10 +29,10 @@ static bios_feature_t s_features[BIOS_FEAT_COUNT] = {
     /* APP: External Sensors */
     { BIOS_FEAT_BMP280,  BIOS_CAT_APP,    "f_bmp280", "BMP280 Temp/Press",  "I2C 0x76/77",     true,  true  },
     { BIOS_FEAT_DHT11,   BIOS_CAT_APP,    "f_dht11",  "DHT11 Humidity",     "GPIO 13",         true,  true  },
-    { BIOS_FEAT_ENS160,  BIOS_CAT_APP,    "f_ens160", "ENS160 Air Quality", "I2C 0x52",        true,  true  },
     { BIOS_FEAT_MQ135,   BIOS_CAT_APP,    "f_mq135",  "MQ135 Gas Sensor",   "ADC1 GPIO1",      true,  true  },
     { BIOS_FEAT_MQ4,     BIOS_CAT_APP,    "f_mq4",    "MQ4 Methane Gas",    "ADC1 GPIO3",      true,  true  },
-    { BIOS_FEAT_SOIL,    BIOS_CAT_APP,    "f_soil",   "Soil Moisture",      "ADC2 GPIO12",     true,  true  }
+    { BIOS_FEAT_SOIL,    BIOS_CAT_APP,    "f_soil",   "Soil Moisture",      "ADC2 GPIO12",     true,  true  },
+    { BIOS_FEAT_ENS160,   BIOS_CAT_APP,    "f_ens160", "ENS160 Air Quality", "I2C 0x52",        true,  true  }
 };
 
 static const esp_partition_t *get_partition_for_target(bios_boot_target_t target)

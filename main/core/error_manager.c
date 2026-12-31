@@ -268,10 +268,6 @@ const char *error_manager_get_module_name(
 
         case MODULE_DHT11:
             return "DHT11";
-
-        case MODULE_ENS160:
-            return "ENS160";
-
         case MODULE_MQ135:
             return "MQ135";
 
@@ -281,6 +277,9 @@ const char *error_manager_get_module_name(
         case MODULE_SOIL:
             return "SOIL";
 
+        case MODULE_ENS160:
+            return "ENS160";
+
         case MODULE_OTA:
             return "OTA";
 
@@ -288,5 +287,6 @@ const char *error_manager_get_module_name(
             return "UNKNOWN";
     }
 }
+
 
 
